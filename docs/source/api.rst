@@ -84,6 +84,26 @@ AI and learning
 ``exportModels(models)`` and ``importModels(checkpoints)``
    Persist or reconstruct the validated neural and Monte Carlo models.
 
+``rankEnsemble(state, models, options?)``
+   Apply the selected strategy models to a shared candidate pool and return
+   normalized-rank consensus, model votes, rank spread, tied leaders, coverage,
+   and individual model scores including available rollout sampling diagnostics.
+   ``options.members`` accepts policy identifiers and optional positive weights.
+
+.. code-block:: typescript
+
+   import { rankEnsemble } from './src/ai/index.ts';
+   const result = rankEnsemble(game, models, {
+     members: [{ policy: 'search' }, { policy: 'mc' }, { policy: 'neural' }],
+     candidateLimit: 24,
+     seed: 42,
+   });
+   console.log(result.leaders, result.ranking[0].predictions);
+
+``aggregateRankings(alternatives, evaluations)``
+   Aggregate fully scored alternatives into normalized midranks, weighted
+   consensus, top votes and disagreement using a model-independent scale.
+
 Table advisor
 -------------
 
@@ -100,3 +120,21 @@ checks resource vectors, unique event identifiers, map coordinates and legal
 candidate inputs. ``adviseTable(model)`` returns the ranked outcome statistics
 and expected production. ``placementCandidate(model, id, cell, cost, value)``
 constructs an explicit productive-region candidate with a user-defined recipe.
+
+``adviseTableEnsemble(model, options?)``
+   Compare decision scoring models and distinct forecast variants. The result
+   contains the nominal advisor result, forecast parameters, decision and
+   forecast consensus, utility and goal probability ranges, and variance
+   diagnostics. Configure the number of complementary forecast pairs and
+   uncertainty spreads for event weights and contingent move success.
+
+.. code-block:: typescript
+
+   import { createTableModel, adviseTableEnsemble } from './src/advisor/index.ts';
+   const example = createTableModel();
+   const comparison = adviseTableEnsemble(example, {
+     members: [{ model: 'risk-adjusted' }, { model: 'goal-reliability' },
+               { model: 'downside' }],
+     forecastPairs: 2, eventSpread: 0.10, successSpread: 0.15,
+   });
+   console.log(comparison.decisionConsensus.leaders, comparison.ranking);

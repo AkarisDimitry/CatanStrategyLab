@@ -119,6 +119,7 @@ export interface RolloutOptions {
   samples: number;
   horizon: number;
   candidateLimit: number;
+  minVisitsPerCandidate?: number;
 }
 export const DEFAULT_ROLLOUTS: RolloutOptions = { samples: 36, horizon: 18, candidateLimit: 9 };
 
@@ -156,9 +157,12 @@ export function rankMonteCarlo(
     sumSquares: 0,
   }));
   const actor = actorId(state);
-  const samples = Math.max(stats.length, Math.floor(options.samples));
+  const minimumVisits = options.minVisitsPerCandidate ?? 1;
+  if (!Number.isSafeInteger(minimumVisits) || minimumVisits < 1)
+    throw new Error('Choose a positive minimum number of rollouts per candidate.');
+  const samples = Math.max(stats.length * minimumVisits, Math.floor(options.samples));
   for (let iteration = 0; iteration < samples; iteration++) {
-    let index = stats.findIndex((stat) => stat.visits === 0);
+    let index = stats.findIndex((stat) => stat.visits < minimumVisits);
     if (index < 0) {
       let best = -Infinity;
       stats.forEach((stat, k) => {

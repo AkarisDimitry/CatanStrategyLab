@@ -1,0 +1,3704 @@
+{
+  "game": {
+    "checkpoint": "public/models/checkpoints.json",
+    "replay": "public/examples/demo.json",
+    "frameIndex": 18,
+    "state": {
+      "version": 1,
+      "config": {
+        "players": [
+          "Mira",
+          "Sol",
+          "Ivo",
+          "Nara"
+        ],
+        "modules": [
+          "tideways",
+          "workshops",
+          "surveys",
+          "council",
+          "climate"
+        ],
+        "seed": 1701,
+        "targetScore": 15,
+        "maxRounds": 35
+      },
+      "radius": 3,
+      "tiles": [
+        {
+          "id": 0,
+          "q": -3,
+          "r": 0,
+          "resource": 0,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 1,
+          "q": -3,
+          "r": 1,
+          "resource": 2,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 2,
+          "q": -3,
+          "r": 2,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 3,
+          "q": -3,
+          "r": 3,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 4,
+          "q": -2,
+          "r": -1,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 5,
+          "q": -2,
+          "r": 0,
+          "resource": 1,
+          "richness": 1,
+          "surveyed": false
+        },
+        {
+          "id": 6,
+          "q": -2,
+          "r": 1,
+          "resource": 0,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 7,
+          "q": -2,
+          "r": 2,
+          "resource": null,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 8,
+          "q": -2,
+          "r": 3,
+          "resource": 3,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 9,
+          "q": -1,
+          "r": -2,
+          "resource": 0,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 10,
+          "q": -1,
+          "r": -1,
+          "resource": null,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 11,
+          "q": -1,
+          "r": 0,
+          "resource": 0,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 12,
+          "q": -1,
+          "r": 1,
+          "resource": 0,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 13,
+          "q": -1,
+          "r": 2,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 14,
+          "q": -1,
+          "r": 3,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 15,
+          "q": 0,
+          "r": -3,
+          "resource": 1,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 16,
+          "q": 0,
+          "r": -2,
+          "resource": null,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 17,
+          "q": 0,
+          "r": -1,
+          "resource": null,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 18,
+          "q": 0,
+          "r": 0,
+          "resource": null,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 19,
+          "q": 0,
+          "r": 1,
+          "resource": null,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 20,
+          "q": 0,
+          "r": 2,
+          "resource": null,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 21,
+          "q": 0,
+          "r": 3,
+          "resource": 3,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 22,
+          "q": 1,
+          "r": -3,
+          "resource": 1,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 23,
+          "q": 1,
+          "r": -2,
+          "resource": 0,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 24,
+          "q": 1,
+          "r": -1,
+          "resource": null,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 25,
+          "q": 1,
+          "r": 0,
+          "resource": 2,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 26,
+          "q": 1,
+          "r": 1,
+          "resource": 0,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 27,
+          "q": 1,
+          "r": 2,
+          "resource": 1,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 28,
+          "q": 2,
+          "r": -3,
+          "resource": 3,
+          "richness": 1,
+          "surveyed": false
+        },
+        {
+          "id": 29,
+          "q": 2,
+          "r": -2,
+          "resource": null,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 30,
+          "q": 2,
+          "r": -1,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 31,
+          "q": 2,
+          "r": 0,
+          "resource": 3,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 32,
+          "q": 2,
+          "r": 1,
+          "resource": 2,
+          "richness": 1,
+          "surveyed": true
+        },
+        {
+          "id": 33,
+          "q": 3,
+          "r": -3,
+          "resource": 1,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 34,
+          "q": 3,
+          "r": -2,
+          "resource": 3,
+          "richness": 2,
+          "surveyed": true
+        },
+        {
+          "id": 35,
+          "q": 3,
+          "r": -1,
+          "resource": 1,
+          "richness": 2,
+          "surveyed": false
+        },
+        {
+          "id": 36,
+          "q": 3,
+          "r": 0,
+          "resource": 2,
+          "richness": 2,
+          "surveyed": true
+        }
+      ],
+      "neighbors": [
+        [
+          5,
+          4,
+          1
+        ],
+        [
+          6,
+          5,
+          0,
+          2
+        ],
+        [
+          7,
+          6,
+          1,
+          3
+        ],
+        [
+          8,
+          7,
+          2
+        ],
+        [
+          10,
+          9,
+          0,
+          5
+        ],
+        [
+          11,
+          10,
+          4,
+          0,
+          1,
+          6
+        ],
+        [
+          12,
+          11,
+          5,
+          1,
+          2,
+          7
+        ],
+        [
+          13,
+          12,
+          6,
+          2,
+          3,
+          8
+        ],
+        [
+          14,
+          13,
+          7,
+          3
+        ],
+        [
+          16,
+          15,
+          4,
+          10
+        ],
+        [
+          17,
+          16,
+          9,
+          4,
+          5,
+          11
+        ],
+        [
+          18,
+          17,
+          10,
+          5,
+          6,
+          12
+        ],
+        [
+          19,
+          18,
+          11,
+          6,
+          7,
+          13
+        ],
+        [
+          20,
+          19,
+          12,
+          7,
+          8,
+          14
+        ],
+        [
+          21,
+          20,
+          13,
+          8
+        ],
+        [
+          22,
+          9,
+          16
+        ],
+        [
+          23,
+          22,
+          15,
+          9,
+          10,
+          17
+        ],
+        [
+          24,
+          23,
+          16,
+          10,
+          11,
+          18
+        ],
+        [
+          25,
+          24,
+          17,
+          11,
+          12,
+          19
+        ],
+        [
+          26,
+          25,
+          18,
+          12,
+          13,
+          20
+        ],
+        [
+          27,
+          26,
+          19,
+          13,
+          14,
+          21
+        ],
+        [
+          27,
+          20,
+          14
+        ],
+        [
+          28,
+          15,
+          16,
+          23
+        ],
+        [
+          29,
+          28,
+          22,
+          16,
+          17,
+          24
+        ],
+        [
+          30,
+          29,
+          23,
+          17,
+          18,
+          25
+        ],
+        [
+          31,
+          30,
+          24,
+          18,
+          19,
+          26
+        ],
+        [
+          32,
+          31,
+          25,
+          19,
+          20,
+          27
+        ],
+        [
+          32,
+          26,
+          20,
+          21
+        ],
+        [
+          33,
+          22,
+          23,
+          29
+        ],
+        [
+          34,
+          33,
+          28,
+          23,
+          24,
+          30
+        ],
+        [
+          35,
+          34,
+          29,
+          24,
+          25,
+          31
+        ],
+        [
+          36,
+          35,
+          30,
+          25,
+          26,
+          32
+        ],
+        [
+          36,
+          31,
+          26,
+          27
+        ],
+        [
+          28,
+          29,
+          34
+        ],
+        [
+          33,
+          29,
+          30,
+          35
+        ],
+        [
+          34,
+          30,
+          31,
+          36
+        ],
+        [
+          35,
+          31,
+          32
+        ]
+      ],
+      "sites": [
+        {
+          "tile": 36,
+          "owner": 0,
+          "level": 1,
+          "dock": false
+        },
+        {
+          "tile": 21,
+          "owner": 1,
+          "level": 1,
+          "dock": false
+        },
+        {
+          "tile": 0,
+          "owner": 2,
+          "level": 1,
+          "dock": false
+        },
+        {
+          "tile": 15,
+          "owner": 3,
+          "level": 1,
+          "dock": false
+        }
+      ],
+      "routes": [],
+      "players": [
+        {
+          "id": 0,
+          "name": "Mira",
+          "inventory": [
+            0,
+            0,
+            3,
+            0
+          ],
+          "shippingPrestige": 9,
+          "charterPrestige": 0,
+          "surveyPrestige": 0,
+          "research": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Sol",
+          "inventory": [
+            0,
+            0,
+            3,
+            5
+          ],
+          "shippingPrestige": 4,
+          "charterPrestige": 0,
+          "surveyPrestige": 0,
+          "research": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Ivo",
+          "inventory": [
+            2,
+            0,
+            1,
+            1
+          ],
+          "shippingPrestige": 7,
+          "charterPrestige": 0,
+          "surveyPrestige": 0,
+          "research": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Nara",
+          "inventory": [
+            0,
+            5,
+            0,
+            0
+          ],
+          "shippingPrestige": 8,
+          "charterPrestige": 0,
+          "surveyPrestige": 0,
+          "research": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "market": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "orders": [
+        5,
+        6,
+        2
+      ],
+      "orderDeck": [
+        8,
+        6,
+        3,
+        5,
+        1,
+        0,
+        4,
+        2,
+        7
+      ],
+      "orderCursor": 13,
+      "charters": [
+        5,
+        1
+      ],
+      "charterDeck": [
+        5,
+        1,
+        2,
+        3,
+        0,
+        4
+      ],
+      "charterCursor": 2,
+      "round": 2,
+      "turn": 3,
+      "actionPoints": 2,
+      "weather": "vein",
+      "rng": 858151905,
+      "pendingTrade": null,
+      "status": "playing",
+      "winners": [],
+      "steps": 18,
+      "log": []
+    },
+    "candidateLabels": {
+      "offer:1:1:2:1:1": "Offer Sol 1 Ore for 1 Grain",
+      "offer:2:1:2:1:1": "Offer Ivo 1 Ore for 1 Grain",
+      "offer:0:1:2:1:1": "Offer Mira 1 Ore for 1 Grain",
+      "offer:1:1:2:2:1": "Offer Sol 2 Ore for 1 Grain",
+      "market:1:2": "Exchange 2 Ore for 1 Grain",
+      "offer:2:1:2:2:1": "Offer Ivo 2 Ore for 1 Grain",
+      "offer:2:1:0:1:1": "Offer Ivo 1 Ore for 1 Fiber",
+      "offer:0:1:2:2:1": "Offer Mira 2 Ore for 1 Grain",
+      "offer:1:1:3:1:1": "Offer Sol 1 Ore for 1 Energy",
+      "offer:2:1:3:1:1": "Offer Ivo 1 Ore for 1 Energy",
+      "market:1:0": "Exchange 2 Ore for 1 Fiber",
+      "market:1:3": "Exchange 2 Ore for 1 Energy",
+      "offer:2:1:0:2:1": "Offer Ivo 2 Ore for 1 Fiber",
+      "offer:1:1:3:2:1": "Offer Sol 2 Ore for 1 Energy",
+      "offer:2:1:3:2:1": "Offer Ivo 2 Ore for 1 Energy",
+      "pass": "Finish turn"
+    },
+    "result": {
+      "members": [
+        {
+          "id": "balanced",
+          "name": "Balanced heuristic",
+          "weight": 0.16666666666666666
+        },
+        {
+          "id": "builder",
+          "name": "Expansion heuristic",
+          "weight": 0.16666666666666666
+        },
+        {
+          "id": "merchant",
+          "name": "Commerce heuristic",
+          "weight": 0.16666666666666666
+        },
+        {
+          "id": "search",
+          "name": "Monte Carlo search",
+          "weight": 0.16666666666666666
+        },
+        {
+          "id": "mc",
+          "name": "Learned Monte Carlo",
+          "weight": 0.16666666666666666
+        },
+        {
+          "id": "neural",
+          "name": "Neural value",
+          "weight": 0.16666666666666666
+        }
+      ],
+      "ranking": [
+        {
+          "id": "offer:1:1:2:1:1",
+          "consensus": 0.9055555555555554,
+          "disagreement": 0.10957268290731124,
+          "meanRank": 2.4166666666666665,
+          "rankRange": [
+            1.5,
+            6
+          ],
+          "firstChoiceSupport": 0.3333333333333333,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 2.6608625000000004,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 2.6608625000000004,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 2.6608625000000004,
+              "rank": 2.5,
+              "rankScore": 0.9,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4829463280210614,
+              "rank": 6,
+              "rankScore": 0.6666666666666666,
+              "firstChoiceShare": 0,
+              "visits": 5,
+              "samplingError": 0.036551988748640775
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.6275222002635601,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.7305325902775579,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 1,
+            "give": 1,
+            "want": 2,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:2:1:2:1:1",
+          "consensus": 0.8388888888888888,
+          "disagreement": 0.25706078447242836,
+          "meanRank": 3.4166666666666665,
+          "rankRange": [
+            1.5,
+            12
+          ],
+          "firstChoiceSupport": 0.3333333333333333,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 2.6608625000000004,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 2.6608625000000004,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 2.6608625000000004,
+              "rank": 2.5,
+              "rankScore": 0.9,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4542858991418841,
+              "rank": 12,
+              "rankScore": 0.26666666666666666,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.042558468475427456
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.6275222002635601,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.7305325902775579,
+              "rank": 1.5,
+              "rankScore": 0.9666666666666667,
+              "firstChoiceShare": 0.5
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 2,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:0:1:2:1:1",
+          "consensus": 0.7555555555555555,
+          "disagreement": 0.11967032904743344,
+          "meanRank": 4.666666666666666,
+          "rankRange": [
+            3,
+            8
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 2.594195833333334,
+              "rank": 4,
+              "rankScore": 0.8,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 2.594195833333334,
+              "rank": 3,
+              "rankScore": 0.8666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 2.594195833333334,
+              "rank": 4,
+              "rankScore": 0.8,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4639295623716611,
+              "rank": 8,
+              "rankScore": 0.5333333333333333,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.034967068077042
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.626044880830837,
+              "rank": 3,
+              "rankScore": 0.8666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.7107308290333199,
+              "rank": 6,
+              "rankScore": 0.6666666666666666,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 0,
+            "give": 1,
+            "want": 2,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:1:1:2:2:1",
+          "consensus": 0.75,
+          "disagreement": 0.060092521257733185,
+          "meanRank": 4.75,
+          "rankRange": [
+            3,
+            5.5
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.552539356559293,
+              "rank": 3,
+              "rankScore": 0.8666666666666667,
+              "firstChoiceShare": 0,
+              "visits": 5,
+              "samplingError": 0.030122967876719545
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.6032056652368658,
+              "rank": 4.5,
+              "rankScore": 0.7666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.71295232840554,
+              "rank": 4.5,
+              "rankScore": 0.7666666666666667,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 1,
+            "give": 1,
+            "want": 2,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "market:1:2",
+          "consensus": 0.7222222222222222,
+          "disagreement": 0.275994274408316,
+          "meanRank": 5.166666666666666,
+          "rankRange": [
+            1,
+            13
+          ],
+          "firstChoiceSupport": 0.16666666666666666,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 2.636975,
+              "rank": 3,
+              "rankScore": 0.8666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 2.5556375,
+              "rank": 4,
+              "rankScore": 0.8,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 2.8267625,
+              "rank": 1,
+              "rankScore": 1,
+              "firstChoiceShare": 1
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.5850176095875039,
+              "rank": 2,
+              "rankScore": 0.9333333333333333,
+              "firstChoiceShare": 0,
+              "visits": 6,
+              "samplingError": 0.004239772193711144
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.4707104715118866,
+              "rank": 13,
+              "rankScore": 0.2,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6938777192034634,
+              "rank": 8,
+              "rankScore": 0.5333333333333333,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "market",
+            "give": 1,
+            "want": 2
+          }
+        },
+        {
+          "id": "offer:2:1:2:2:1",
+          "consensus": 0.6611111111111111,
+          "disagreement": 0.14958791130929178,
+          "meanRank": 6.083333333333333,
+          "rankRange": [
+            4.5,
+            11
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 1.626725,
+              "rank": 5.5,
+              "rankScore": 0.7,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4584159236324516,
+              "rank": 11,
+              "rankScore": 0.3333333333333333,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.04028503146026295
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.6032056652368658,
+              "rank": 4.5,
+              "rankScore": 0.7666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.71295232840554,
+              "rank": 4.5,
+              "rankScore": 0.7666666666666667,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 2,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:2:1:0:1:1",
+          "consensus": 0.5333333333333332,
+          "disagreement": 0.1539600717839002,
+          "meanRank": 7.999999999999999,
+          "rankRange": [
+            3,
+            10
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.45879495658784397,
+              "rank": 10,
+              "rankScore": 0.4,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.0443376354941864
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5844269133609228,
+              "rank": 8,
+              "rankScore": 0.5333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.7303802054058948,
+              "rank": 3,
+              "rankScore": 0.8666666666666667,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 0,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:0:1:2:2:1",
+          "consensus": 0.5,
+          "disagreement": 0.20275875100994065,
+          "meanRank": 8.5,
+          "rankRange": [
+            6,
+            15
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 1.5600583333333333,
+              "rank": 7,
+              "rankScore": 0.6,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 1.5600583333333333,
+              "rank": 7,
+              "rankScore": 0.6,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 1.5600583333333333,
+              "rank": 7,
+              "rankScore": 0.6,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4118529181891842,
+              "rank": 15,
+              "rankScore": 0.06666666666666667,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.0035269608006359638
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.6015462640641407,
+              "rank": 6,
+              "rankScore": 0.6666666666666666,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6932161478223041,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 0,
+            "give": 1,
+            "want": 2,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:1:1:3:1:1",
+          "consensus": 0.44999999999999996,
+          "disagreement": 0.13574213025411797,
+          "meanRank": 9.25,
+          "rankRange": [
+            7,
+            13.5
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4803383284445893,
+              "rank": 7,
+              "rankScore": 0.6,
+              "firstChoiceShare": 0,
+              "visits": 5,
+              "samplingError": 0.04018621183830492
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5844269133609228,
+              "rank": 8,
+              "rankScore": 0.5333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6466268118916684,
+              "rank": 13.5,
+              "rankScore": 0.16666666666666666,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 1,
+            "give": 1,
+            "want": 3,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:2:1:3:1:1",
+          "consensus": 0.4277777777777778,
+          "disagreement": 0.11928283640879939,
+          "meanRank": 9.583333333333332,
+          "rankRange": [
+            8,
+            13.5
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 0.8908625000000001,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.45955024993886984,
+              "rank": 9,
+              "rankScore": 0.4666666666666667,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.03242519728116972
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5844269133609228,
+              "rank": 8,
+              "rankScore": 0.5333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6466268118916684,
+              "rank": 13.5,
+              "rankScore": 0.16666666666666666,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 3,
+            "giveCount": 1,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "market:1:0",
+          "consensus": 0.3555555555555555,
+          "disagreement": 0.19116278371205833,
+          "meanRank": 10.666666666666666,
+          "rankRange": [
+            5,
+            14.5
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 0.26697499999999996,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 0.18563750000000004,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 0.45676250000000007,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4889817200799108,
+              "rank": 5,
+              "rankScore": 0.7333333333333333,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.04530678852053129
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.41040887142806426,
+              "rank": 14.5,
+              "rankScore": 0.1,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6792301435662678,
+              "rank": 10,
+              "rankScore": 0.4,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "market",
+            "give": 1,
+            "want": 0
+          }
+        },
+        {
+          "id": "market:1:3",
+          "consensus": 0.3111111111111111,
+          "disagreement": 0.23934065809486688,
+          "meanRank": 11.333333333333334,
+          "rankRange": [
+            4,
+            15
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": 0.26697499999999996,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": 0.18563750000000004,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": 0.45676250000000007,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.520898267799266,
+              "rank": 4,
+              "rankScore": 0.8,
+              "firstChoiceShare": 0,
+              "visits": 5,
+              "samplingError": 0.04210034734499984
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.41040887142806426,
+              "rank": 14.5,
+              "rankScore": 0.1,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.6442191718220885,
+              "rank": 15,
+              "rankScore": 0.06666666666666667,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "market",
+            "give": 1,
+            "want": 3
+          }
+        },
+        {
+          "id": "offer:2:1:0:2:1",
+          "consensus": 0.2444444444444444,
+          "disagreement": 0.17497795275581798,
+          "meanRank": 12.333333333333332,
+          "rankRange": [
+            7,
+            14
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.44933554756104954,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.035119887957985485
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5570014238479457,
+              "rank": 11,
+              "rankScore": 0.3333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.7044565401005803,
+              "rank": 7,
+              "rankScore": 0.6,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 0,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:1:1:3:2:1",
+          "consensus": 0.20555555555555552,
+          "disagreement": 0.08258927081843613,
+          "meanRank": 12.916666666666666,
+          "rankRange": [
+            11,
+            14
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.4536155025610413,
+              "rank": 13,
+              "rankScore": 0.2,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.045693883960276904
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5570014238479457,
+              "rank": 11,
+              "rankScore": 0.3333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.650280590253851,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 1,
+            "give": 1,
+            "want": 3,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "offer:2:1:3:2:1",
+          "consensus": 0.1722222222222222,
+          "disagreement": 0.11290223018278651,
+          "meanRank": 13.416666666666666,
+          "rankRange": [
+            11,
+            16
+          ],
+          "firstChoiceSupport": 0,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": -0.143275,
+              "rank": 14,
+              "rankScore": 0.13333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.39978475093949223,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0,
+              "visits": 4,
+              "samplingError": 0.0009249144487935486
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.5570014238479457,
+              "rank": 11,
+              "rankScore": 0.3333333333333333,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.650280590253851,
+              "rank": 11.5,
+              "rankScore": 0.3,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "offer",
+            "to": 2,
+            "give": 1,
+            "want": 3,
+            "giveCount": 2,
+            "wantCount": 1
+          }
+        },
+        {
+          "id": "pass",
+          "consensus": 0.16666666666666666,
+          "disagreement": 0.37267799624996495,
+          "meanRank": 13.499999999999998,
+          "rankRange": [
+            1,
+            16
+          ],
+          "firstChoiceSupport": 0.16666666666666666,
+          "predictions": [
+            {
+              "modelId": "balanced",
+              "rawScore": -2.8,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "builder",
+              "rawScore": -2.8,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "merchant",
+              "rawScore": -2.8,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "search",
+              "rawScore": 0.5963994619179808,
+              "rank": 1,
+              "rankScore": 1,
+              "firstChoiceShare": 1,
+              "visits": 6,
+              "samplingError": 0.0033792270332686294
+            },
+            {
+              "modelId": "mc",
+              "rawScore": 0.32982417948818116,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0
+            },
+            {
+              "modelId": "neural",
+              "rawScore": 0.3493310141812463,
+              "rank": 16,
+              "rankScore": 0,
+              "firstChoiceShare": 0
+            }
+          ],
+          "action": {
+            "type": "pass"
+          }
+        }
+      ],
+      "leaders": [
+        "offer:1:1:2:1:1"
+      ],
+      "margin": 0.06666666666666665,
+      "legalCount": 16,
+      "candidateCount": 16,
+      "requestedCandidateLimit": 24,
+      "searchRollouts": 72,
+      "searchOptions": {
+        "samples": 72,
+        "horizon": 20,
+        "candidateLimit": 16,
+        "minVisitsPerCandidate": 4
+      },
+      "seed": 1719,
+      "elapsedMs": 46.15383300000002
+    }
+  },
+  "table": {
+    "model": {
+      "version": 1,
+      "resources": [
+        {
+          "name": "Fiber",
+          "color": "#adedd0"
+        },
+        {
+          "name": "Ore",
+          "color": "#a9d6f5"
+        },
+        {
+          "name": "Grain",
+          "color": "#f6bfce"
+        },
+        {
+          "name": "Energy",
+          "color": "#f5d7a1"
+        }
+      ],
+      "events": [
+        {
+          "id": "a",
+          "label": "A",
+          "weight": 1
+        },
+        {
+          "id": "b",
+          "label": "B",
+          "weight": 2
+        },
+        {
+          "id": "c",
+          "label": "C",
+          "weight": 2
+        },
+        {
+          "id": "d",
+          "label": "D",
+          "weight": 1
+        }
+      ],
+      "cells": [
+        {
+          "id": "cell-1",
+          "q": -2,
+          "r": 1,
+          "label": "Region 1",
+          "resource": 0,
+          "event": "a",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-2",
+          "q": -1,
+          "r": -1,
+          "label": "Region 2",
+          "resource": 1,
+          "event": "b",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-3",
+          "q": -1,
+          "r": 0,
+          "label": "Region 3",
+          "resource": 2,
+          "event": "c",
+          "units": 1,
+          "yield": 1,
+          "blocked": false,
+          "owner": "You"
+        },
+        {
+          "id": "cell-4",
+          "q": -1,
+          "r": 1,
+          "label": "Region 4",
+          "resource": 3,
+          "event": "d",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-5",
+          "q": -1,
+          "r": 2,
+          "label": "Region 5",
+          "resource": 0,
+          "event": "a",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-6",
+          "q": 0,
+          "r": -1,
+          "label": "Region 6",
+          "resource": 1,
+          "event": "b",
+          "units": 1,
+          "yield": 1,
+          "blocked": false,
+          "owner": "You"
+        },
+        {
+          "id": "cell-7",
+          "q": 0,
+          "r": 0,
+          "label": "Region 7",
+          "resource": 2,
+          "event": "c",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-8",
+          "q": 0,
+          "r": 1,
+          "label": "Region 8",
+          "resource": 3,
+          "event": "d",
+          "units": 1,
+          "yield": 1,
+          "blocked": false,
+          "owner": "You"
+        },
+        {
+          "id": "cell-9",
+          "q": 0,
+          "r": 2,
+          "label": "Region 9",
+          "resource": 0,
+          "event": "a",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-10",
+          "q": 1,
+          "r": -2,
+          "label": "Region 10",
+          "resource": 1,
+          "event": "b",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Rival"
+        },
+        {
+          "id": "cell-11",
+          "q": 1,
+          "r": -1,
+          "label": "Region 11",
+          "resource": 2,
+          "event": "c",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-12",
+          "q": 1,
+          "r": 0,
+          "label": "Region 12",
+          "resource": 3,
+          "event": "d",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-13",
+          "q": 2,
+          "r": -1,
+          "label": "Region 13",
+          "resource": 0,
+          "event": "a",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        },
+        {
+          "id": "cell-14",
+          "q": 2,
+          "r": 0,
+          "label": "Region 14",
+          "resource": 1,
+          "event": "b",
+          "units": 0,
+          "yield": 1,
+          "blocked": false,
+          "owner": "Unclaimed"
+        }
+      ],
+      "inventory": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "goals": [
+        {
+          "id": "goal-1",
+          "name": "Deliver a charter",
+          "cost": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "value": 4,
+          "maxCompletions": 1
+        },
+        {
+          "id": "goal-2",
+          "name": "Supply a workshop",
+          "cost": [
+            1,
+            2,
+            0,
+            2
+          ],
+          "value": 2,
+          "maxCompletions": 1
+        }
+      ],
+      "candidates": [
+        {
+          "id": "candidate-1",
+          "name": "Expand production",
+          "cost": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "gain": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "value": 0.2,
+          "changes": [
+            {
+              "cell": "cell-5",
+              "unitsDelta": 1,
+              "yieldDelta": 0
+            }
+          ],
+          "successProbability": 0.5
+        },
+        {
+          "id": "candidate-2",
+          "name": "Exchange surplus fiber",
+          "cost": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "gain": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "value": 0,
+          "changes": [],
+          "successProbability": 0.65
+        }
+      ],
+      "horizon": 8,
+      "samples": 1500,
+      "riskAversion": 0.25,
+      "seed": 42
+    },
+    "options": {
+      "forecastPairs": 2,
+      "eventSpread": 0.3,
+      "successSpread": 0.2
+    },
+    "result": {
+      "nominal": {
+        "trials": 1500,
+        "horizon": 8,
+        "ranking": [
+          {
+            "id": "candidate-1",
+            "name": "Expand production",
+            "available": true,
+            "score": 2.776018532699488,
+            "meanValue": 2.9521333333332906,
+            "deviation": 1.233045869201877,
+            "standardError": 0.03183710744352479,
+            "attemptSuccessRate": 0.5006666666666667,
+            "primaryProbability": 0.472,
+            "meanCompletionTurn": 4.497175141242938,
+            "lowerDecile": 2,
+            "upperDecile": 4.2,
+            "expectedProduction": [
+              0.08333333333333333,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.772,
+              1.7813333333333334,
+              2.6433333333333335,
+              1.4106666666666667
+            ]
+          },
+          {
+            "id": "wait",
+            "name": "Keep resources / wait",
+            "available": true,
+            "score": 2.7059323857196973,
+            "meanValue": 2.8506666666666667,
+            "deviation": 1.1297637904545454,
+            "standardError": 0.029170375637190802,
+            "attemptSuccessRate": 1,
+            "primaryProbability": 0.46266666666666667,
+            "meanCompletionTurn": 4.093659942363113,
+            "lowerDecile": 2,
+            "upperDecile": 4,
+            "expectedProduction": [
+              0,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.5746666666666667,
+              1.764,
+              2.662,
+              1.8846666666666667
+            ]
+          },
+          {
+            "id": "candidate-2",
+            "name": "Exchange surplus fiber",
+            "available": true,
+            "score": 0.8410805787041398,
+            "meanValue": 1.0266666666666666,
+            "deviation": 1.535997685183441,
+            "standardError": 0.0396592896968574,
+            "attemptSuccessRate": 0.6466666666666666,
+            "primaryProbability": 0.17,
+            "meanCompletionTurn": 4.070588235294117,
+            "lowerDecile": 0,
+            "upperDecile": 4,
+            "expectedProduction": [
+              0,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.19333333333333333,
+              3.6493333333333333,
+              3.247333333333333,
+              2.8306666666666667
+            ]
+          }
+        ],
+        "events": [
+          {
+            "label": "A",
+            "probability": 0.16666666666666666
+          },
+          {
+            "label": "B",
+            "probability": 0.3333333333333333
+          },
+          {
+            "label": "C",
+            "probability": 0.3333333333333333
+          },
+          {
+            "label": "D",
+            "probability": 0.16666666666666666
+          }
+        ],
+        "elapsedMs": 7.148583000000002,
+        "primaryGoal": "Deliver a charter"
+      },
+      "decisionConsensus": {
+        "members": [
+          {
+            "id": "risk-adjusted",
+            "name": "Risk-adjusted utility",
+            "weight": 0.2
+          },
+          {
+            "id": "expected-utility",
+            "name": "Expected utility",
+            "weight": 0.2
+          },
+          {
+            "id": "goal-reliability",
+            "name": "Primary-goal reliability",
+            "weight": 0.2
+          },
+          {
+            "id": "goal-speed",
+            "name": "Early goal completion",
+            "weight": 0.2
+          },
+          {
+            "id": "downside",
+            "name": "Downside utility",
+            "weight": 0.2
+          }
+        ],
+        "ranking": [
+          {
+            "id": "candidate-1",
+            "consensus": 0.75,
+            "disagreement": 0.22360679774997896,
+            "meanRank": 1.5000000000000002,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.5,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 2.7335776906745104,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 3.042338666666626,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.45600000000000007,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.2300148148148148,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 2,
+                "rank": 1.5,
+                "rankScore": 0.75,
+                "firstChoiceShare": 0.5
+              }
+            ]
+          },
+          {
+            "id": "wait",
+            "consensus": 0.7500000000000001,
+            "disagreement": 0.22360679774997896,
+            "meanRank": 1.5,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.5,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 2.70060094390597,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 2.982498666666667,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.4603999999999999,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.25322962962962964,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 2,
+                "rank": 1.5,
+                "rankScore": 0.75,
+                "firstChoiceShare": 0.5
+              }
+            ]
+          },
+          {
+            "id": "candidate-2",
+            "consensus": 0,
+            "disagreement": 0,
+            "meanRank": 3.0000000000000004,
+            "rankRange": [
+              3,
+              3
+            ],
+            "firstChoiceSupport": 0,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 0.845295628768981,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 1.2188186666666667,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.17,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.0927111111111111,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 0,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              }
+            ]
+          }
+        ],
+        "leaders": [
+          "candidate-1",
+          "wait"
+        ],
+        "margin": 0
+      },
+      "forecastConsensus": {
+        "members": [
+          {
+            "id": "nominal",
+            "name": "Nominal inputs",
+            "weight": 0.2
+          },
+          {
+            "id": "scenario-1-positive",
+            "name": "Sensitivity 1 +",
+            "weight": 0.2
+          },
+          {
+            "id": "scenario-1-negative",
+            "name": "Sensitivity 1 −",
+            "weight": 0.2
+          },
+          {
+            "id": "scenario-2-positive",
+            "name": "Sensitivity 2 +",
+            "weight": 0.2
+          },
+          {
+            "id": "scenario-2-negative",
+            "name": "Sensitivity 2 −",
+            "weight": 0.2
+          }
+        ],
+        "ranking": [
+          {
+            "id": "candidate-1",
+            "consensus": 0.9,
+            "disagreement": 0.2,
+            "meanRank": 1.2000000000000002,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.8,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 2.776018532699488,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 2.6632676773466635,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 2.8036039490246583,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 2.7264649803063787,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 2.6985333139953633,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              }
+            ]
+          },
+          {
+            "id": "wait",
+            "consensus": 0.6000000000000001,
+            "disagreement": 0.2,
+            "meanRank": 1.8,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.2,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 2.7059323857196973,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 2.6077275181565645,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 2.752838645032759,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 2.6391421036779614,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 2.797364066942867,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              }
+            ]
+          },
+          {
+            "id": "candidate-2",
+            "consensus": 0,
+            "disagreement": 0,
+            "meanRank": 3.0000000000000004,
+            "rankRange": [
+              3,
+              3
+            ],
+            "firstChoiceSupport": 0,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 0.8410805787041398,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 0.5087564542404803,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 1.184790347091086,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 0.6151407518682663,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 1.0767100119409323,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              }
+            ]
+          }
+        ],
+        "leaders": [
+          "candidate-1"
+        ],
+        "margin": 0.29999999999999993
+      },
+      "forecasts": [
+        {
+          "id": "nominal",
+          "name": "Nominal inputs",
+          "eventProbabilities": [
+            {
+              "id": "a",
+              "probability": 0.16666666666666666
+            },
+            {
+              "id": "b",
+              "probability": 0.3333333333333333
+            },
+            {
+              "id": "c",
+              "probability": 0.3333333333333333
+            },
+            {
+              "id": "d",
+              "probability": 0.16666666666666666
+            }
+          ],
+          "candidateSuccess": [
+            {
+              "id": "candidate-1",
+              "probability": 0.5
+            },
+            {
+              "id": "candidate-2",
+              "probability": 0.65
+            }
+          ],
+          "result": {
+            "trials": 1500,
+            "horizon": 8,
+            "ranking": [
+              {
+                "id": "candidate-1",
+                "name": "Expand production",
+                "available": true,
+                "score": 2.776018532699488,
+                "meanValue": 2.9521333333332906,
+                "deviation": 1.233045869201877,
+                "standardError": 0.03183710744352479,
+                "attemptSuccessRate": 0.5006666666666667,
+                "primaryProbability": 0.472,
+                "meanCompletionTurn": 4.497175141242938,
+                "lowerDecile": 2,
+                "upperDecile": 4.2,
+                "expectedProduction": [
+                  0.08333333333333333,
+                  0.3333333333333333,
+                  0.3333333333333333,
+                  0.16666666666666666
+                ],
+                "remainingInventory": [
+                  0.772,
+                  1.7813333333333334,
+                  2.6433333333333335,
+                  1.4106666666666667
+                ]
+              },
+              {
+                "id": "wait",
+                "name": "Keep resources / wait",
+                "available": true,
+                "score": 2.7059323857196973,
+                "meanValue": 2.8506666666666667,
+                "deviation": 1.1297637904545454,
+                "standardError": 0.029170375637190802,
+                "attemptSuccessRate": 1,
+                "primaryProbability": 0.46266666666666667,
+                "meanCompletionTurn": 4.093659942363113,
+                "lowerDecile": 2,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.3333333333333333,
+                  0.3333333333333333,
+                  0.16666666666666666
+                ],
+                "remainingInventory": [
+                  0.5746666666666667,
+                  1.764,
+                  2.662,
+                  1.8846666666666667
+                ]
+              },
+              {
+                "id": "candidate-2",
+                "name": "Exchange surplus fiber",
+                "available": true,
+                "score": 0.8410805787041398,
+                "meanValue": 1.0266666666666666,
+                "deviation": 1.535997685183441,
+                "standardError": 0.0396592896968574,
+                "attemptSuccessRate": 0.6466666666666666,
+                "primaryProbability": 0.17,
+                "meanCompletionTurn": 4.070588235294117,
+                "lowerDecile": 0,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.3333333333333333,
+                  0.3333333333333333,
+                  0.16666666666666666
+                ],
+                "remainingInventory": [
+                  0.19333333333333333,
+                  3.6493333333333333,
+                  3.247333333333333,
+                  2.8306666666666667
+                ]
+              }
+            ],
+            "events": [
+              {
+                "label": "A",
+                "probability": 0.16666666666666666
+              },
+              {
+                "label": "B",
+                "probability": 0.3333333333333333
+              },
+              {
+                "label": "C",
+                "probability": 0.3333333333333333
+              },
+              {
+                "label": "D",
+                "probability": 0.16666666666666666
+              }
+            ],
+            "elapsedMs": 7.148583000000002,
+            "primaryGoal": "Deliver a charter"
+          }
+        },
+        {
+          "id": "scenario-1-positive",
+          "name": "Sensitivity 1 +",
+          "eventProbabilities": [
+            {
+              "id": "a",
+              "probability": 0.13724461393826826
+            },
+            {
+              "id": "b",
+              "probability": 0.38125183366061993
+            },
+            {
+              "id": "c",
+              "probability": 0.2600309428284388
+            },
+            {
+              "id": "d",
+              "probability": 0.22147260957267298
+            }
+          ],
+          "candidateSuccess": [
+            {
+              "id": "candidate-1",
+              "probability": 0.6894043606705964
+            },
+            {
+              "id": "candidate-2",
+              "probability": 0.7825568552128971
+            }
+          ],
+          "result": {
+            "trials": 1500,
+            "horizon": 8,
+            "ranking": [
+              {
+                "id": "candidate-1",
+                "name": "Expand production",
+                "available": true,
+                "score": 2.6632676773466635,
+                "meanValue": 2.82493333333328,
+                "deviation": 1.1803692906131331,
+                "standardError": 0.030477004032795515,
+                "attemptSuccessRate": 0.6846666666666666,
+                "primaryProbability": 0.37066666666666664,
+                "meanCompletionTurn": 4.561151079136691,
+                "lowerDecile": 2,
+                "upperDecile": 4.2,
+                "expectedProduction": [
+                  0.09461703532759465,
+                  0.38125183366061993,
+                  0.2600309428284388,
+                  0.22147260957267298
+                ],
+                "remainingInventory": [
+                  0.7573333333333333,
+                  2.13,
+                  2.25,
+                  1.534
+                ]
+              },
+              {
+                "id": "wait",
+                "name": "Keep resources / wait",
+                "available": true,
+                "score": 2.6077275181565645,
+                "meanValue": 2.7253333333333334,
+                "deviation": 1.0465299273737412,
+                "standardError": 0.027021286533507716,
+                "attemptSuccessRate": 1,
+                "primaryProbability": 0.384,
+                "meanCompletionTurn": 3.9270833333333335,
+                "lowerDecile": 2,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.38125183366061993,
+                  0.2600309428284388,
+                  0.22147260957267298
+                ],
+                "remainingInventory": [
+                  0.6373333333333333,
+                  2.1193333333333335,
+                  2.223333333333333,
+                  2.2213333333333334
+                ]
+              },
+              {
+                "id": "candidate-2",
+                "name": "Exchange surplus fiber",
+                "available": true,
+                "score": 0.5087564542404803,
+                "meanValue": 0.6,
+                "deviation": 1.2318008497047457,
+                "standardError": 0.031804961178337504,
+                "attemptSuccessRate": 0.7813333333333333,
+                "primaryProbability": 0.08466666666666667,
+                "meanCompletionTurn": 4.062992125984252,
+                "lowerDecile": 0,
+                "upperDecile": 2,
+                "expectedProduction": [
+                  0,
+                  0.38125183366061993,
+                  0.2600309428284388,
+                  0.22147260957267298
+                ],
+                "remainingInventory": [
+                  0.13733333333333334,
+                  4.427333333333333,
+                  2.822,
+                  3.4486666666666665
+                ]
+              }
+            ],
+            "events": [
+              {
+                "label": "A",
+                "probability": 0.13724461393826826
+              },
+              {
+                "label": "B",
+                "probability": 0.38125183366061993
+              },
+              {
+                "label": "C",
+                "probability": 0.2600309428284388
+              },
+              {
+                "label": "D",
+                "probability": 0.22147260957267298
+              }
+            ],
+            "elapsedMs": 3.973917,
+            "primaryGoal": "Deliver a charter"
+          }
+        },
+        {
+          "id": "scenario-1-negative",
+          "name": "Sensitivity 1 −",
+          "eventProbabilities": [
+            {
+              "id": "a",
+              "probability": 0.19175091240369754
+            },
+            {
+              "id": "b",
+              "probability": 0.292479642781706
+            },
+            {
+              "id": "c",
+              "probability": 0.3958284689892426
+            },
+            {
+              "id": "d",
+              "probability": 0.1199409758253539
+            }
+          ],
+          "candidateSuccess": [
+            {
+              "id": "candidate-1",
+              "probability": 0.3105956393294036
+            },
+            {
+              "id": "candidate-2",
+              "probability": 0.517443144787103
+            }
+          ],
+          "result": {
+            "trials": 1500,
+            "horizon": 8,
+            "ranking": [
+              {
+                "id": "candidate-1",
+                "name": "Expand production",
+                "available": true,
+                "score": 2.8036039490246583,
+                "meanValue": 2.9917333333333076,
+                "deviation": 1.2785975372345972,
+                "standardError": 0.03301324645474275,
+                "attemptSuccessRate": 0.312,
+                "primaryProbability": 0.5353333333333333,
+                "meanCompletionTurn": 4.35865504358655,
+                "lowerDecile": 2,
+                "upperDecile": 4.2,
+                "expectedProduction": [
+                  0.059556997230022904,
+                  0.292479642781706,
+                  0.3958284689892426,
+                  0.1199409758253539
+                ],
+                "remainingInventory": [
+                  0.7126666666666667,
+                  1.51,
+                  3.041333333333333,
+                  1.312
+                ]
+              },
+              {
+                "id": "wait",
+                "name": "Keep resources / wait",
+                "available": true,
+                "score": 2.752838645032759,
+                "meanValue": 2.92,
+                "deviation": 1.202885419868964,
+                "standardError": 0.031058367990321425,
+                "attemptSuccessRate": 1,
+                "primaryProbability": 0.5166666666666667,
+                "meanCompletionTurn": 4.166451612903225,
+                "lowerDecile": 2,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.292479642781706,
+                  0.3958284689892426,
+                  0.1199409758253539
+                ],
+                "remainingInventory": [
+                  0.54,
+                  1.482,
+                  3.078666666666667,
+                  1.5773333333333333
+                ]
+              },
+              {
+                "id": "candidate-2",
+                "name": "Exchange surplus fiber",
+                "available": true,
+                "score": 1.184790347091086,
+                "meanValue": 1.424,
+                "deviation": 1.685691944968989,
+                "standardError": 0.043524378864672565,
+                "attemptSuccessRate": 0.5153333333333333,
+                "primaryProbability": 0.25266666666666665,
+                "meanCompletionTurn": 4.192612137203167,
+                "lowerDecile": 0,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.292479642781706,
+                  0.3958284689892426,
+                  0.1199409758253539
+                ],
+                "remainingInventory": [
+                  0.25733333333333336,
+                  2.965333333333333,
+                  3.6066666666666665,
+                  2.2813333333333334
+                ]
+              }
+            ],
+            "events": [
+              {
+                "label": "A",
+                "probability": 0.19175091240369754
+              },
+              {
+                "label": "B",
+                "probability": 0.292479642781706
+              },
+              {
+                "label": "C",
+                "probability": 0.3958284689892426
+              },
+              {
+                "label": "D",
+                "probability": 0.1199409758253539
+              }
+            ],
+            "elapsedMs": 9.930000000000007,
+            "primaryGoal": "Deliver a charter"
+          }
+        },
+        {
+          "id": "scenario-2-positive",
+          "name": "Sensitivity 2 +",
+          "eventProbabilities": [
+            {
+              "id": "a",
+              "probability": 0.19556103723629226
+            },
+            {
+              "id": "b",
+              "probability": 0.35082027373746044
+            },
+            {
+              "id": "c",
+              "probability": 0.28121703621620125
+            },
+            {
+              "id": "d",
+              "probability": 0.17240165281004602
+            }
+          ],
+          "candidateSuccess": [
+            {
+              "id": "candidate-1",
+              "probability": 0.3105001991614699
+            },
+            {
+              "id": "candidate-2",
+              "probability": 0.7310732720419765
+            }
+          ],
+          "result": {
+            "trials": 1500,
+            "horizon": 8,
+            "ranking": [
+              {
+                "id": "candidate-1",
+                "name": "Expand production",
+                "available": true,
+                "score": 2.7264649803063787,
+                "meanValue": 2.890399999999975,
+                "deviation": 1.1777667454410528,
+                "standardError": 0.030409806605400717,
+                "attemptSuccessRate": 0.312,
+                "primaryProbability": 0.44266666666666665,
+                "meanCompletionTurn": 4.260542168674699,
+                "lowerDecile": 2,
+                "upperDecile": 4.2,
+                "expectedProduction": [
+                  0.06072174101009238,
+                  0.35082027373746044,
+                  0.28121703621620125,
+                  0.17240165281004602
+                ],
+                "remainingInventory": [
+                  0.7733333333333333,
+                  1.904,
+                  2.2706666666666666,
+                  1.5773333333333333
+                ]
+              },
+              {
+                "id": "wait",
+                "name": "Keep resources / wait",
+                "available": true,
+                "score": 2.6391421036779614,
+                "meanValue": 2.776,
+                "deviation": 1.0834315852881535,
+                "standardError": 0.027974083243840795,
+                "attemptSuccessRate": 1,
+                "primaryProbability": 0.416,
+                "meanCompletionTurn": 4.011217948717949,
+                "lowerDecile": 2,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.35082027373746044,
+                  0.28121703621620125,
+                  0.17240165281004602
+                ],
+                "remainingInventory": [
+                  0.612,
+                  1.9026666666666667,
+                  2.324,
+                  1.8613333333333333
+                ]
+              },
+              {
+                "id": "candidate-2",
+                "name": "Exchange surplus fiber",
+                "available": true,
+                "score": 0.6151407518682663,
+                "meanValue": 0.7533333333333333,
+                "deviation": 1.3625303258602683,
+                "standardError": 0.0351803817383959,
+                "attemptSuccessRate": 0.7306666666666667,
+                "primaryProbability": 0.11466666666666667,
+                "meanCompletionTurn": 3.9127906976744184,
+                "lowerDecile": 0,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.35082027373746044,
+                  0.28121703621620125,
+                  0.17240165281004602
+                ],
+                "remainingInventory": [
+                  0.162,
+                  4.053333333333334,
+                  2.9266666666666667,
+                  2.98
+                ]
+              }
+            ],
+            "events": [
+              {
+                "label": "A",
+                "probability": 0.19556103723629226
+              },
+              {
+                "label": "B",
+                "probability": 0.35082027373746044
+              },
+              {
+                "label": "C",
+                "probability": 0.28121703621620125
+              },
+              {
+                "label": "D",
+                "probability": 0.17240165281004602
+              }
+            ],
+            "elapsedMs": 5.100500000000011,
+            "primaryGoal": "Deliver a charter"
+          }
+        },
+        {
+          "id": "scenario-2-negative",
+          "name": "Sensitivity 2 −",
+          "eventProbabilities": [
+            {
+              "id": "a",
+              "probability": 0.1318730038138285
+            },
+            {
+              "id": "b",
+              "probability": 0.31227612749170575
+            },
+            {
+              "id": "c",
+              "probability": 0.39609008612925817
+            },
+            {
+              "id": "d",
+              "probability": 0.15976078256520776
+            }
+          ],
+          "candidateSuccess": [
+            {
+              "id": "candidate-1",
+              "probability": 0.68949980083853
+            },
+            {
+              "id": "candidate-2",
+              "probability": 0.5689267279580236
+            }
+          ],
+          "result": {
+            "trials": 1500,
+            "horizon": 8,
+            "ranking": [
+              {
+                "id": "wait",
+                "name": "Keep resources / wait",
+                "available": true,
+                "score": 2.797364066942867,
+                "meanValue": 2.949333333333333,
+                "deviation": 1.1753437322285298,
+                "standardError": 0.030347244673269106,
+                "attemptSuccessRate": 1,
+                "primaryProbability": 0.5226666666666666,
+                "meanCompletionTurn": 4.016581632653061,
+                "lowerDecile": 2,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.31227612749170575,
+                  0.39609008612925817,
+                  0.15976078256520776
+                ],
+                "remainingInventory": [
+                  0.5253333333333333,
+                  1.604,
+                  3.0566666666666666,
+                  1.9073333333333333
+                ]
+              },
+              {
+                "id": "candidate-1",
+                "name": "Expand production",
+                "available": true,
+                "score": 2.6985333139953633,
+                "meanValue": 2.8890666666666105,
+                "deviation": 1.3054400773516546,
+                "standardError": 0.033706317860364536,
+                "attemptSuccessRate": 0.6853333333333333,
+                "primaryProbability": 0.4593333333333333,
+                "meanCompletionTurn": 4.65166908563135,
+                "lowerDecile": 2,
+                "upperDecile": 4.2,
+                "expectedProduction": [
+                  0.09092640986561346,
+                  0.31227612749170575,
+                  0.39609008612925817,
+                  0.15976078256520776
+                ],
+                "remainingInventory": [
+                  0.704,
+                  1.6746666666666667,
+                  3.183333333333333,
+                  1.2293333333333334
+                ]
+              },
+              {
+                "id": "candidate-2",
+                "name": "Exchange surplus fiber",
+                "available": true,
+                "score": 1.0767100119409323,
+                "meanValue": 1.2946666666666666,
+                "deviation": 1.6544399522362712,
+                "standardError": 0.04271745588207515,
+                "attemptSuccessRate": 0.5633333333333334,
+                "primaryProbability": 0.228,
+                "meanCompletionTurn": 4.0964912280701755,
+                "lowerDecile": 0,
+                "upperDecile": 4,
+                "expectedProduction": [
+                  0,
+                  0.31227612749170575,
+                  0.39609008612925817,
+                  0.15976078256520776
+                ],
+                "remainingInventory": [
+                  0.226,
+                  3.232666666666667,
+                  3.646,
+                  2.678
+                ]
+              }
+            ],
+            "events": [
+              {
+                "label": "A",
+                "probability": 0.1318730038138285
+              },
+              {
+                "label": "B",
+                "probability": 0.31227612749170575
+              },
+              {
+                "label": "C",
+                "probability": 0.39609008612925817
+              },
+              {
+                "label": "D",
+                "probability": 0.15976078256520776
+              }
+            ],
+            "elapsedMs": 3.6270839999999964,
+            "primaryGoal": "Deliver a charter"
+          }
+        }
+      ],
+      "requestedForecasts": 5,
+      "eventSpread": 0.3,
+      "successSpread": 0.2,
+      "ranking": [
+        {
+          "id": "candidate-1",
+          "name": "Expand production",
+          "available": true,
+          "nominal": {
+            "id": "candidate-1",
+            "name": "Expand production",
+            "available": true,
+            "score": 2.776018532699488,
+            "meanValue": 2.9521333333332906,
+            "deviation": 1.233045869201877,
+            "standardError": 0.03183710744352479,
+            "attemptSuccessRate": 0.5006666666666667,
+            "primaryProbability": 0.472,
+            "meanCompletionTurn": 4.497175141242938,
+            "lowerDecile": 2,
+            "upperDecile": 4.2,
+            "expectedProduction": [
+              0.08333333333333333,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.772,
+              1.7813333333333334,
+              2.6433333333333335,
+              1.4106666666666667
+            ]
+          },
+          "decision": {
+            "id": "candidate-1",
+            "consensus": 0.75,
+            "disagreement": 0.22360679774997896,
+            "meanRank": 1.5000000000000002,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.5,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 2.7335776906745104,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 3.042338666666626,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.45600000000000007,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.2300148148148148,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 2,
+                "rank": 1.5,
+                "rankScore": 0.75,
+                "firstChoiceShare": 0.5
+              }
+            ]
+          },
+          "forecast": {
+            "id": "candidate-1",
+            "consensus": 0.9,
+            "disagreement": 0.2,
+            "meanRank": 1.2000000000000002,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.8,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 2.776018532699488,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 2.6632676773466635,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 2.8036039490246583,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 2.7264649803063787,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 2.6985333139953633,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              }
+            ]
+          },
+          "meanValue": 2.909653333333293,
+          "utilitySpread": 0.05746939514018463,
+          "utilityRange": [
+            2.82493333333328,
+            2.9917333333333076
+          ],
+          "meanPrimaryProbability": 0.45600000000000007,
+          "primaryProbabilityRange": [
+            0.37066666666666664,
+            0.5353333333333333
+          ],
+          "meanCompletionTurn": 4.4602339181286546,
+          "withinOutcomeDeviation": 1.2361062852540994,
+          "totalOutcomeDeviation": 1.237441505616515
+        },
+        {
+          "id": "wait",
+          "name": "Keep resources / wait",
+          "available": true,
+          "nominal": {
+            "id": "wait",
+            "name": "Keep resources / wait",
+            "available": true,
+            "score": 2.7059323857196973,
+            "meanValue": 2.8506666666666667,
+            "deviation": 1.1297637904545454,
+            "standardError": 0.029170375637190802,
+            "attemptSuccessRate": 1,
+            "primaryProbability": 0.46266666666666667,
+            "meanCompletionTurn": 4.093659942363113,
+            "lowerDecile": 2,
+            "upperDecile": 4,
+            "expectedProduction": [
+              0,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.5746666666666667,
+              1.764,
+              2.662,
+              1.8846666666666667
+            ]
+          },
+          "decision": {
+            "id": "wait",
+            "consensus": 0.7500000000000001,
+            "disagreement": 0.22360679774997896,
+            "meanRank": 1.5,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.5,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 2.70060094390597,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 2.982498666666667,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.4603999999999999,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.25322962962962964,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 2,
+                "rank": 1.5,
+                "rankScore": 0.75,
+                "firstChoiceShare": 0.5
+              }
+            ]
+          },
+          "forecast": {
+            "id": "wait",
+            "consensus": 0.6000000000000001,
+            "disagreement": 0.2,
+            "meanRank": 1.8,
+            "rankRange": [
+              1,
+              2
+            ],
+            "firstChoiceSupport": 0.2,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 2.7059323857196973,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 2.6077275181565645,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 2.752838645032759,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 2.6391421036779614,
+                "rank": 2,
+                "rankScore": 0.5,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 2.797364066942867,
+                "rank": 1,
+                "rankScore": 1,
+                "firstChoiceShare": 1
+              }
+            ]
+          },
+          "meanValue": 2.844266666666667,
+          "utilitySpread": 0.08440494982852338,
+          "utilityRange": [
+            2.7253333333333334,
+            2.949333333333333
+          ],
+          "meanPrimaryProbability": 0.4603999999999999,
+          "primaryProbabilityRange": [
+            0.384,
+            0.5226666666666666
+          ],
+          "meanCompletionTurn": 4.049811757891689,
+          "withinOutcomeDeviation": 1.1290510469711574,
+          "totalOutcomeDeviation": 1.1322015996377246
+        },
+        {
+          "id": "candidate-2",
+          "name": "Exchange surplus fiber",
+          "available": true,
+          "nominal": {
+            "id": "candidate-2",
+            "name": "Exchange surplus fiber",
+            "available": true,
+            "score": 0.8410805787041398,
+            "meanValue": 1.0266666666666666,
+            "deviation": 1.535997685183441,
+            "standardError": 0.0396592896968574,
+            "attemptSuccessRate": 0.6466666666666666,
+            "primaryProbability": 0.17,
+            "meanCompletionTurn": 4.070588235294117,
+            "lowerDecile": 0,
+            "upperDecile": 4,
+            "expectedProduction": [
+              0,
+              0.3333333333333333,
+              0.3333333333333333,
+              0.16666666666666666
+            ],
+            "remainingInventory": [
+              0.19333333333333333,
+              3.6493333333333333,
+              3.247333333333333,
+              2.8306666666666667
+            ]
+          },
+          "decision": {
+            "id": "candidate-2",
+            "consensus": 0,
+            "disagreement": 0,
+            "meanRank": 3.0000000000000004,
+            "rankRange": [
+              3,
+              3
+            ],
+            "firstChoiceSupport": 0,
+            "predictions": [
+              {
+                "modelId": "risk-adjusted",
+                "rawScore": 0.845295628768981,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "expected-utility",
+                "rawScore": 1.2188186666666667,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-reliability",
+                "rawScore": 0.17,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "goal-speed",
+                "rawScore": 0.0927111111111111,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "downside",
+                "rawScore": 0,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              }
+            ]
+          },
+          "forecast": {
+            "id": "candidate-2",
+            "consensus": 0,
+            "disagreement": 0,
+            "meanRank": 3.0000000000000004,
+            "rankRange": [
+              3,
+              3
+            ],
+            "firstChoiceSupport": 0,
+            "predictions": [
+              {
+                "modelId": "nominal",
+                "rawScore": 0.8410805787041398,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-positive",
+                "rawScore": 0.5087564542404803,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-1-negative",
+                "rawScore": 1.184790347091086,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-positive",
+                "rawScore": 0.6151407518682663,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              },
+              {
+                "modelId": "scenario-2-negative",
+                "rawScore": 1.0767100119409323,
+                "rank": 3,
+                "rankScore": 0,
+                "firstChoiceShare": 0
+              }
+            ]
+          },
+          "meanValue": 1.0197333333333334,
+          "utilitySpread": 0.31183745053401707,
+          "utilityRange": [
+            0.6,
+            1.424
+          ],
+          "meanPrimaryProbability": 0.17,
+          "primaryProbabilityRange": [
+            0.08466666666666667,
+            0.25266666666666665
+          ],
+          "meanCompletionTurn": 4.091764705882353,
+          "withinOutcomeDeviation": 1.5041170167244302,
+          "totalOutcomeDeviation": 1.5361024039938078
+        }
+      ],
+      "elapsedMs": 31.52487500000001
+    }
+  }
+}

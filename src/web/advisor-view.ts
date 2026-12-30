@@ -2,14 +2,26 @@
 
 import {
   createTableModel,
+  DEFAULT_TABLE_MODELS,
   deserializeTableModel,
   placementCandidate,
+  TABLE_ENSEMBLE_MODELS,
+  TABLE_MODEL_LABELS,
   validateTableModel,
 } from '../advisor/index.ts';
-import type { AdvisorResult, TableCandidate, TableCell, TableModel } from '../advisor/index.ts';
+import type {
+  AdvisorResult,
+  TableCandidate,
+  TableCell,
+  TableDecisionModel,
+  TableEnsembleAvailable,
+  TableEnsembleResult,
+  TableModel,
+} from '../advisor/index.ts';
 import type { View } from './context.ts';
 import { createWorker } from './context.ts';
 import { drawAdvisorBoard } from './board.ts';
+import { consensusIndicators, consensusRow, leaderNames, modelBreakdown } from './ensemble-ui.ts';
 import { STUDY_REFERENCES, COMPATIBILITY_URL } from './references.ts';
 import {
   downloadJson,
@@ -25,6 +37,33 @@ import {
 } from './dom.ts';
 
 const STORAGE = 'archipelago.table-advisor.v1';
+const ANALYSIS_STORAGE = 'archipelago.table-analysis.v1';
+interface AnalysisPreferences {
+  mode: 'monte-carlo' | 'ensemble';
+  members: TableDecisionModel[];
+  forecastPairs: number;
+  eventSpread: number;
+  successSpread: number;
+}
+function validAnalysisPreferences(value: unknown): value is AnalysisPreferences {
+  if (!value || typeof value !== 'object') return false;
+  const preferences = value as AnalysisPreferences;
+  return (
+    ['monte-carlo', 'ensemble'].includes(preferences.mode) &&
+    Array.isArray(preferences.members) &&
+    new Set(preferences.members).size === preferences.members.length &&
+    preferences.members.every((id) => TABLE_ENSEMBLE_MODELS.includes(id)) &&
+    Number.isInteger(preferences.forecastPairs) &&
+    preferences.forecastPairs >= 0 &&
+    preferences.forecastPairs <= 4 &&
+    Number.isFinite(preferences.eventSpread) &&
+    preferences.eventSpread >= 0 &&
+    preferences.eventSpread < 1 &&
+    Number.isFinite(preferences.successSpread) &&
+    preferences.successSpread >= 0 &&
+    preferences.successSpread <= 1
+  );
+}
 const COLORS = [
   '#adedd0',
   '#a9d6f5',
@@ -41,6 +80,14 @@ export class AdvisorView implements View {
   private model: TableModel;
   private selected: string | null = null;
   private result: AdvisorResult | null = null;
+  private ensembleResult: TableEnsembleResult | null = null;
+  private analysis: AnalysisPreferences = {
+    mode: 'monte-carlo',
+    members: [...DEFAULT_TABLE_MODELS],
+    forecastPairs: 2,
+    eventSpread: 0.1,
+    successSpread: 0.1,
+  };
   private worker: Worker | null = null;
   private busy = false;
   private message = '';
@@ -54,6 +101,8 @@ export class AdvisorView implements View {
     } catch {
       this.model = createTableModel();
     }
+    const preferences = loadLocal<unknown>(ANALYSIS_STORAGE);
+    if (validAnalysisPreferences(preferences)) this.analysis = preferences;
     this.selected = this.model.cells[0]?.id ?? null;
   }
   show(root: HTMLElement): void {
@@ -88,8 +137,17 @@ export class AdvisorView implements View {
   private changed(): void {
     this.stop();
     this.result = null;
+    this.ensembleResult = null;
     this.message = '';
     this.save();
+    this.render();
+  }
+  private analysisChanged(): void {
+    this.stop();
+    this.result = null;
+    this.ensembleResult = null;
+    this.message = '';
+    saveLocal(ANALYSIS_STORAGE, this.analysis);
     this.render();
   }
   private uid(prefix: string, existing: readonly { id: string }[]): string {
@@ -105,6 +163,8 @@ export class AdvisorView implements View {
     try {
       validateTableModel(this.model);
       this.stop();
+      this.result = null;
+      this.ensembleResult = null;
       this.busy = true;
       this.message = '';
       this.render();
@@ -113,16 +173,31 @@ export class AdvisorView implements View {
       worker.onmessage = ({ data }) => {
         if (worker !== this.worker) return;
         if (data.kind === 'advisor-result') this.result = data.result;
+        if (data.kind === 'advisor-ensemble-result') this.ensembleResult = data.result;
         if (data.kind === 'error') this.message = data.message;
         this.stop();
         this.render();
       };
       worker.onerror = () => {
+        if (worker !== this.worker) return;
         this.message = 'The calculation could not finish.';
         this.stop();
         this.render();
       };
-      worker.postMessage({ kind: 'advisor', model: this.model });
+      worker.postMessage(
+        this.analysis.mode === 'ensemble'
+          ? {
+              kind: 'advisor-ensemble',
+              model: this.model,
+              options: {
+                members: this.analysis.members.map((model) => ({ model })),
+                forecastPairs: this.analysis.forecastPairs,
+                eventSpread: this.analysis.eventSpread,
+                successSpread: this.analysis.successSpread,
+              },
+            }
+          : { kind: 'advisor', model: this.model },
+      );
     } catch (error) {
       this.message = errorMessage(error);
       this.render();
@@ -162,9 +237,48 @@ export class AdvisorView implements View {
     return `<section class="panel"><div class="section-line"><h2>Legal candidate decisions</h2><button class="secondary small-button" id="add-candidate">Add option</button></div><p class="muted compact">Set the costs, gains and production changes for moves allowed at your table. Waiting is always evaluated.</p>${this.model.candidates.map((candidate, index) => `<div class="editable-card"><div class="editor-title"><label>Option name<input data-group="candidate" data-index="${index}" data-field="name" value="${e(candidate.name)}"></label><label>Immediate utility<input type="number" step="0.5" data-group="candidate" data-index="${index}" data-field="value" value="${candidate.value}"></label><label>Success %<input type="number" min="0" max="100" step="1" data-group="candidate" data-index="${index}" data-field="successProbability" value="${Math.round((candidate.successProbability ?? 1) * 100)}"></label><button class="text-button danger" data-remove-candidate="${index}">Remove</button></div><div class="candidate-vectors"><div><h4>Spend</h4>${this.resourceVector(candidate.cost, 'candidate', index, 'cost')}</div><div><h4>Receive</h4>${this.resourceVector(candidate.gain, 'candidate', index, 'gain')}</div></div>${candidate.changes.map((change, ci) => `<div class="change-row"><label>Region<select data-group="change" data-index="${index}" data-change="${ci}" data-field="cell">${this.model.cells.map((cell) => `<option value="${e(cell.id)}" ${cell.id === change.cell ? 'selected' : ''}>${e(cell.label || cell.id)}</option>`).join('')}</select></label><label>Units Δ<input type="number" min="-20" max="20" data-group="change" data-index="${index}" data-change="${ci}" data-field="unitsDelta" value="${change.unitsDelta}"></label><label>Yield Δ<input type="number" min="-20" max="20" data-group="change" data-index="${index}" data-change="${ci}" data-field="yieldDelta" value="${change.yieldDelta}"></label><label>Production status<select data-group="change" data-index="${index}" data-change="${ci}" data-field="blocked"><option value="keep" ${change.blocked === undefined ? 'selected' : ''}>Keep</option><option value="on" ${change.blocked === false ? 'selected' : ''}>Enabled</option><option value="off" ${change.blocked === true ? 'selected' : ''}>Blocked</option></select></label><button class="text-button danger" data-remove-change="${index}:${ci}">Remove</button></div>`).join('')}<button class="text-button" data-add-change="${index}" ${!this.model.cells.length ? 'disabled' : ''}>+ Production change</button></div>`).join('')}</section>`;
   }
 
+  private ensembleSettings(): string {
+    if (this.analysis.mode !== 'ensemble') return '';
+    const a = this.analysis;
+    return `<details ${this.ensembleResult ? '' : 'open'} class="ensemble-settings"><summary>Decision models and forecast assumptions</summary><div class="module-choice-row">${TABLE_ENSEMBLE_MODELS.map((model) => `<label class="checkbox-label"><input type="checkbox" data-table-ensemble-model="${model}" ${a.members.includes(model) ? 'checked' : ''} ${!this.model.goals.length && ['goal-reliability', 'goal-speed'].includes(model) ? 'disabled' : ''}>${e(TABLE_MODEL_LABELS[model])}</label>`).join('')}</div><div class="form-grid two compact"><label>Forecast variants<select id="table-forecast-count">${[0, 1, 2, 3, 4].map((pairs) => `<option value="${pairs}" ${a.forecastPairs === pairs ? 'selected' : ''}>${1 + 2 * pairs}${pairs === 0 ? ' (nominal only)' : ''}</option>`).join('')}</select></label><label>Event weight spread (%)<input id="table-event-spread" type="number" min="0" max="95" step="5" value="${number(a.eventSpread * 100, 0)}"></label><label>Move success spread (pp)<input id="table-success-spread" type="number" min="0" max="100" step="5" value="${number(a.successSpread * 100, 0)}"></label></div><small>Forecast variants perturb entered event weights and contingent move probabilities. Set spread to zero for known inputs. Select at least two applicable decision models.</small></details>`;
+  }
+
+  private ensembleRanking(): string {
+    const result = this.ensembleResult;
+    if (!result)
+      return '<div class="empty"><strong>Ready for ensemble analysis.</strong><p>Compare decision models on your entered scenario and see how forecasts change under alternate assumptions.</p></div>';
+    const best = result.ranking.find((row): row is TableEnsembleAvailable => row.available)!;
+    const describe = (id: string) => result.ranking.find((row) => row.id === id)!.name;
+    const goal = result.nominal.primaryGoal;
+    const probabilities = (row: TableEnsembleAvailable) =>
+      goal
+        ? `${pct(row.meanPrimaryProbability, 1)} (${pct(row.primaryProbabilityRange[0], 1)}–${pct(row.primaryProbabilityRange[1], 1)})`
+        : 'No primary goal';
+    return `<div class="ensemble-summary"><span class="small-label">${result.decisionConsensus.leaders.length > 1 ? 'Consensus leaders (tied)' : 'Ensemble recommendation'}</span><h3>${e(leaderNames(result.decisionConsensus, describe))}</h3>${consensusIndicators(result.decisionConsensus)}${result.decisionConsensus.leaders.length > 1 ? `<small>Forecast details for ${e(best.name)}. Compare each tied alternative below.</small>` : ''}<div class="ensemble-metrics"><div><small>Mean forecast utility ± model SD</small><strong>${number(best.meanValue, 2)} ± ${number(best.utilitySpread, 2)}</strong></div><div><small>Primary goal chance · forecast range</small><strong>${probabilities(best)}</strong></div><div><small>First-choice forecast votes</small><strong>${pct(best.forecast.firstChoiceSupport, 1)}</strong></div><div><small>Nominal Monte Carlo SE</small><strong>${number(best.nominal.standardError, 3)}</strong></div></div><small>${result.decisionConsensus.members.length} decision models · ${result.forecasts.length} distinct forecasts of ${result.requestedForecasts} requested · ${(result.nominal.trials * result.forecasts.length).toLocaleString()} trials per candidate · ${number(result.elapsedMs, 0)} ms</small></div><div class="ranking-list">${result.ranking.map((row, index) => `<article class="option-result ${result.decisionConsensus.leaders.includes(row.id) ? 'best' : ''}"><div><strong>${index + 1}. ${e(row.name)}</strong>${row.available ? `<b>${pct(row.decision.consensus, 1)}</b>` : '<span>Unavailable</span>'}</div>${row.available ? `${consensusRow(row.decision)}<small>Mean utility ${number(row.meanValue, 2)} ± ${number(row.utilitySpread, 2)} model SD · range ${number(row.utilityRange[0], 2)}–${number(row.utilityRange[1], 2)} · goal chance ${probabilities(row)}</small><small>Forecast votes ${pct(row.forecast.firstChoiceSupport, 1)} · rank SD ${number(row.forecast.disagreement * 100, 1)} pp · within-forecast outcome SD ${number(row.withinOutcomeDeviation, 2)} · nominal MC SE ${number(row.nominal.standardError, 3)}</small>` : `<small>${e(row.nominal.reason)}</small>`}</article>`).join('')}</div>${modelBreakdown(result.decisionConsensus, describe, 'Decision-model votes and ranks')}${modelBreakdown(result.forecastConsensus, describe, 'Forecast-model votes and ranks')}<details class="ensemble-details"><summary>Forecast assumptions</summary><div class="ensemble-votes">${result.forecasts
+      .map(
+        (forecast) =>
+          `<div class="ensemble-vote"><strong>${e(forecast.name)}</strong><small>${forecast.eventProbabilities.map((event) => `${e(this.model.events.find((item) => item.id === event.id)?.label ?? event.id)} ${pct(event.probability, 1)}`).join(' · ')}</small>${forecast.candidateSuccess
+            .filter((candidate) => {
+              const original =
+                this.model.candidates.find((item) => item.id === candidate.id)
+                  ?.successProbability ?? 1;
+              return original > 0 && original < 1;
+            })
+            .map(
+              (candidate) =>
+                `<small>${e(this.model.candidates.find((item) => item.id === candidate.id)?.name ?? candidate.id)} ${pct(candidate.probability, 1)}</small>`,
+            )
+            .join('')}</div>`,
+      )
+      .join(
+        '',
+      )}</div></details><p class="muted compact ensemble-note">Decision votes compare scoring objectives. Forecast spread measures sensitivity to the selected input ranges. Monte Carlo standard error measures sampling precision within a forecast.</p><button class="secondary small-button" id="export-table-ensemble">Export ensemble analysis</button>`;
+  }
+
   private ranking(): string {
     if (this.busy)
-      return '<div class="analysis-status"><span class="spinner"></span> Sampling the shared production events…</div>';
+      return `<div class="analysis-status"><span class="spinner"></span> ${this.analysis.mode === 'ensemble' ? 'Comparing forecast variants and decision models…' : 'Sampling the shared production events…'}</div>`;
+    if (this.analysis.mode === 'ensemble') return this.ensembleRanking();
     if (!this.result)
       return '<div class="empty"><strong>Ready to evaluate your table.</strong><p>Enter stock, event weights, priorities and candidate decisions, then analyze.</p></div>';
     const available = this.result.ranking.filter((row) => row.available);
@@ -189,7 +303,7 @@ export class AdvisorView implements View {
         : ''
     }
     <div class="advisor-layout"><section class="panel map-panel"><div class="panel-heading"><div><h2>Editable table map</h2><p>${this.model.cells.length} regions · click a cell to edit its production</p></div><div class="toolbar"><button class="secondary small-button" id="add-cell">Add region</button><button class="secondary small-button" id="blank-grid">Blank grid</button></div></div><canvas id="advisor-board" aria-label="Editable tabletop board map"></canvas><div class="cell-editor">${this.cellEditor()}</div></section>
-    <section class="panel advisor-ranking"><div class="panel-heading"><div><h2>Decision analysis</h2><p>Correlated production and user-defined recipes.</p></div><button class="primary" id="analyze" ${this.busy ? 'disabled' : ''}>${this.busy ? 'Analyzing…' : 'Analyze options'}</button></div><div class="form-grid two compact"><label>Future periods<input data-group="settings" data-field="horizon" type="number" min="1" max="40" value="${this.model.horizon}"></label><label>MC trials<input data-group="settings" data-field="samples" type="number" min="100" max="50000" value="${this.model.samples}"></label><label>Risk preference<input data-group="settings" data-field="riskAversion" type="number" min="0" max="5" step="0.05" value="${this.model.riskAversion}"></label><label>Seed<input data-group="settings" data-field="seed" type="number" value="${this.model.seed}"></label></div><div id="advisor-results">${this.ranking()}</div></section></div>
+    <section class="panel advisor-ranking"><div class="panel-heading"><div><h2>Decision analysis</h2><p>Correlated production and user-defined recipes.</p></div><div class="toolbar"><button class="primary" id="analyze" ${this.busy ? 'disabled' : ''}>${this.busy ? 'Analyzing…' : 'Analyze options'}</button>${this.busy ? '<button class="secondary" id="stop-advisor">Stop</button>' : ''}</div></div><label class="compact">Analysis method<select id="advisor-analysis-mode"><option value="monte-carlo" ${this.analysis.mode === 'monte-carlo' ? 'selected' : ''}>Monte Carlo simulation</option><option value="ensemble" ${this.analysis.mode === 'ensemble' ? 'selected' : ''}>Ensemble consensus & uncertainty</option></select></label><div class="form-grid two compact"><label>Future periods<input data-group="settings" data-field="horizon" type="number" min="1" max="40" value="${this.model.horizon}"></label><label>${this.analysis.mode === 'ensemble' ? 'MC trials per forecast' : 'MC trials'}<input data-group="settings" data-field="samples" type="number" min="100" max="50000" value="${this.model.samples}"></label><label>Risk preference<input data-group="settings" data-field="riskAversion" type="number" min="0" max="5" step="0.05" value="${this.model.riskAversion}"></label><label>Seed<input data-group="settings" data-field="seed" type="number" value="${this.model.seed}"></label></div>${this.ensembleSettings()}<div id="advisor-results">${this.ranking()}</div></section></div>
     <div class="two-grid tabletop-inputs">${this.resources()}${this.events()}</div><div class="two-grid tabletop-inputs">${this.goals()}${this.candidates()}</div><div class="notice"><strong>Use with your physical table.</strong> Record the events, production ownership, resources and candidate moves allowed by the edition or scenario you are playing. The advisor simulates those inputs locally. Official external rulebook links are available in Learn.</div>`;
     this.bind();
     requestAnimationFrame(() => this.draw());
@@ -285,6 +399,7 @@ export class AdvisorView implements View {
     // edits and analysis rebuild the full view; ordinary input changes update it in place.
     this.stop();
     this.result = null;
+    this.ensembleResult = null;
     this.message = '';
     this.save();
     if (this.root) {
@@ -295,6 +410,7 @@ export class AdvisorView implements View {
         analyze.disabled = false;
         analyze.textContent = 'Analyze options';
       }
+      this.root.querySelector('#stop-advisor')?.remove();
       const probabilities = this.root.querySelectorAll('.probability');
       const sum = this.model.events.reduce((total, event) => total + event.weight, 0);
       probabilities.forEach((node, index) => {
@@ -379,6 +495,57 @@ export class AdvisorView implements View {
       'change',
     );
     element(root, '#analyze').addEventListener('click', () => this.analyze());
+    element<HTMLSelectElement>(root, '#advisor-analysis-mode').addEventListener(
+      'change',
+      (event) => {
+        this.analysis.mode = (event.target as HTMLSelectElement)
+          .value as AnalysisPreferences['mode'];
+        this.analysisChanged();
+      },
+    );
+    root.querySelector('#stop-advisor')?.addEventListener('click', () => {
+      this.stop();
+      this.message = 'Analysis stopped.';
+      this.render();
+    });
+    listen(
+      root,
+      '[data-table-ensemble-model]',
+      (event) => {
+        const input = event.currentTarget as HTMLInputElement;
+        const model = input.dataset.tableEnsembleModel as TableDecisionModel;
+        this.analysis.members = TABLE_ENSEMBLE_MODELS.filter((id) =>
+          id === model ? input.checked : this.analysis.members.includes(id),
+        );
+        this.analysisChanged();
+      },
+      'change',
+    );
+    root
+      .querySelector<HTMLSelectElement>('#table-forecast-count')
+      ?.addEventListener('change', (event) => {
+        this.analysis.forecastPairs = Number((event.currentTarget as HTMLSelectElement).value);
+        this.analysisChanged();
+      });
+    root
+      .querySelector<HTMLInputElement>('#table-event-spread')
+      ?.addEventListener('change', (event) => {
+        this.analysis.eventSpread = Number((event.currentTarget as HTMLInputElement).value) / 100;
+        this.analysisChanged();
+      });
+    root
+      .querySelector<HTMLInputElement>('#table-success-spread')
+      ?.addEventListener('change', (event) => {
+        this.analysis.successSpread = Number((event.currentTarget as HTMLInputElement).value) / 100;
+        this.analysisChanged();
+      });
+    root.querySelector('#export-table-ensemble')?.addEventListener('click', () => {
+      downloadJson('tabletop-ensemble-analysis.json', {
+        model: this.model,
+        options: this.analysis,
+        analysis: this.ensembleResult,
+      });
+    });
     element(root, '#add-cell').addEventListener('click', () => this.addCell());
     element(root, '#blank-grid').addEventListener('click', () => {
       if (
@@ -522,9 +689,14 @@ export class AdvisorView implements View {
     });
     element<HTMLInputElement>(root, '#table-import').addEventListener('change', async (event) => {
       try {
-        this.model = deserializeTableModel(
-          JSON.stringify(await readJsonFile(event.target as HTMLInputElement)),
-        );
+        const imported = await readJsonFile(event.target as HTMLInputElement);
+        if (imported && typeof imported === 'object' && 'model' in imported) {
+          this.model = deserializeTableModel(JSON.stringify(imported.model));
+          if ('options' in imported && validAnalysisPreferences(imported.options)) {
+            this.analysis = imported.options;
+            saveLocal(ANALYSIS_STORAGE, this.analysis);
+          }
+        } else this.model = deserializeTableModel(JSON.stringify(imported));
         this.selected = this.model.cells[0]?.id ?? null;
         this.changed();
       } catch (error) {

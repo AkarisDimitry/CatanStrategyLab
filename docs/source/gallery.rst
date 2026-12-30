@@ -20,6 +20,16 @@ Reproducible gallery
    and :download:`five-module random benchmark <../../public/examples/random_benchmark_modules.json>`.
    Compare the agents in the `interactive Rankings view <https://akarisdimitry.github.io/CatanStrategyLab/#rankings>`__.
 
+.. figure:: ../../public/examples/ensemble_dashboard.png
+   :alt: Common-candidate model rank scores and individual ranks, tabletop vote agreement, and forecast utility ranges
+   :width: 100%
+
+   Actual six-agent analysis of a recorded Archipelago move and five-model
+   analysis of an illustrative uncertain tabletop situation. Download the
+   :download:`ensemble input states and results <../../public/examples/ensemble_example.json>`.
+   The decision-model vote split and the between-forecast ranges are shown
+   separately from Monte Carlo sampling standard errors.
+
 .. figure:: ../../public/examples/advisor_dashboard.png
    :alt: Editable tabletop input, Monte Carlo ranking, expected production and actual replay scores
    :width: 100%

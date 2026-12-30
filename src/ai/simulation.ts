@@ -69,9 +69,9 @@ export class HybridPolicy implements Policy {
   readonly name = POLICY_LABELS.hybrid;
   private mc: MonteCarloLearningPolicy;
   private neural: NeuralPolicy;
-  constructor(models: ModelBundle) {
+  constructor(models: ModelBundle, candidateLimit = 16) {
     this.mc = new MonteCarloLearningPolicy(models.mc);
-    this.neural = new NeuralPolicy(models.neural);
+    this.neural = new NeuralPolicy(models.neural, 0, candidateLimit);
   }
   rank(state: GameState, actions: readonly Action[]): RankedAction[] {
     const mc = new Map(

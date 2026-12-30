@@ -597,6 +597,127 @@ button.secondary {
 .recommendation small {
   font-size: 0.67rem;
 }
+.ensemble-move {
+  flex: 1;
+  min-width: 0;
+}
+.ensemble-settings,
+.ensemble-details {
+  border: 1px solid #3d617c;
+  background: #192f45;
+  border-radius: 8px;
+  padding: 0.65rem;
+  margin: 0.65rem 0;
+}
+.ensemble-settings summary,
+.ensemble-details summary {
+  cursor: pointer;
+  color: #d7e8fa;
+  font-size: 0.79rem;
+  font-weight: 680;
+}
+.ensemble-settings .module-choice-row {
+  margin: 0.5rem 0 0.65rem;
+}
+.ensemble-summary {
+  background: linear-gradient(135deg, #244c43, #203b50);
+  border: 1px solid #75afa6;
+  border-radius: 9px;
+  padding: 0.78rem;
+  margin: 0.6rem 0;
+}
+.ensemble-summary h3 {
+  margin-top: 0.24rem;
+}
+.ensemble-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.ensemble-metrics > div {
+  background: #132a3b88;
+  border: 1px solid #779b9e55;
+  border-radius: 7px;
+  padding: 0.48rem;
+}
+.ensemble-metrics small {
+  display: block;
+  font-size: 0.68rem;
+}
+.ensemble-metrics strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1rem;
+  margin-top: 0.18rem;
+  font-variant-numeric: tabular-nums;
+}
+.ensemble-rank-bar {
+  background: #14283c;
+  height: 5px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 0.35rem 0;
+}
+.ensemble-rank-bar i {
+  display: block;
+  height: 100%;
+  background: #9cdbc3;
+  border-radius: inherit;
+}
+.ensemble-votes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0.65rem 0;
+}
+.ensemble-vote {
+  background: #203a52;
+  border-radius: 6px;
+  border: 1px solid #3c5d75;
+  padding: 0.48rem;
+}
+.ensemble-vote small,
+.ensemble-vote strong {
+  display: block;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+.ensemble-table-scroll {
+  margin: 0.6rem 0;
+}
+.ensemble-matrix {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.ensemble-matrix th,
+.ensemble-matrix td {
+  border: 1px solid #45627a55;
+  padding: 0.48rem;
+  min-width: 98px;
+}
+.ensemble-matrix th {
+  background: #243d55;
+  font-weight: 650;
+}
+.ensemble-matrix th:first-child {
+  min-width: 135px;
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.ensemble-matrix small {
+  display: block;
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+.ensemble-note {
+  margin: 0.45rem 0;
+}
 .rank {
   font-weight: 730;
   font-size: 0.8rem;

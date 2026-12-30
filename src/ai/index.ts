@@ -2,6 +2,8 @@ export * from './features.ts';
 export * from './policies.ts';
 export * from './models.ts';
 export * from './simulation.ts';
+export * from './consensus.ts';
+export * from './ensemble.ts';
 export * from './elo.ts';
 export * from './tournament.ts';
 export * from './benchmark.ts';

@@ -14,7 +14,8 @@ Development and reproducibility
 The tests cover deterministic serialization, legal transitions, peer exchange,
 all 32 original module combinations, Monte Carlo updates, neural learning,
 seat scheduling, zero-sum multiplayer Elo, paired random-opponent benchmarks,
-correlated-event advisor forecasts and the actual browser play, advisor,
+correlated-event advisor forecasts, common-candidate ensemble ranks, tied votes,
+forecast-sensitive tabletop decisions and actual browser play, advisor,
 training, rating continuation, rankings and replay workflows.
 
 Train and reproduce results
@@ -32,6 +33,7 @@ Train and reproduce results
    npm run benchmark -- --games-per-seat 100 --players 3 --seed 4201 --modules base --output public/examples/random_benchmark_base.json
    npm run benchmark -- --games-per-seat 100 --players 3 --seed 4202 --modules all --output public/examples/random_benchmark_modules.json
    npm run demo
+   npm run demo:ensemble
 
 To continue a completed rated league, use the previous Elo result and the
 same scenario and search settings with a new seed.

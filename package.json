@@ -18,6 +18,7 @@
     "tournament": "node scripts/tournament.ts",
     "benchmark": "node scripts/benchmark.ts",
     "demo": "node scripts/demo.ts",
+    "demo:ensemble": "node scripts/ensemble-demo.ts",
     "format": "prettier --write src scripts tests index.html vite.config.ts playwright.config.ts",
     "format:check": "prettier --check src scripts tests index.html vite.config.ts playwright.config.ts",
     "test:web": "playwright test"

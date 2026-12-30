@@ -20,6 +20,13 @@ Monte Carlo search reports mean rollout utility, sample count and standard
 error. Learned models return an estimated value. A recommended move can be
 played directly when the acting seat is human.
 
+Choose **Ensemble consensus** in the coach's model selector to analyze a move
+using multiple models. Select the contributing agents, candidate coverage and
+search budget. The result shows a consensus rank score, first-choice vote share,
+inter-model rank disagreement and the lead over the next alternative. When
+several moves tie on consensus, the coach displays the shared leaders. Expand
+the model breakdown to compare individual predictions or export the analysis.
+
 Use Save state to export the complete current game as JSON. Load state validates
 the imported board, network, resources and turn state. The current game is also
 saved in the browser. Local human-controlled seats support hot-seat play.
@@ -33,6 +40,9 @@ engine. Enable any combination. The automated tests run actual matches for all
 32 combinations.
 
 For the separately configurable tabletop planner, see :doc:`advisor`.
+Its Ensemble analysis method combines decision criteria with a configurable
+forecast sensitivity ensemble using the board state and legal alternatives
+you enter.
 
 Evaluate strategies and continue Elo
 ------------------------------------

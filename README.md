@@ -21,6 +21,7 @@ from a physical game.
 - Interactive hex-region map with player networks, depot levels, visible discoveries and legal-action filtering.
 - Human and AI controllers per seat, local hot-seat play, save/load and animated replay.
 - Decision coach with ranked legal moves, adjustable Monte Carlo sampling, and interchangeable learned or heuristic agents.
+- Selectable ensemble analysis with consensus ranks, individual model votes, rank disagreement, shared leaders and forecast sensitivity.
 - Five independent original modules, all 32 combinations integration-tested.
 - Manual table-state editor, correlated-event Monte Carlo forecasts, risk-adjusted candidate rankings, and JSON import/export.
 - Browser workers for self-play learning and seat-balanced tournaments, with reusable model checkpoints.
@@ -84,6 +85,58 @@ results in the base configuration in this evaluation. The hybrid and rollout
 policies provide additional decision options. These finite seeded tournaments
 measure performance against the included lineup of agents, and uncertainty
 intervals and every match are recorded in the result files.
+
+## Ensemble analysis and uncertainty
+
+Choose **Ensemble consensus** in the Play decision coach to combine the
+balanced, expansion and commerce heuristics, Monte Carlo rollout search,
+learned Monte Carlo and the neural value model. The hybrid policy is also
+selectable. Each model scores the same legal-candidate shortlist. The shortlist
+includes screening-model favorites and action categories, and the coverage is
+shown alongside the recommendation. Increase the candidate limit or choose
+all legal actions for a broader analysis.
+
+Individual model scores have different scales. The ensemble converts them into
+normalized midranks, averages the ranks with equal weights by default, and
+reports the first-choice vote share, standard deviation of rank scores, rank
+range and lead over the next candidate. Ties share votes and equal consensus
+scores produce shared leaders. Expand the individual model breakdown to see
+every model's preferred action, raw score and rank. Rollout sampling standard
+errors are reported separately from inter-model disagreement. The API also
+accepts explicit positive model weights.
+
+In the **Table advisor**, choose **Ensemble consensus & uncertainty** to compare
+distinct decision criteria applied to the entered legal alternatives and
+production model. Select risk-adjusted utility, expected utility, primary-goal
+reliability, early completion, downside utility and optional expected
+production. The forecast ensemble evaluates the nominal inputs and symmetric
+variations of uncertain event weights and contingent move probabilities.
+Choose the number of forecast variants and their uncertainty ranges. Set a
+spread to zero for known probabilities. Fixed zero and one success probabilities
+are preserved across all variants. Forecasts share the same Monte Carlo random
+draws, and equivalent input variants are counted once.
+
+The tabletop result shows decision-model votes, forecast-model votes, expected
+utility and goal-probability ranges, model-mean utility spread and the nominal
+Monte Carlo standard error. These quantities distinguish disagreements in
+strategic preferences, sensitivity to the selected scenario assumptions, and
+finite simulation precision. Rank scores summarize relative preferences and
+vote shares measure agreement. Goal chances are estimated from simulated
+outcomes. Export either ensemble analysis as JSON with its input state. The
+table advisor can import its exported ensemble report to restore the scenario
+and analysis settings.
+
+![Actual ensemble decision ranks, vote splits and forecast sensitivity](public/examples/ensemble_dashboard.png)
+
+The [reproducible ensemble example](public/examples/ensemble_example.json)
+includes a recorded Archipelago decision where the leading offer received
+33.3% of first-choice votes from six agents and an illustrative tabletop
+scenario where waiting and expanding share the top consensus with an equal
+50% decision-model vote share. Four of the five distinct forecast variants
+favor expanding. The predicted primary-goal chance for that alternative ranges
+from 37.1% to 53.5% under the configured uncertainty. Reproduce these results
+with `npm run demo:ensemble` and regenerate the gallery using
+`python examples/render_gallery.py`.
 
 ## Rated leagues and random benchmarks
 
@@ -209,6 +262,7 @@ npm run build
 npx playwright install chromium
 npm run test:web
 npm run demo
+npm run demo:ensemble
 pip install -r examples/requirements.txt
 python examples/render_gallery.py
 pip install -r requirements-docs.txt

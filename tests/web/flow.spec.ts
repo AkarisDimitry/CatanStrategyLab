@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { RandomBenchmarkResult, TournamentResult } from '../../src/ai/index.ts';
+import type {
+  GameEnsembleResult,
+  RandomBenchmarkResult,
+  TournamentResult,
+} from '../../src/ai/index.ts';
+import type { TableEnsembleResult } from '../../src/advisor/index.ts';
 
 async function screenshot(page: import('@playwright/test').Page, name: string) {
   if (!process.env.SCREENSHOT_DIR) return;
@@ -99,6 +104,82 @@ test('browser worker trains actual games, evaluates a tournament, and replays a 
     .poll(async () => Number(await page.locator('#replay-frame').inputValue()))
     .toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Pause replay' }).click();
+});
+
+test('ensemble analyzes the same legal choices and reports decision and forecast disagreement', async ({
+  page,
+}) => {
+  await page.goto('/#play');
+  await expect(page.getByText('Included trained models', { exact: true })).toBeVisible();
+  await page.locator('#coach-model').selectOption('ensemble');
+  await expect(page.locator('[data-ensemble-policy]:checked')).toHaveCount(6);
+  await page.locator('#ensemble-candidates').selectOption('12');
+  await page.locator('#ensemble-rollouts').fill('48');
+  await page.locator('#ensemble-rollouts').press('Tab');
+  await page.getByRole('button', { name: 'Analyze', exact: true }).click();
+  await expect(page.locator('.ensemble-summary')).toContainText('Rank disagreement', {
+    timeout: 30_000,
+  });
+  await expect(page.getByRole('button', { name: 'Export ensemble analysis' })).toBeVisible();
+  await page.getByText('Individual model votes and ranks', { exact: true }).click();
+  await expect(page.locator('.ensemble-matrix')).toBeVisible();
+  let download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export ensemble analysis' }).click();
+  const game = JSON.parse(await readFile((await (await download).path())!, 'utf8')) as {
+    analysis: GameEnsembleResult;
+  };
+  expect(game.analysis.members).toHaveLength(6);
+  expect(game.analysis.candidateCount).toBeLessThanOrEqual(12);
+  expect(game.analysis.ranking.every((row) => row.predictions.length === 6)).toBeTruthy();
+  expect(game.analysis.searchRollouts).toBeGreaterThan(0);
+  await screenshot(page, 'game-ensemble-desktop.png');
+  await page
+    .locator('.ensemble-recommendation')
+    .first()
+    .getByRole('button', { name: 'Play', exact: true })
+    .click();
+  await expect(page.locator('.ensemble-summary')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Table advisor', exact: true }).click();
+  await page.locator('#advisor-analysis-mode').selectOption('ensemble');
+  await page.locator('#table-forecast-count').selectOption('1');
+  await page.locator('#table-event-spread').fill('20');
+  await page.locator('#table-event-spread').press('Tab');
+  await page.getByRole('button', { name: 'Analyze options', exact: true }).click();
+  await expect(page.locator('.ensemble-summary')).toContainText('Mean forecast utility', {
+    timeout: 30_000,
+  });
+  await expect(page.locator('.option-result')).toHaveCount(3);
+  await page.getByText('Decision-model votes and ranks', { exact: true }).click();
+  await expect(page.locator('.ensemble-matrix').first()).toBeVisible();
+  download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export ensemble analysis' }).click();
+  const tablePath = (await (await download).path())!;
+  const table = JSON.parse(await readFile(tablePath, 'utf8')) as {
+    analysis: TableEnsembleResult;
+  };
+  expect(table.analysis.forecasts).toHaveLength(3);
+  expect(table.analysis.decisionConsensus.members).toHaveLength(5);
+  expect(
+    table.analysis.ranking
+      .filter((row) => row.available)
+      .every((row) => Number.isFinite(row.utilitySpread)),
+  ).toBeTruthy();
+  await screenshot(page, 'table-ensemble-desktop.png');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+  ).toBeTruthy();
+  await screenshot(page, 'table-ensemble-mobile.png');
+  await page.locator('[data-group=inventory][data-index="0"]').fill('8');
+  await page.locator('[data-group=inventory][data-index="0"]').press('Tab');
+  await expect(page.locator('.ensemble-summary')).toHaveCount(0);
+  await page.locator('#table-import').setInputFiles(tablePath);
+  await expect(page.locator('[data-group=inventory][data-index="0"]')).toHaveValue('2');
+  await expect(page.locator('#table-forecast-count')).toHaveValue('1');
+  await page.reload();
+  await expect(page.locator('#advisor-analysis-mode')).toHaveValue('ensemble');
 });
 
 test('rankings compares archived Elo and random results, then runs a new paired benchmark', async ({

@@ -3,6 +3,7 @@
 import json
 from math import cos, pi, sin, sqrt
 from pathlib import Path
+from textwrap import fill
 
 import matplotlib
 
@@ -10,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Circle, Polygon
+from matplotlib.colors import LinearSegmentedColormap
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -199,6 +201,78 @@ def rating_dashboard():
     plt.close(fig)
 
 
+def ensemble_dashboard():
+    """Visualize measured model ranks and scenario-dependent forecast ranges."""
+    example = read(OUTPUT / "ensemble_example.json")
+    game = example["game"]
+    result = game["result"]
+    table = example["table"]["result"]
+    candidates = result["ranking"]
+    selected = {row["id"] for row in candidates[:6]}
+    for member in result["members"]:
+        favorite = next(
+            row for row in candidates
+            if any(p["modelId"] == member["id"] and p["firstChoiceShare"] > 0 for p in row["predictions"])
+        )
+        selected.add(favorite["id"])
+    rows = [row for row in candidates if row["id"] in selected]
+    names = [fill(game["candidateLabels"][row["id"]], width=25) for row in rows]
+    positions = np.arange(len(rows))
+    table_rows = [row for row in table["ranking"] if row["available"]]
+    table_positions = np.arange(len(table_rows))
+
+    fig, axes = plt.subplots(2, 2, figsize=(15.5, 10), layout="constrained")
+    fig.suptitle("Ensemble scenario analysis | model disagreement and forecast sensitivity", fontsize=20, fontweight="bold")
+
+    axis = axes[0, 0]
+    consensus = np.array([100 * row["consensus"] for row in rows])
+    bounds = np.array([[100 * min(p["rankScore"] for p in row["predictions"]), 100 * max(p["rankScore"] for p in row["predictions"])] for row in rows])
+    errors = np.maximum(0, np.array([consensus - bounds[:, 0], bounds[:, 1] - consensus]))
+    axis.errorbar(consensus, positions, xerr=errors, fmt="o", color=PALETTE[0], ecolor=PALETTE[2], capsize=3, markersize=6)
+    for position, row in zip(positions, rows):
+        axis.text(103, position, f"{100 * row['firstChoiceSupport']:.0f}% votes", color=MUTED, va="center", fontsize=8)
+    axis.set(
+        title=f"Recorded decision {game['frameIndex']} | consensus and model range",
+        xlabel="Normalized rank score (%) · whiskers = min/max model ranks",
+        yticks=positions, yticklabels=names, xlim=(-2, 122), xticks=np.arange(0, 101, 20),
+    )
+    axis.invert_yaxis()
+    axis.grid(True, axis="x")
+
+    axis = axes[0, 1]
+    matrix = np.array([[prediction["rankScore"] for prediction in row["predictions"]] for row in rows])
+    palette = LinearSegmentedColormap.from_list("ensemble-rank", ["#24394f", "#487895", "#ace5ce"])
+    axis.imshow(matrix, cmap=palette, vmin=0, vmax=1, aspect="auto")
+    abbreviations = dict(zip(POLICIES, SHORT_NAMES))
+    for i, row in enumerate(rows):
+        for j, prediction in enumerate(row["predictions"]):
+            axis.text(j, i, f"#{prediction['rank']:g}", ha="center", va="center", fontsize=8, color="#172a3e" if matrix[i, j] > 0.65 else TEXT)
+    axis.set(title="Individual model ranks on the identical candidate set", xticks=range(len(result["members"])), xticklabels=[abbreviations[member["id"]] for member in result["members"]], yticks=positions, yticklabels=names)
+    axis.tick_params(axis="x", labelrotation=22)
+    axis.grid(False)
+
+    axis = axes[1, 0]
+    for i, (label, field, color) in enumerate((("Decision models", "decision", PALETTE[0]), ("Forecast variants", "forecast", PALETTE[2]))):
+        axis.barh(table_positions + (i-0.5)*0.32, [row[field]["firstChoiceSupport"]*100 for row in table_rows], height=0.29, color=color, label=label)
+    axis.set(title="Table advisor | first-choice votes", xlabel="First-choice support (%)", yticks=table_positions, yticklabels=[fill(row["name"],28) for row in table_rows], xlim=(0,105))
+    axis.invert_yaxis()
+    axis.grid(True, axis="x")
+    axis.legend(fontsize=9)
+
+    axis = axes[1, 1]
+    means = np.array([row["meanValue"] for row in table_rows])
+    ranges = np.array([row["utilityRange"] for row in table_rows])
+    forecast_errors = np.maximum(0, np.array([means-ranges[:,0],ranges[:,1]-means]))
+    axis.errorbar(means, table_positions-0.14, xerr=forecast_errors, fmt="o", color=PALETTE[0], capsize=4, label="Mean and between-forecast range")
+    axis.errorbar([row["nominal"]["meanValue"] for row in table_rows], table_positions+0.14, xerr=[row["nominal"]["standardError"] for row in table_rows], fmt="D", color=PALETTE[3], capsize=3, label="Nominal mean ± Monte Carlo SE")
+    axis.set(title="Table advisor | forecast spread and sampling precision", xlabel="Expected utility", yticks=table_positions, yticklabels=[f"{fill(row['name'],25)}\nGoal chance {row['primaryProbabilityRange'][0]:.0%}–{row['primaryProbabilityRange'][1]:.0%}" for row in table_rows])
+    axis.invert_yaxis()
+    axis.grid(True, axis="x")
+    axis.legend(fontsize=8, loc="lower right")
+    fig.savefig(OUTPUT / "ensemble_dashboard.png", dpi=120)
+    plt.close(fig)
+
+
 def point(tile):return sqrt(3)*(tile["q"]+tile["r"]/2),-1.5*tile["r"]
 
 
@@ -278,8 +352,8 @@ def animate(demo):
 
 def main():
     style();demo=read(OUTPUT/"demo.json");example=read(OUTPUT/"advisor_example.json")
-    learning_dashboard();rating_dashboard();advisor_dashboard(demo,example);animate(demo)
-    print("Generated three four-panel dashboards and a 44-frame animation from actual learning, tournament, benchmark, advisor and replay records.")
+    learning_dashboard();rating_dashboard();ensemble_dashboard();advisor_dashboard(demo,example);animate(demo)
+    print("Generated four four-panel dashboards and a 44-frame animation from actual learning, tournament, ensemble, benchmark, advisor and replay records.")
 
 
 if __name__=="__main__":main()

@@ -45,6 +45,55 @@ record the feature schema version, architecture or value table, seed, training
 episodes and module coverage. They can be exported, restored and continued in
 the browser or Node.js.
 
+Ensemble decision coach
+-----------------------
+
+Select Ensemble consensus in the interactive coach to compare the three
+specialized heuristics, Monte Carlo search, learned Monte Carlo and the neural
+value network. The hybrid policy is available as an additional member. Each
+selected model receives the same legal choices. A configurable shortlist
+preserves screening-model favorites and action categories, and the coach shows
+its coverage of the legal action set. All legal choices can be analyzed by
+increasing the candidate limit. When multiple choices are available, ensemble
+search evaluates at least four rollouts per shortlisted action before
+allocating additional rollouts.
+
+For :math:`N` common alternatives, model :math:`m` assigns midrank
+:math:`r_{im}` to alternative :math:`i`, with rank one being best. Convert its
+rank into a common preference score
+
+.. math::
+
+   q_{im} = \frac{N-r_{im}}{N-1}.
+
+A sole legal alternative receives a score of one. With normalized positive
+weights :math:`w_m`, the ensemble recommendation and disagreement are
+
+.. math::
+
+   C_i = \sum_m w_m q_{im}, \qquad
+   D_i = \sqrt{\sum_m w_m(q_{im}-C_i)^2}.
+
+The first-choice vote share is the sum of weights assigned to models that
+rank an alternative first. Tied first choices split that model's vote equally.
+The interface reports :math:`C_i` as a percentage, :math:`D_i` in percentage
+points, the min/max midrank, the first-choice vote share and the lead over the
+next alternative. Alternatives tied on the consensus score are reported as
+shared leaders, allowing the user to recognize an undecided recommendation.
+
+Ranks place heterogeneous model outputs on a comparable scale. The raw
+heuristic, learned return and rollout utility scores retain their original units
+in the individual-model breakdown. The selected agents may share training
+experience and heuristic inputs, so their disagreement is an ensemble
+diagnostic. The vote share measures first-choice agreement, while Monte Carlo
+standard errors measure the sampling precision of the rollout estimator.
+Each report retains the shared candidate list, member weights and individual
+scores. User-defined positive weights are available through the TypeScript API.
+
+See :doc:`advisor` for the separate ensemble of explicit decision scoring
+models and forecast-parameter sensitivity applied to manually entered table
+states. Both modes use the same normalized-rank consensus implementation.
+
 Measured evaluation
 -------------------
 

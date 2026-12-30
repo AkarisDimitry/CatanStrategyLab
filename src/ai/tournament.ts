@@ -190,6 +190,7 @@ export function continueElo(previous: ArchivedTournament, next: TournamentOption
       rollout.samples,
       rollout.horizon,
       rollout.candidateLimit,
+      rollout.minVisitsPerCandidate ?? 1,
     ]);
   }
   if (scenario(previous.config) !== scenario(next))

@@ -3,18 +3,16 @@
 import { Rng, legalActions, validateState } from '../engine/index.ts';
 import type { GameState } from '../engine/index.ts';
 import {
-  HybridPolicy,
-  MonteCarloLearningPolicy,
-  NeuralPolicy,
   exportModels,
   importModels,
-  rankHeuristic,
-  rankMonteCarlo,
+  rankEnsemble,
+  rankPolicy,
   runRandomBenchmark,
   runTournament,
   trainModels,
 } from '../ai/index.ts';
 import type {
+  GameEnsembleOptions,
   ModelCheckpoints,
   PolicyId,
   RandomBenchmarkOptions,
@@ -22,8 +20,8 @@ import type {
   TournamentOptions,
   TrainingOptions,
 } from '../ai/index.ts';
-import { adviseTable } from '../advisor/index.ts';
-import type { TableModel } from '../advisor/index.ts';
+import { adviseTable, adviseTableEnsemble } from '../advisor/index.ts';
+import type { TableEnsembleOptions, TableModel } from '../advisor/index.ts';
 
 type Request =
   | {
@@ -34,7 +32,14 @@ type Request =
       options: RolloutOptions;
       seed: number;
     }
+  | {
+      kind: 'ensemble-rank';
+      state: GameState;
+      models: ModelCheckpoints;
+      options: GameEnsembleOptions;
+    }
   | { kind: 'advisor'; model: TableModel }
+  | { kind: 'advisor-ensemble'; model: TableModel; options: TableEnsembleOptions }
   | { kind: 'train'; options: TrainingOptions; models: ModelCheckpoints }
   | { kind: 'tournament'; options: TournamentOptions; models: ModelCheckpoints }
   | { kind: 'benchmark'; options: RandomBenchmarkOptions; models: ModelCheckpoints };
@@ -47,35 +52,32 @@ scope.onmessage = (message: MessageEvent<Request>) => {
     switch (request.kind) {
       case 'rank': {
         validateState(request.state);
-        const actions = legalActions(request.state),
-          models = importModels(request.models);
-        let ranked;
-        switch (request.policy) {
-          case 'search':
-            ranked = rankMonteCarlo(request.state, actions, new Rng(request.seed), request.options);
-            break;
-          case 'mc':
-            ranked = new MonteCarloLearningPolicy(models.mc).rank(request.state, actions);
-            break;
-          case 'neural':
-            ranked = new NeuralPolicy(models.neural).rank(request.state, actions);
-            break;
-          case 'hybrid':
-            ranked = new HybridPolicy(models).rank(request.state, actions);
-            break;
-          case 'random':
-            ranked = new Rng(request.seed)
-              .shuffle(actions)
-              .map((action) => ({ action, value: 0, label: 'random baseline' }));
-            break;
-          default:
-            ranked = rankHeuristic(request.state, actions, request.policy);
-        }
+        const ranked = rankPolicy(
+          request.policy,
+          request.state,
+          legalActions(request.state),
+          importModels(request.models),
+          new Rng(request.seed),
+          request.options,
+        );
         scope.postMessage({ kind: 'rank-result', ranked: ranked.slice(0, 10) });
         break;
       }
+      case 'ensemble-rank':
+        validateState(request.state);
+        scope.postMessage({
+          kind: 'ensemble-rank-result',
+          result: rankEnsemble(request.state, importModels(request.models), request.options),
+        });
+        break;
       case 'advisor':
         scope.postMessage({ kind: 'advisor-result', result: adviseTable(request.model) });
+        break;
+      case 'advisor-ensemble':
+        scope.postMessage({
+          kind: 'advisor-ensemble-result',
+          result: adviseTableEnsemble(request.model, request.options),
+        });
         break;
       case 'train': {
         const models = importModels(request.models);

@@ -22,12 +22,26 @@ import {
   score,
 } from '../engine/index.ts';
 import type { Action, GameConfig, GameState, ModuleId } from '../engine/index.ts';
-import { POLICY_IDS, POLICY_LABELS, makePolicy } from '../ai/index.ts';
-import type { PolicyId, RankedAction } from '../ai/index.ts';
+import {
+  DEFAULT_ENSEMBLE_POLICIES,
+  ENSEMBLE_POLICIES,
+  POLICY_IDS,
+  POLICY_LABELS,
+  exportModels,
+  makePolicy,
+} from '../ai/index.ts';
+import type {
+  EnsemblePolicyId,
+  GameEnsembleResult,
+  ModelBundle,
+  PolicyId,
+  RankedAction,
+} from '../ai/index.ts';
 import { Rng } from '../engine/random.ts';
 import type { AppContext, View } from './context.ts';
 import { createWorker } from './context.ts';
 import { drawGameBoard, PLAYER_COLORS, RESOURCE_COLORS, selectedTileDescription } from './board.ts';
+import { consensusIndicators, consensusRow, leaderNames, modelBreakdown } from './ensemble-ui.ts';
 import {
   downloadJson,
   element,
@@ -41,12 +55,17 @@ import {
 } from './dom.ts';
 
 type Controller = 'human' | PolicyId;
+type CoachPolicy = PolicyId | 'ensemble';
 type Saved = { state: GameState; controllers: Controller[] };
 const SAVE_KEY = 'archipelago.game.v1';
 const NAMES = ['You', 'Mira', 'Soren', 'Nara', 'Ivo', 'Sol'];
 
 function controllerOptions(selected: Controller, includeHuman = true): string {
   return `${includeHuman ? `<option value="human" ${selected === 'human' ? 'selected' : ''}>Human</option>` : ''}${POLICY_IDS.map((id) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${POLICY_LABELS[id]}</option>`).join('')}`;
+}
+
+function coachOptions(selected: CoachPolicy): string {
+  return `<option value="ensemble" ${selected === 'ensemble' ? 'selected' : ''}>Ensemble consensus</option>${POLICY_IDS.map((id) => `<option value="${id}" ${id === selected ? 'selected' : ''}>${POLICY_LABELS[id]}</option>`).join('')}`;
 }
 
 function chips(resources: readonly number[], small = false): string {
@@ -79,8 +98,13 @@ export class PlayView implements View {
   private autoplay = false;
   private timer: number | null = null;
   private coachWorker: Worker | null = null;
-  private coachPolicy: PolicyId = 'search';
+  private coachPolicy: CoachPolicy = 'search';
   private recommendations: RankedAction[] = [];
+  private ensembleResult: GameEnsembleResult | null = null;
+  private ensembleMembers: EnsemblePolicyId[] = [...DEFAULT_ENSEMBLE_POLICIES];
+  private ensembleLimit: number | 'all' = 24;
+  private ensembleRollouts = 72;
+  private analysisModels: ModelBundle | null = null;
   private coachBusy = false;
   private message = '';
 
@@ -104,6 +128,7 @@ export class PlayView implements View {
 
   show(root: HTMLElement): void {
     this.root = root;
+    if (this.analysisModels && this.analysisModels !== this.context.models) this.clearCoach();
     this.render();
   }
   hide(): void {
@@ -126,14 +151,13 @@ export class PlayView implements View {
 
   private start(config: GameConfig, controllers: Controller[]): void {
     this.stopAuto();
-    this.stopCoach();
+    this.clearCoach();
     this.state = createGame(config);
     this.controllers = controllers;
     this.selected = null;
     this.filter = 'all';
     this.selectedOnly = false;
     this.setupOpen = false;
-    this.recommendations = [];
     this.message = '';
     this.persist();
     this.render();
@@ -146,6 +170,12 @@ export class PlayView implements View {
     this.coachWorker?.terminate();
     this.coachWorker = null;
     this.coachBusy = false;
+  }
+  private clearCoach(): void {
+    this.stopCoach();
+    this.recommendations = [];
+    this.ensembleResult = null;
+    this.analysisModels = null;
   }
   private stopAuto(): void {
     this.autoplay = false;
@@ -169,9 +199,8 @@ export class PlayView implements View {
 
   private execute(action: Action): void {
     try {
-      this.stopCoach();
+      this.clearCoach();
       this.state = applyAction(this.state, action);
-      this.recommendations = [];
       this.message = '';
       this.persist();
       this.render();
@@ -199,34 +228,61 @@ export class PlayView implements View {
 
   private recommend(): void {
     if (this.coachBusy || this.state.status === 'finished') return;
+    if (this.coachPolicy === 'ensemble' && this.ensembleMembers.length < 2) {
+      this.message = 'Select at least two decision models.';
+      this.render();
+      return;
+    }
+    this.clearCoach();
     this.coachBusy = true;
-    this.recommendations = [];
+    this.message = '';
+    this.analysisModels = this.context.models;
     this.render();
     this.coachWorker = createWorker();
     const worker = this.coachWorker;
     worker.onmessage = ({ data }) => {
       if (worker !== this.coachWorker) return;
+      if (this.analysisModels !== this.context.models) {
+        this.clearCoach();
+        this.recommend();
+        return;
+      }
       if (data.kind === 'rank-result') this.recommendations = data.ranked;
+      if (data.kind === 'ensemble-rank-result') this.ensembleResult = data.result;
       if (data.kind === 'error') this.message = data.message;
       this.stopCoach();
       this.render();
     };
     worker.onerror = () => {
+      if (worker !== this.coachWorker) return;
       this.message = 'Could not finish the coach calculation.';
       this.stopCoach();
       this.render();
     };
-    worker.postMessage({
-      kind: 'rank',
-      state: this.state,
-      policy: this.coachPolicy,
-      models: {
-        mc: this.context.models.mc.checkpoint(),
-        neural: this.context.models.neural.checkpoint(),
-      },
-      options: { samples: 72, horizon: 20, candidateLimit: 10 },
-      seed: this.state.rng ^ 0x53a,
-    });
+    const models = exportModels(this.context.models);
+    const seed = this.state.rng ^ 0x53a;
+    if (this.coachPolicy === 'ensemble')
+      worker.postMessage({
+        kind: 'ensemble-rank',
+        state: this.state,
+        models,
+        options: {
+          members: this.ensembleMembers.map((policy) => ({ policy })),
+          candidateLimit:
+            this.ensembleLimit === 'all' ? legalActions(this.state).length : this.ensembleLimit,
+          rollout: { samples: this.ensembleRollouts, horizon: 20, candidateLimit: 10 },
+          seed,
+        },
+      });
+    else
+      worker.postMessage({
+        kind: 'rank',
+        state: this.state,
+        policy: this.coachPolicy,
+        models,
+        options: { samples: 72, horizon: 20, candidateLimit: 10 },
+        seed,
+      });
   }
 
   private setup(): string {
@@ -267,9 +323,32 @@ export class PlayView implements View {
       .join('');
   }
 
+  private ensembleSettings(): string {
+    if (this.coachPolicy !== 'ensemble') return '';
+    return `<details class="ensemble-settings" ${this.ensembleResult ? '' : 'open'}><summary>Ensemble models and search budget</summary><div class="module-choice-row">${ENSEMBLE_POLICIES.map((policy) => `<label class="checkbox-label"><input type="checkbox" data-ensemble-policy="${policy}" ${this.ensembleMembers.includes(policy) ? 'checked' : ''}>${e(POLICY_LABELS[policy])}</label>`).join('')}</div><div class="form-grid two compact"><label>Shared candidate limit<select id="ensemble-candidates">${[12, 24, 40, 'all'].map((value) => `<option value="${value}" ${this.ensembleLimit === value ? 'selected' : ''}>${value === 'all' ? 'All legal actions' : value}</option>`).join('')}</select></label><label>Search rollout budget<input id="ensemble-rollouts" type="number" min="4" max="1000" step="4" value="${this.ensembleRollouts}"></label></div><small>Every selected model ranks the same shortlist. Select at least two informed models.</small></details>`;
+  }
+
+  private ensembleAnalysis(actions: Action[]): string {
+    const result = this.ensembleResult;
+    if (!result)
+      return '<p class="muted compact">Compare strategy predictions on the same legal moves and inspect first-choice votes and disagreement.</p>';
+    const describe = (id: string) =>
+      describeAction(this.state, result.ranking.find((row) => row.id === id)!.action);
+    return `<div class="ensemble-summary"><span class="small-label">${result.leaders.length > 1 ? 'Consensus leaders (tied)' : 'Ensemble recommendation'}</span><h3>${e(leaderNames(result, describe))}</h3>${consensusIndicators(result)}<small>${result.members.length} models · ${result.candidateCount}/${result.legalCount} legal candidates compared · ${result.searchRollouts} search rollouts · ${number(result.elapsedMs, 0)} ms</small></div><div class="recommendations">${result.ranking
+      .slice(0, 6)
+      .map((row, index) => {
+        const matched = actions.findIndex((action) => actionKey(action) === row.id);
+        return `<div class="recommendation ensemble-recommendation"><span class="rank">${index + 1}</span><div class="ensemble-move"><strong>${e(describe(row.id))}</strong>${consensusRow(row)}</div>${matched >= 0 && this.controllers[actorId(this.state)] === 'human' ? `<button class="small-button" data-action="${matched}">Play</button>` : ''}</div>`;
+      })
+      .join(
+        '',
+      )}</div>${modelBreakdown(result, describe)}<p class="muted compact ensemble-note">Consensus scores use relative ranks. Rank spread and vote splits quantify model disagreement, and search standard errors describe rollout sampling.</p><button id="export-game-ensemble" class="secondary small-button">Export ensemble analysis</button>`;
+  }
+
   private coach(actions: Action[]): string {
     if (this.coachBusy)
-      return '<div class="analysis-status"><span class="spinner"></span> Sampling legal continuations…</div>';
+      return `<div class="analysis-status"><span class="spinner"></span> ${this.coachPolicy === 'ensemble' ? 'Scoring a common candidate pool with selected models…' : 'Sampling legal continuations…'}</div>`;
+    if (this.coachPolicy === 'ensemble') return this.ensembleAnalysis(actions);
     if (!this.recommendations.length)
       return '<p class="muted compact">Compare legal moves with a chosen policy. Monte Carlo search evaluates possible future turns.</p>';
     return `<div class="recommendations">${this.recommendations
@@ -306,7 +385,7 @@ export class PlayView implements View {
       <section class="panel turn-panel"><div class="panel-heading"><div><h2>${s.pendingTrade ? 'Trade response' : player.name === 'You' ? 'Your turn' : `${e(player.name)}’s turn`}</h2><p>${s.status === 'playing' ? `${s.actionPoints} action point${s.actionPoints === 1 ? '' : 's'} remaining` : 'Expedition finished'}</p></div><div class="ap-display">${[0, 1].map((i) => `<i class="${i < s.actionPoints ? 'filled' : ''}"></i>`).join('')}</div></div>
       ${chips(player.inventory)}<div class="micro-info">Current-round harvest potential: ${e(formatResources(expectedIncome(s, actor)))}</div>
       <div class="toolbar turn-toolbar"><button id="ai-step" class="secondary" ${this.controllers[actor] === 'human' || s.status === 'finished' ? 'disabled' : ''}>Advance AI</button><button class="secondary ${this.autoplay ? 'selected' : ''}" id="auto-play" ${s.status === 'finished' ? 'disabled' : ''}>${this.autoplay ? 'Pause AI' : 'Auto-play AI'}</button></div>
-      <div class="section-line"><h3>Decision coach</h3><select id="coach-model" aria-label="Coach policy">${controllerOptions(this.coachPolicy, false)}</select><button class="primary small-button" id="recommend" ${this.coachBusy || s.status === 'finished' ? 'disabled' : ''}>Analyze</button></div>${this.coach(actions)}
+      <div class="section-line"><h3>Decision coach</h3><select id="coach-model" aria-label="Coach policy">${coachOptions(this.coachPolicy)}</select><button class="primary small-button" id="recommend" ${this.coachBusy || s.status === 'finished' ? 'disabled' : ''}>Analyze</button>${this.coachBusy ? '<button class="secondary small-button" id="stop-coach">Stop</button>' : ''}</div>${this.ensembleSettings()}${this.coach(actions)}
       <div class="section-line"><h3>Legal actions <small>${actions.length}</small></h3><select id="action-filter" aria-label="Action category">${['all', 'network', 'trade', 'prestige', 'research', 'turn'].map((filter) => `<option value="${filter}" ${filter === this.filter ? 'selected' : ''}>${filter[0].toUpperCase() + filter.slice(1)}</option>`).join('')}</select></div><label class="checkbox-label compact"><input type="checkbox" id="selected-only" ${this.selectedOnly ? 'checked' : ''}> Only selected region</label><div class="action-list">${this.actionList(actions)}</div></section></div>
       <div class="player-grid">${this.playerCards()}</div>
       <div class="three-grid"><section class="panel"><h2>Community orders</h2><p class="muted compact">Spend the indicated resources to earn prestige.</p><div class="orders-list">${s.orders.map((id) => `<div class="order-card"><strong>${ORDERS[id].name}</strong><span class="prestige">+${ORDERS[id].prestige}</span><small>${e(formatResources(ORDERS[id].cost))}</small></div>`).join('')}</div>${s.charters.length ? `<h3>Council charters</h3>${s.charters.map((id) => `<div class="order-card"><strong>${CHARTERS[id].name}</strong><span class="prestige">+${CHARTERS[id].prestige}</span><small>${CHARTERS[id].condition} · ${e(formatResources(CHARTERS[id].cost))}</small></div>`).join('')}` : ''}</section><section class="panel"><h2>Market & modules</h2>${chips(s.market)}<div class="module-status">${s.config.modules.length ? s.config.modules.map((module) => `<span>${MODULE_INFO[module].name}</span>`).join('') : '<span>Base expedition</span>'}</div><p class="muted compact">Market exchange costs vary with supply. Upgrade production and network capacity before committing to expensive deliveries.</p></section><section class="panel"><h2>Expedition log</h2><ol class="event-list">${s.log
@@ -392,10 +471,53 @@ export class PlayView implements View {
     });
     element(root, '#recommend').addEventListener('click', () => this.recommend());
     element<HTMLSelectElement>(root, '#coach-model').addEventListener('change', (event) => {
-      this.coachPolicy = (event.target as HTMLSelectElement).value as PolicyId;
-      this.recommendations = [];
-      this.stopCoach();
+      this.coachPolicy = (event.target as HTMLSelectElement).value as CoachPolicy;
+      this.clearCoach();
       this.render();
+    });
+    root.querySelector('#stop-coach')?.addEventListener('click', () => {
+      this.clearCoach();
+      this.render();
+    });
+    listen(
+      root,
+      '[data-ensemble-policy]',
+      (event) => {
+        const input = event.currentTarget as HTMLInputElement;
+        const policy = input.dataset.ensemblePolicy as EnsemblePolicyId;
+        this.ensembleMembers = ENSEMBLE_POLICIES.filter((id) =>
+          id === policy ? input.checked : this.ensembleMembers.includes(id),
+        );
+        this.clearCoach();
+        this.render();
+      },
+      'change',
+    );
+    root
+      .querySelector<HTMLSelectElement>('#ensemble-candidates')
+      ?.addEventListener('change', (event) => {
+        const value = (event.currentTarget as HTMLSelectElement).value;
+        this.ensembleLimit = value === 'all' ? 'all' : Number(value);
+        this.clearCoach();
+        this.render();
+      });
+    root
+      .querySelector<HTMLInputElement>('#ensemble-rollouts')
+      ?.addEventListener('change', (event) => {
+        this.ensembleRollouts = Number((event.currentTarget as HTMLInputElement).value);
+        this.clearCoach();
+        this.render();
+      });
+    root.querySelector('#export-game-ensemble')?.addEventListener('click', () => {
+      downloadJson('archipelago-ensemble-analysis.json', {
+        state: this.state,
+        checkpointSource: this.context.modelSource,
+        checkpointMetadata: {
+          mc: this.context.models.mc.metadata,
+          neural: this.context.models.neural.metadata,
+        },
+        analysis: this.ensembleResult,
+      });
     });
     element<HTMLSelectElement>(root, '#action-filter').addEventListener('change', (event) => {
       this.filter = (event.target as HTMLSelectElement).value;
@@ -423,11 +545,10 @@ export class PlayView implements View {
           saved.controllers.length === state.players.length &&
           saved.controllers.every((id) => id === 'human' || POLICY_IDS.includes(id));
         this.stopAuto();
-        this.stopCoach();
+        this.clearCoach();
         this.state = state;
         this.controllers = valid ? saved.controllers : state.players.map(() => 'human');
         this.selected = null;
-        this.recommendations = [];
         this.message = 'Game state loaded.';
         this.persist();
         this.render();
