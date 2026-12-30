@@ -82,6 +82,123 @@ def learning_dashboard():
     fig.savefig(OUTPUT/"strategy_dashboard.png",dpi=115);plt.close(fig)
 
 
+def rating_dashboard():
+    """Draw measured Elo trajectories and the paired random-opponent comparison."""
+    scenarios = ("base", "modules")
+    leagues = [read(OUTPUT / f"elo_{scenario}.json") for scenario in scenarios]
+    benchmarks = [
+        read(OUTPUT / f"random_benchmark_{scenario}.json") for scenario in scenarios
+    ]
+    labels = ("Base rules", "Five modules")
+    colors = ("#99acc2", "#a4e3cb", "#b9dfe9", "#f1ce9a", "#a9c1ff", "#c7b5ef", "#f4b6d3", "#c9e4a8")
+    names = dict(zip(POLICIES, SHORT_NAMES))
+    policy_colors = dict(zip(POLICIES, colors))
+    league_rows = [{row["policy"]: row for row in data["standings"]} for data in leagues]
+    benchmark_rows = [
+        {row["policy"]: row for row in data["standings"]} for data in benchmarks
+    ]
+    order = sorted(
+        POLICIES,
+        key=lambda policy: sum(rows[policy]["elo"] for rows in league_rows),
+        reverse=True,
+    )
+    rated_games = sum(len(data["matches"]) for data in leagues)
+    random_games = sum(len(data["matches"]) for data in benchmarks)
+    history_values = [
+        rating
+        for data in leagues
+        for snapshot in data["elo"]["history"]
+        for rating in snapshot["ratings"].values()
+    ]
+    floor = 100 * np.floor(min(history_values) / 100) - 50
+    ceiling = 100 * np.ceil(max(history_values) / 100) + 50
+
+    fig, axes = plt.subplots(2, 2, figsize=(15, 9.8), layout="constrained")
+    fig.suptitle(
+        f"Archipelago evaluation | {rated_games:,} rated matches · {random_games:,} random-opponent matches",
+        fontsize=20,
+        fontweight="bold",
+    )
+    for index, (data, label) in enumerate(zip(leagues, labels)):
+        axis = axes[0, index]
+        history = data["elo"]["history"]
+        matches = [snapshot["match"] for snapshot in history]
+        for policy in POLICIES:
+            axis.plot(
+                matches,
+                [snapshot["ratings"][policy] for snapshot in history],
+                color=policy_colors[policy],
+                linewidth=1.45 if policy != "search" else 2.2,
+                label=names[policy],
+            )
+        axis.axhline(1500, color=TEXT, linewidth=0.8, linestyle="--", alpha=0.5)
+        axis.set(
+            title=f"{label} | pairwise Elo progression (K = {data['elo']['kFactor']})",
+            xlabel="Completed rated matches",
+            ylabel="League Elo",
+            ylim=(floor, ceiling),
+        )
+        axis.grid(True)
+    axes[0, 0].legend(ncol=2, fontsize=8, loc="lower left")
+
+    axis = axes[1, 0]
+    positions = np.arange(len(order))
+    for index, (rows, label, marker, color) in enumerate(
+        zip(league_rows, labels, ("o", "D"), (PALETTE[0], PALETTE[2]))
+    ):
+        ratings = [rows[policy]["elo"] for policy in order]
+        y = positions + (index - 0.5) * 0.32
+        axis.scatter(ratings, y, marker=marker, s=44, label=label, color=color, zorder=4)
+        for rating, position in zip(ratings, y):
+            axis.annotate(
+                f"{rating:.0f}", (rating, position), xytext=(6, 0),
+                textcoords="offset points", color=color, fontsize=8, va="center"
+            )
+    axis.axvline(1500, color=TEXT, linewidth=0.9, linestyle="--", alpha=0.55)
+    axis.set(
+        title="Final league Elo | same initial rating, independent leagues",
+        xlabel="Rating after the final match",
+        yticks=positions,
+        yticklabels=[names[policy] for policy in order],
+        xlim=(floor, ceiling + 60),
+    )
+    axis.invert_yaxis()
+    axis.grid(True, axis="x")
+    axis.legend(fontsize=9, loc="lower right")
+
+    axis = axes[1, 1]
+    for index, (rows, label, color) in enumerate(
+        zip(benchmark_rows, labels, (PALETTE[0], PALETTE[2]))
+    ):
+        values = np.array([100 * rows[policy]["winRate"] for policy in order])
+        bounds = np.array([rows[policy]["confidenceInterval"] for policy in order]) * 100
+        errors = np.maximum(0, np.array([values - bounds[:, 0], bounds[:, 1] - values]))
+        axis.errorbar(
+            values,
+            positions + (index - 0.5) * 0.32,
+            xerr=errors,
+            fmt="o" if index == 0 else "D",
+            color=color,
+            ecolor=color,
+            markersize=6,
+            capsize=3,
+            label=label,
+        )
+    axis.axvline(100 / 3, color=PALETTE[4], linestyle="--", linewidth=1, label="Equal three-seat share")
+    axis.set(
+        title="Against two random opponents | 300 games per strategy",
+        xlabel="Observed focal win share (%) · Wilson 95% intervals",
+        yticks=positions,
+        yticklabels=[names[policy] for policy in order],
+        xlim=(0, 105),
+    )
+    axis.invert_yaxis()
+    axis.grid(True, axis="x")
+    axis.legend(fontsize=9, loc="upper left")
+    fig.savefig(OUTPUT / "elo_benchmark_dashboard.png", dpi=120)
+    plt.close(fig)
+
+
 def point(tile):return sqrt(3)*(tile["q"]+tile["r"]/2),-1.5*tile["r"]
 
 
@@ -161,8 +278,8 @@ def animate(demo):
 
 def main():
     style();demo=read(OUTPUT/"demo.json");example=read(OUTPUT/"advisor_example.json")
-    learning_dashboard();advisor_dashboard(demo,example);animate(demo)
-    print("Generated two four-panel dashboards and a 44-frame animation from actual learning, tournament, advisor and replay records.")
+    learning_dashboard();rating_dashboard();advisor_dashboard(demo,example);animate(demo)
+    print("Generated three four-panel dashboards and a 44-frame animation from actual learning, tournament, benchmark, advisor and replay records.")
 
 
 if __name__=="__main__":main()

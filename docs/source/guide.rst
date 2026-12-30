@@ -34,6 +34,23 @@ engine. Enable any combination. The automated tests run actual matches for all
 
 For the separately configurable tabletop planner, see :doc:`advisor`.
 
+Evaluate strategies and continue Elo
+------------------------------------
+
+Use Training to choose the competing models, enabled modules, number of seats,
+match count and Elo K-factor. The ratings begin at 1500 and update after each
+completed match. The tournament shows the live ranking, measured wins, Elo
+changes and rating history. Completed results can be exported as JSON and are
+saved locally when browser storage is available. To continue the latest league,
+select its continuation checkbox, keep the same scenario and choose a new seed.
+
+The `Rankings view <https://akarisdimitry.github.io/CatanStrategyLab/#rankings>`__
+shows the larger archived leagues and controlled random-opponent comparisons
+for base rules and all five modules. Choose focal models, a seat count and the
+number of games per seat to run your own benchmark against random opponents.
+The all-random control uses the same seed/seat schedule. See :doc:`learning`
+for the rating equations and interpretation of the results.
+
 Local development
 -----------------
 

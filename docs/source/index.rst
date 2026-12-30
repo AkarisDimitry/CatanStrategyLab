@@ -6,6 +6,7 @@ original modular Archipelago strategy simulation. Maintained by Juan Manuel Lomb
 
 `Open the interactive application <https://akarisdimitry.github.io/CatanStrategyLab/>`__ ·
 `Table advisor <https://akarisdimitry.github.io/CatanStrategyLab/#advisor>`__ ·
+`Elo rankings and random benchmarks <https://akarisdimitry.github.io/CatanStrategyLab/#rankings>`__ ·
 `Repository <https://github.com/AkarisDimitry/CatanStrategyLab>`__
 
 .. figure:: ../../public/examples/expedition.gif

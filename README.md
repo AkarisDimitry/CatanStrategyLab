@@ -5,7 +5,7 @@
 [![Tests](https://github.com/AkarisDimitry/CatanStrategyLab/actions/workflows/tests.yml/badge.svg)](https://github.com/AkarisDimitry/CatanStrategyLab/actions/workflows/tests.yml)
 [![Documentation](https://github.com/AkarisDimitry/CatanStrategyLab/actions/workflows/pages.yml/badge.svg)](https://akarisdimitry.github.io/CatanStrategyLab/docs/)
 
-[Play online](https://akarisdimitry.github.io/CatanStrategyLab/) · [Table advisor](https://akarisdimitry.github.io/CatanStrategyLab/#advisor) · [Training lab](https://akarisdimitry.github.io/CatanStrategyLab/#training) · [Documentation and API](https://akarisdimitry.github.io/CatanStrategyLab/docs/)
+[Play online](https://akarisdimitry.github.io/CatanStrategyLab/) · [Table advisor](https://akarisdimitry.github.io/CatanStrategyLab/#advisor) · [Training lab](https://akarisdimitry.github.io/CatanStrategyLab/#training) · [Elo rankings and random benchmarks](https://akarisdimitry.github.io/CatanStrategyLab/#rankings) · [Documentation and API](https://akarisdimitry.github.io/CatanStrategyLab/docs/)
 
 CatanStrategyLab pairs a configurable tabletop advisor and official CATAN study references with Archipelago, an original local strategy game for two to six players. Build
 connected regional depots, manage a dynamic market, negotiate exchanges and
@@ -24,6 +24,7 @@ from a physical game.
 - Five independent original modules, all 32 combinations integration-tested.
 - Manual table-state editor, correlated-event Monte Carlo forecasts, risk-adjusted candidate rankings, and JSON import/export.
 - Browser workers for self-play learning and seat-balanced tournaments, with reusable model checkpoints.
+- Live multiplayer Elo tables with per-match rating histories, resumable leagues, and controlled comparisons against uniformly random opponents.
 
 | Original module | Additional decisions |
 | --- | --- |
@@ -83,6 +84,66 @@ results in the base configuration in this evaluation. The hybrid and rollout
 policies provide additional decision options. These finite seeded tournaments
 measure performance against the included lineup of agents, and uncertainty
 intervals and every match are recorded in the result files.
+
+## Rated leagues and random benchmarks
+
+The Rankings view compares all eight policies with the committed checkpoints in
+two independent 960-match rated leagues and two 2,400-match random-opponent
+benchmarks. Each strategy has 360 appearances per rated league and 300 focal
+games per random benchmark. Both evaluations use three seats, with the base
+rules and all five modules measured separately.
+
+![Measured Elo trajectories and controlled random baseline comparisons](public/examples/elo_benchmark_dashboard.png)
+
+| Policy | Base Elo | Base league wins | Five-module Elo | Five-module league wins | vs. Random wins (base / five modules) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Monte Carlo search | 1671 | 56.1% | 1767 | 70.3% | 100% / 100% |
+| Learned Monte Carlo | 1611 | 41.9% | 1666 | 49.4% | 100% / 100% |
+| Hybrid learned strategy | 1679 | 42.5% | 1525 | 36.1% | 100% / 100% |
+| Neural value | 1570 | 40.3% | 1599 | 26.4% | 100% / 100% |
+| Expansion heuristic | 1563 | 35.6% | 1527 | 31.9% | 100% / 100% |
+| Balanced heuristic | 1537 | 24.4% | 1538 | 29.2% | 100% / 100% |
+| Commerce heuristic | 1520 | 25.8% | 1536 | 23.3% | 100% / 100% |
+| Random baseline | 849 | 0.0% | 844 | 0.0% | 31.7% / 37.5% |
+
+Every nonrandom policy won all 300 of its focal games against two random
+opponents in each scenario. The corresponding Wilson 95% interval is
+98.7–100.0%. The all-random control earned 31.7% and 37.5% of winner shares,
+respectively. The rated league measures differences among the stronger
+strategies using the full sequence of placements. Final Elo depends on the
+match order and K-factor, so the result files retain win rates and the full
+rating histories. Monte Carlo search had the highest observed league win rate
+in both configurations.
+
+Every new rated league starts at 1500 Elo by default. Each match averages
+standard pairwise Elo updates over its opponents, using the actual winners,
+final prestige and draws. Ratings are updated simultaneously with K = 32
+by default. The browser saves the latest completed rated league locally and
+can continue its ratings with the same scenario and a new seed. The random
+benchmark uses an independent fixed 1500 reference and a smoothed performance
+rating derived from the observed pairwise scores, which remains finite even
+for undefeated policies.
+
+Download the underlying [base Elo league](public/examples/elo_base.json),
+[five-module Elo league](public/examples/elo_modules.json),
+[base random benchmark](public/examples/random_benchmark_base.json), and
+[five-module random benchmark](public/examples/random_benchmark_modules.json).
+
+Reproduce the four evaluation datasets with the archived checkpoints.
+
+```bash
+npm run tournament -- --games 960 --players 3 --seed 4101 --modules base --policies random,balanced,builder,merchant,search,mc,neural,hybrid --samples 12 --horizon 10 --candidates 5 --elo-k 32 --output public/examples/elo_base.json
+npm run tournament -- --games 960 --players 3 --seed 4102 --modules all --policies random,balanced,builder,merchant,search,mc,neural,hybrid --samples 12 --horizon 10 --candidates 5 --elo-k 32 --output public/examples/elo_modules.json
+npm run benchmark -- --games-per-seat 100 --players 3 --seed 4201 --modules base --output public/examples/random_benchmark_base.json
+npm run benchmark -- --games-per-seat 100 --players 3 --seed 4202 --modules all --output public/examples/random_benchmark_modules.json
+```
+
+The tournament CLI accepts `--elo-from previous-tournament.json` to continue
+the previous ratings using compatible policies, rules, seats and search settings
+with a different evaluation seed. The `benchmark` command accepts any of the
+five modules and two to six seats. Random opponents are included automatically.
+See the [evaluation method](https://akarisdimitry.github.io/CatanStrategyLab/docs/learning.html)
+for the rating equations and statistical interpretation.
 
 ## Train and evaluate
 
@@ -155,11 +216,11 @@ sphinx-build -W -b html docs/source dist/docs
 ```
 
 - `src/engine/` — original rules, topology, action validation and game states.
-- `src/ai/` — strategy policies, Monte Carlo control, neural value fitting, learning and tournaments.
+- `src/ai/` — strategy policies, Monte Carlo control, neural value fitting, learning, rated tournaments and controlled benchmarks.
 - `src/advisor/` — configurable table-state Monte Carlo model and validation.
-- `src/web/` — interactive map, Web Workers, advisor, training, replay and learning UI.
+- `src/web/` — interactive map, Web Workers, advisor, training, rankings, replay and learning UI.
 - `public/models/` — reusable learned checkpoints and measured training histories.
-- `public/examples/` — held-out tournaments, a recorded match, a table example and generated graphics.
+- `public/examples/` — held-out tournaments, rated leagues, random benchmarks, a recorded match, a table example and generated graphics.
 - `tests/` — engine, AI, advisor and real-browser integration tests.
 - `docs/` — user guide, rule reference, API, evaluation details and official study resources.
 

@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import type { RandomBenchmarkResult, TournamentResult } from '../../src/ai/index.ts';
 
 async function screenshot(page: import('@playwright/test').Page, name: string) {
   if (!process.env.SCREENSHOT_DIR) return;
@@ -68,6 +70,26 @@ test('browser worker trains actual games, evaluates a tournament, and replays a 
   await expect(page.getByRole('button', { name: 'Export tournament results' })).toBeVisible({
     timeout: 30_000,
   });
+  await expect(page.locator('#live-elo-chart')).toBeVisible();
+  let download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export tournament results' }).click();
+  const first = JSON.parse(
+    await readFile((await (await download).path())!, 'utf8'),
+  ) as TournamentResult;
+  expect(first.elo.history).toHaveLength(4);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Export tournament results' })).toBeVisible();
+  await page.locator('#tournament-form input[name=continue-elo]').check();
+  await page.getByRole('button', { name: 'Run tournament' }).click();
+  await expect(page.getByRole('button', { name: 'Export tournament results' })).toBeVisible({
+    timeout: 30_000,
+  });
+  download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export tournament results' }).click();
+  const continued = JSON.parse(
+    await readFile((await (await download).path())!, 'utf8'),
+  ) as TournamentResult;
+  expect(continued.elo.history[0].ratings).toEqual(first.elo.history.at(-1)?.ratings);
   await screenshot(page, 'training-desktop.png');
   await page.getByRole('button', { name: 'Replay & results', exact: true }).click();
   await expect(page.locator('#replay-board')).toBeVisible();
@@ -77,6 +99,52 @@ test('browser worker trains actual games, evaluates a tournament, and replays a 
     .poll(async () => Number(await page.locator('#replay-frame').inputValue()))
     .toBeGreaterThan(0);
   await page.getByRole('button', { name: 'Pause replay' }).click();
+});
+
+test('rankings compares archived Elo and random results, then runs a new paired benchmark', async ({
+  page,
+}) => {
+  await page.goto('/#rankings');
+  await expect(page.getByRole('heading', { name: 'Strategy rankings' })).toBeVisible();
+  await expect(page.locator('#archive-evaluation tbody tr')).toHaveCount(8);
+  await expect(page.locator('#archive-evaluation tbody tr').first()).toContainText(
+    'Hybrid learned strategy',
+  );
+  await expect(page.locator('#archive-elo-chart')).toBeVisible();
+  await page.locator('#ranking-scenario').selectOption('modules');
+  await expect(page.locator('#archive-evaluation tbody tr').first()).toContainText(
+    'Monte Carlo search',
+  );
+  await expect(
+    page.getByRole('table').getByRole('row').filter({ hasText: 'Random baseline' }),
+  ).toContainText('37.5%');
+  await screenshot(page, 'rankings-desktop.png');
+  await page.locator('#benchmark-form [name=games-per-seat]').fill('2');
+  await page.locator('#benchmark-form [name=rounds]').fill('7');
+  for (const checkbox of await page.locator('#benchmark-form [name=benchmark-policy]').all())
+    await checkbox.uncheck();
+  await page.locator('#benchmark-form [name=benchmark-policy][value=balanced]').check();
+  await page.locator('#benchmark-form [name=benchmark-module][value=council]').check();
+  await page.getByRole('button', { name: 'Run benchmark', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Export random benchmark' })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(page.locator('#benchmark-progress')).toContainText('12 / 12 matches');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export random benchmark' }).click();
+  const result = JSON.parse(
+    await readFile((await (await download).path())!, 'utf8'),
+  ) as RandomBenchmarkResult;
+  expect(result.matches).toHaveLength(12);
+  expect(result.config.policies).toEqual(['random', 'balanced']);
+  expect(
+    result.standings.every((row) => row.seatCounts.every((count) => count === 2)),
+  ).toBeTruthy();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1),
+  ).toBeTruthy();
+  await screenshot(page, 'rankings-mobile.png');
 });
 
 test('mobile play controls and official study links remain usable', async ({ page }) => {

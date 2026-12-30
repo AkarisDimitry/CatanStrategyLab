@@ -5,16 +5,18 @@ import type { AppContext, View } from './context.ts';
 import { PlayView } from './play.ts';
 import { AdvisorView } from './advisor-view.ts';
 import { TrainingView } from './training-view.ts';
+import { RankingsView } from './rankings.ts';
 import { LearnView } from './learn.ts';
 import { ReplayView } from './replay.ts';
 import { element, escapeHtml as e, loadLocal, pageUrl, saveLocal } from './dom.ts';
 
 const MODEL_STORAGE = 'archipelago.models.v1';
-type Tab = 'play' | 'advisor' | 'training' | 'replay' | 'learn';
+type Tab = 'play' | 'advisor' | 'training' | 'rankings' | 'replay' | 'learn';
 const tabs: { id: Tab; label: string }[] = [
   { id: 'play', label: 'Play' },
   { id: 'advisor', label: 'Table advisor' },
   { id: 'training', label: 'Training' },
+  { id: 'rankings', label: 'Rankings' },
   { id: 'replay', label: 'Replay & results' },
   { id: 'learn', label: 'Learn' },
 ];
@@ -61,6 +63,7 @@ const views: Record<Tab, View> = {
   play,
   advisor,
   training: new TrainingView(context),
+  rankings: new RankingsView(context),
   replay: new ReplayView(),
   learn: new LearnView(context),
 };

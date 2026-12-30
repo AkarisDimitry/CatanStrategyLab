@@ -9,6 +9,17 @@ Reproducible gallery
    tournaments. Download the :download:`base-game results <../../public/examples/tournament_base.json>`
    and :download:`five-module results <../../public/examples/tournament_modules.json>`.
 
+.. figure:: ../../public/examples/elo_benchmark_dashboard.png
+   :alt: Elo trajectories and final ratings for base and five-module leagues, alongside win rates against random opponents
+   :width: 100%
+
+   Four panels derived from 1,920 rated league matches and 4,800 controlled
+   random-opponent matches. Download the :download:`base Elo league <../../public/examples/elo_base.json>`,
+   :download:`five-module Elo league <../../public/examples/elo_modules.json>`,
+   :download:`base random benchmark <../../public/examples/random_benchmark_base.json>`,
+   and :download:`five-module random benchmark <../../public/examples/random_benchmark_modules.json>`.
+   Compare the agents in the `interactive Rankings view <https://akarisdimitry.github.io/CatanStrategyLab/#rankings>`__.
+
 .. figure:: ../../public/examples/advisor_dashboard.png
    :alt: Editable tabletop input, Monte Carlo ranking, expected production and actual replay scores
    :width: 100%

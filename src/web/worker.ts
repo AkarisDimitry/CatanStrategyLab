@@ -10,12 +10,14 @@ import {
   importModels,
   rankHeuristic,
   rankMonteCarlo,
+  runRandomBenchmark,
   runTournament,
   trainModels,
 } from '../ai/index.ts';
 import type {
   ModelCheckpoints,
   PolicyId,
+  RandomBenchmarkOptions,
   RolloutOptions,
   TournamentOptions,
   TrainingOptions,
@@ -34,7 +36,8 @@ type Request =
     }
   | { kind: 'advisor'; model: TableModel }
   | { kind: 'train'; options: TrainingOptions; models: ModelCheckpoints }
-  | { kind: 'tournament'; options: TournamentOptions; models: ModelCheckpoints };
+  | { kind: 'tournament'; options: TournamentOptions; models: ModelCheckpoints }
+  | { kind: 'benchmark'; options: RandomBenchmarkOptions; models: ModelCheckpoints };
 
 const scope = self as unknown as DedicatedWorkerGlobalScope;
 
@@ -100,10 +103,30 @@ scope.onmessage = (message: MessageEvent<Request>) => {
         const result = runTournament(
           request.options,
           importModels(request.models),
-          (completed, total, match, standings) =>
-            scope.postMessage({ kind: 'tournament-progress', completed, total, match, standings }),
+          (completed, total, match, standings, ratings) =>
+            scope.postMessage({
+              kind: 'tournament-progress',
+              completed,
+              total,
+              match,
+              standings,
+              ratings,
+            }),
         );
         scope.postMessage({ kind: 'tournament-result', result });
+        break;
+      }
+      case 'benchmark': {
+        const result = runRandomBenchmark(
+          request.options,
+          importModels(request.models),
+          (completed, total, _match, standings) => {
+            const interval = Math.max(1, Math.ceil(total / 200));
+            if (completed === 1 || completed % interval === 0 || completed === total)
+              scope.postMessage({ kind: 'benchmark-progress', completed, total, standings });
+          },
+        );
+        scope.postMessage({ kind: 'benchmark-result', result });
         break;
       }
     }

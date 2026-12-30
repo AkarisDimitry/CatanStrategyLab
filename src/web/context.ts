@@ -6,7 +6,7 @@ export interface AppContext {
   modelSource: string;
   updateModels: (models: ModelCheckpoints, source: string) => void;
   restoreModels: () => Promise<void>;
-  navigate: (tab: 'play' | 'advisor' | 'training' | 'replay' | 'learn') => void;
+  navigate: (tab: 'play' | 'advisor' | 'training' | 'rankings' | 'replay' | 'learn') => void;
   startTutorial: (modules: import('../engine/index.ts').ModuleId[]) => void;
   studyTable: (references: string[]) => void;
 }

@@ -1,7 +1,18 @@
 /** Browser training, model import/export, and seat-balanced tournaments. */
 
-import { DEFAULT_TRAINING, POLICY_IDS, POLICY_LABELS, exportModels } from '../ai/index.ts';
+import {
+  continueElo,
+  DEFAULT_ELO_K,
+  DEFAULT_TRAINING,
+  INITIAL_ELO,
+  POLICY_IDS,
+  POLICY_LABELS,
+  exportModels,
+  restoreTournament,
+} from '../ai/index.ts';
 import type {
+  ArchivedTournament,
+  EloSnapshot,
   ModelCheckpoints,
   PolicyId,
   TournamentOptions,
@@ -16,14 +27,21 @@ import type { AppContext, View } from './context.ts';
 import { createWorker } from './context.ts';
 import { drawProgressChart } from './charts.ts';
 import {
+  drawEloHistory,
+  leagueStandings,
+  ratingHistoryMarkup,
+  RATED_LEAGUE_STORAGE,
+} from './evaluation-ui.ts';
+import {
   downloadJson,
   element,
   errorMessage,
   escapeHtml as e,
+  loadLocal,
   number,
   pageUrl,
-  pct,
   readJsonFile,
+  saveLocal,
 } from './dom.ts';
 
 interface TrainingReport {
@@ -44,7 +62,7 @@ export class TrainingView implements View {
     episodes: 40,
   };
   private tournamentOptions: TournamentOptions = {
-    policies: ['random', 'balanced', 'builder', 'merchant', 'mc', 'neural', 'hybrid'],
+    policies: [...POLICY_IDS],
     players: 3,
     games: 24,
     seed: 2029,
@@ -52,6 +70,7 @@ export class TrainingView implements View {
     targetScore: 15,
     maxRounds: 35,
     rollout: { samples: 18, horizon: 12, candidateLimit: 7 },
+    elo: { kFactor: DEFAULT_ELO_K },
   };
   private active: 'train' | 'tournament' | null = null;
   private worker: Worker | null = null;
@@ -59,13 +78,34 @@ export class TrainingView implements View {
   private progress: TrainingProgress[] = [];
   private trainingReport: TrainingReport | null = null;
   private standings: TournamentRow[] = [];
+  private eloHistory: EloSnapshot[] = [];
   private tournamentResult: TournamentResult | null = null;
+  private lastCompletedLeague: TournamentResult | null = null;
   private tournamentCompleted = 0;
   private message = '';
   private included: TournamentResult | null = null;
+  private refreshPending = false;
 
   constructor(context: AppContext) {
     this.context = context;
+    const saved = loadLocal<ArchivedTournament>(RATED_LEAGUE_STORAGE);
+    if (saved) {
+      try {
+        const result = restoreTournament(saved);
+        this.lastCompletedLeague = result;
+        this.tournamentResult = result;
+        this.standings = result.standings;
+        this.eloHistory = result.elo.history;
+        this.tournamentCompleted = result.matches.length;
+        this.tournamentOptions = {
+          ...result.config,
+          seed: Number.isSafeInteger(result.config.seed + 1) ? result.config.seed + 1 : 2029,
+          elo: { kFactor: result.elo.kFactor },
+        };
+      } catch {
+        /* An unavailable or incompatible local report does not prevent a new league. */
+      }
+    }
   }
   show(root: HTMLElement): void {
     this.root = root;
@@ -82,8 +122,9 @@ export class TrainingView implements View {
     try {
       const response = await fetch(pageUrl('examples/tournament_base.json'));
       if (response.ok) {
-        this.included = (await response.json()) as TournamentResult;
-        if (this.root && !this.active) this.render();
+        this.included = restoreTournament((await response.json()) as ArchivedTournament);
+        const container = this.root?.querySelector('#included-evaluation');
+        if (container) container.innerHTML = this.includedEvaluation();
       }
     } catch {
       /* The live tournament remains usable without example assets. */
@@ -105,20 +146,20 @@ export class TrainingView implements View {
     return `<div class="module-choice-row">${POLICY_IDS.map((id) => `<label class="checkbox-label"><input type="checkbox" name="${prefix}-policy" value="${id}" ${policies.includes(id) ? 'checked' : ''}>${POLICY_LABELS[id]}</label>`).join('')}</div>`;
   }
 
-  private standingsTable(rows: TournamentRow[]): string {
-    if (!rows.length)
-      return '<div class="empty">Run a tournament to compare strategy results.</div>';
-    const colors = [
-      '#a4e3cb',
-      '#b8baf2',
-      '#f4b6d3',
-      '#a3d1ee',
-      '#f1ce9a',
-      '#c9e4a8',
-      '#f7b4a2',
-      '#abbcee',
-    ];
-    return `<div class="standings">${rows.map((row, index) => `<article class="standing"><div><strong>${index + 1}. ${e(row.name)}</strong><strong>${pct(row.winRate, 1)}</strong></div><div class="standing-bar"><i style="width:${row.winRate * 100}%;background:${colors[index % colors.length]}"></i></div><small>${row.games} games · ${number(row.wins, 1)} wins · mean prestige ${number(row.meanScore, 1)} · interval ${pct(row.confidenceInterval[0], 1)}–${pct(row.confidenceInterval[1], 1)}</small><small>Seat appearances: ${row.seatCounts.join(' / ')}</small></article>`).join('')}</div>`;
+  private tournamentProgress(): string {
+    return `${this.tournamentCompleted ? `<p class="compact muted">${this.tournamentCompleted}/${this.tournamentOptions.games} completed matches · Elo updates after every match</p>` : ''}${leagueStandings(this.standings)}${
+      this.eloHistory.length > 1
+        ? ratingHistoryMarkup(
+            'live-elo-chart',
+            this.standings.map((row) => row.policy),
+          )
+        : ''
+    }${this.tournamentResult ? '<button class="secondary small-button" id="export-tournament">Export tournament results</button>' : ''}`;
+  }
+
+  private includedEvaluation(): string {
+    if (!this.included) return '';
+    return `<section class="panel"><div class="panel-heading"><div><h2>Original held-out evaluation</h2><p>${this.included.config.games} archived matches, ${this.included.config.players} seats and seed ${this.included.config.seed}. Elo is reconstructed from the recorded outcomes.</p></div><a class="secondary button" href="${pageUrl('examples/tournament_base.json')}" target="_blank">Result data</a></div>${leagueStandings(this.included.standings)}<img class="gallery-image" src="${pageUrl('examples/strategy_dashboard.png')}" alt="Measured training and tournament diagnostics" loading="lazy"></section>`;
   }
 
   private trainProgress(): string {
@@ -139,10 +180,10 @@ export class TrainingView implements View {
     const t = this.trainOptions,
       o = this.tournamentOptions,
       disabled = this.active ? 'disabled' : '';
-    this.root.innerHTML = `<section class="page-heading"><div><h1>Learning and tournaments</h1><p>Train action values from actual match returns. Evaluate strategies with independent seeds and balanced seats.</p></div><div class="toolbar"><button id="models-export" class="secondary">Export models</button><label class="button secondary file-label">Import models<input id="models-import" type="file" accept="application/json,.json" ${disabled}></label><button id="restore-models" class="secondary" ${disabled}>Restore included models</button></div></section>${this.models()}${this.message ? `<div class="notice" role="status">${e(this.message)}</div>` : ''}
+    this.root.innerHTML = `<section class="page-heading"><div><h1>Learning and tournaments</h1><p>Train action values from actual match returns. Evaluate strategies with independent seeds, balanced seats and Elo.</p></div><div class="toolbar"><a class="button secondary" href="#rankings">Compare rankings</a><button id="models-export" class="secondary">Export models</button><label class="button secondary file-label">Import models<input id="models-import" type="file" accept="application/json,.json" ${disabled}></label><button id="restore-models" class="secondary" ${disabled}>Restore included models</button></div></section>${this.models()}${this.message ? `<div class="notice" role="status">${e(this.message)}</div>` : ''}
     <div class="two-grid training-layout"><section class="panel"><div class="panel-heading"><div><h2>Learn by simulation</h2><p>Every-visit Monte Carlo control and neural fitting from real terminal outcomes.</p></div>${this.active === 'train' ? '<button class="secondary" id="stop-training">Stop training</button>' : ''}</div><form id="train-form"><div class="form-grid two"><label>Training mode<select name="mode"><option value="self-play" ${t.mode === 'self-play' ? 'selected' : ''}>Self-play</option><option value="tournament" ${t.mode === 'tournament' ? 'selected' : ''}>Tournament league</option></select></label><label>Train model<select name="learner"><option value="both" ${t.learner === 'both' ? 'selected' : ''}>Both models</option><option value="mc" ${t.learner === 'mc' ? 'selected' : ''}>Monte Carlo table</option><option value="neural" ${t.learner === 'neural' ? 'selected' : ''}>Neural network</option></select></label><label>Episodes<input name="episodes" type="number" min="1" max="10000" value="${t.episodes}"></label><label>Players<input name="players" type="number" min="2" max="6" value="${t.players}"></label><label>Seed<input name="seed" type="number" value="${t.seed}"></label><label>Round limit<input name="rounds" type="number" min="2" max="100" value="${t.maxRounds}"></label><label>Exploration ε<input name="epsilon" type="number" min="0" max="1" step="0.01" value="${t.epsilon}"></label><label>Learning rate<input name="lr" type="number" min="0.0001" max="0.1" step="0.0001" value="${t.learningRate}"></label><label>Final fitting epochs<input name="epochs" type="number" min="1" max="30" value="${t.neuralEpochs}"></label><label>Target prestige<input name="target" type="number" min="5" max="40" value="${t.targetScore}"></label></div><h3>Training modules</h3>${this.moduleChoices(t.modules, 'train')}<label class="checkbox-label"><input name="vary" type="checkbox" ${t.varyModules ? 'checked' : ''}> Vary additional modules across episodes</label><h3>League opponents</h3>${this.policyChoices(t.opponents, 'train')}<button class="primary" type="submit" ${disabled}>Start learning</button></form><div id="training-progress">${this.trainProgress()}</div></section>
-    <section class="panel"><div class="panel-heading"><div><h2>Strategy tournament</h2><p>Choose competing policies and scenario rules. Seats rotate across matches.</p></div>${this.active === 'tournament' ? '<button class="secondary" id="stop-tournament">Stop tournament</button>' : ''}</div><form id="tournament-form"><div class="form-grid two"><label>Matches<input name="games" type="number" min="1" max="10000" value="${o.games}"></label><label>Seats per match<input name="players" type="number" min="2" max="6" value="${o.players}"></label><label>Evaluation seed<input name="seed" type="number" value="${o.seed}"></label><label>Round limit<input name="rounds" type="number" min="2" max="100" value="${o.maxRounds}"></label><label>Target prestige<input name="target" type="number" min="5" max="40" value="${o.targetScore}"></label><label>Search rollouts<input name="samples" type="number" min="4" max="500" value="${o.rollout?.samples ?? 18}"></label></div><h3>Competing models</h3>${this.policyChoices(o.policies, 'tournament')}<h3>Evaluation modules</h3>${this.moduleChoices(o.modules, 'tournament')}<button type="submit" class="primary" ${disabled}>Run tournament</button></form><div id="tournament-progress">${this.tournamentCompleted ? `<p class="compact muted">${this.tournamentCompleted} finished matches</p>` : ''}${this.standingsTable(this.standings)}${this.tournamentResult ? '<button class="secondary small-button" id="export-tournament">Export tournament results</button>' : ''}</div></section></div>
-    ${this.included ? `<section class="panel"><div class="panel-heading"><div><h2>Included held-out evaluation</h2><p>Measured ${this.included.config.games} matches with seed ${this.included.config.seed}, ${this.included.config.players} seats, and the archived trained models.</p></div><a class="secondary button" href="${pageUrl('examples/tournament_base.json')}" target="_blank">Result data</a></div>${this.standingsTable(this.included.standings)}<img class="gallery-image" src="${pageUrl('examples/strategy_dashboard.png')}" alt="Measured training and tournament diagnostics" loading="lazy"></section>` : ''}`;
+    <section class="panel"><div class="panel-heading"><div><h2>Rated strategy tournament</h2><p>Balanced seats and pairwise Elo updates from final match placements.</p></div>${this.active === 'tournament' ? '<button class="secondary" id="stop-tournament">Stop tournament</button>' : ''}</div><form id="tournament-form"><div class="form-grid two"><label>Matches<input name="games" type="number" min="1" max="10000" value="${o.games}"></label><label>Seats per match<input name="players" type="number" min="2" max="6" value="${o.players}"></label><label>Evaluation seed<input name="seed" type="number" value="${o.seed}"></label><label>Round limit<input name="rounds" type="number" min="2" max="100" value="${o.maxRounds}"></label><label>Target prestige<input name="target" type="number" min="5" max="40" value="${o.targetScore}"></label><label>Search rollouts<input name="samples" type="number" min="4" max="500" value="${o.rollout?.samples ?? 18}"></label><label>Elo K-factor<input name="elo-k" type="number" min="1" max="128" value="${o.elo?.kFactor ?? DEFAULT_ELO_K}"></label></div><h3>Competing models</h3>${this.policyChoices(o.policies, 'tournament')}<h3>Evaluation modules</h3>${this.moduleChoices(o.modules, 'tournament')}${this.lastCompletedLeague ? `<label class="checkbox-label"><input type="checkbox" name="continue-elo"> Continue last league ratings (same scenario, new seed)</label>` : '<p class="compact muted">New leagues start at 1500 Elo per strategy.</p>'}<button type="submit" class="primary" ${disabled}>Run tournament</button></form><div id="tournament-progress">${this.tournamentProgress()}</div></section></div>
+    <div id="included-evaluation">${this.includedEvaluation()}</div>`;
     this.bind();
     requestAnimationFrame(() => this.draw());
   }
@@ -163,15 +204,20 @@ export class TrainingView implements View {
           values: this.progress.map((row) => row.learnerWin),
         },
       ]);
+    const eloCanvas = this.root?.querySelector<HTMLCanvasElement>('#live-elo-chart');
+    if (eloCanvas) drawEloHistory(eloCanvas, this.eloHistory);
   }
   private refreshProgress(): void {
-    if (!this.root) return;
-    const train = this.root.querySelector('#training-progress');
-    if (train) train.innerHTML = this.trainProgress();
-    const tournament = this.root.querySelector('#tournament-progress');
-    if (tournament)
-      tournament.innerHTML = `<p class="muted compact">${this.tournamentCompleted}/${this.tournamentOptions.games} matches complete</p>${this.standingsTable(this.standings)}`;
-    requestAnimationFrame(() => this.draw());
+    if (!this.root || this.refreshPending) return;
+    this.refreshPending = true;
+    requestAnimationFrame(() => {
+      this.refreshPending = false;
+      if (!this.root || !this.active) return;
+      if (this.active === 'train')
+        element(this.root, '#training-progress').innerHTML = this.trainProgress();
+      else element(this.root, '#tournament-progress').innerHTML = this.tournamentProgress();
+      this.draw();
+    });
   }
 
   private startTraining(): void {
@@ -216,6 +262,17 @@ export class TrainingView implements View {
   private startTournament(): void {
     this.active = 'tournament';
     this.standings = [];
+    this.eloHistory = [
+      {
+        match: 0,
+        ratings: Object.fromEntries(
+          this.tournamentOptions.policies.map((policy) => [
+            policy,
+            this.tournamentOptions.elo?.initialRatings?.[policy] ?? INITIAL_ELO,
+          ]),
+        ),
+      },
+    ];
     this.tournamentResult = null;
     this.tournamentCompleted = 0;
     this.message = '';
@@ -227,13 +284,19 @@ export class TrainingView implements View {
       if (data.kind === 'tournament-progress') {
         this.tournamentCompleted = data.completed;
         this.standings = data.standings;
+        this.eloHistory.push(data.ratings);
         this.refreshProgress();
       } else if (data.kind === 'tournament-result') {
         this.tournamentResult = data.result;
+        this.lastCompletedLeague = data.result;
         this.standings = data.result.standings;
+        this.eloHistory = data.result.elo.history;
         this.tournamentCompleted = data.result.matches.length;
         this.stop(false);
-        this.message = 'Tournament completed. Download the full per-match results.';
+        const saved = saveLocal(RATED_LEAGUE_STORAGE, data.result);
+        this.message = saved
+          ? 'Rated tournament completed. Elo history saved locally; export the full results anytime.'
+          : 'Rated tournament completed. Export the full results to retain the Elo history.';
         this.render();
       } else if (data.kind === 'error') {
         this.message = data.message;
@@ -281,7 +344,7 @@ export class TrainingView implements View {
       event.preventDefault();
       if (this.active) return;
       const data = new FormData(event.target as HTMLFormElement);
-      this.tournamentOptions = {
+      const options: TournamentOptions = {
         ...this.tournamentOptions,
         games: Number(data.get('games')),
         players: Number(data.get('players')),
@@ -290,8 +353,22 @@ export class TrainingView implements View {
         targetScore: Number(data.get('target')),
         modules: data.getAll('tournament-module') as ModuleId[],
         policies: data.getAll('tournament-policy') as PolicyId[],
-        rollout: { samples: Number(data.get('samples')), horizon: 12, candidateLimit: 7 },
+        rollout: {
+          samples: Number(data.get('samples')),
+          horizon: this.tournamentOptions.rollout?.horizon ?? 12,
+          candidateLimit: this.tournamentOptions.rollout?.candidateLimit ?? 7,
+        },
+        elo: { kFactor: Number(data.get('elo-k')) },
       };
+      try {
+        if (data.has('continue-elo') && this.lastCompletedLeague)
+          options.elo = continueElo(this.lastCompletedLeague, options);
+      } catch (error) {
+        this.message = errorMessage(error);
+        this.render();
+        return;
+      }
+      this.tournamentOptions = options;
       this.startTournament();
     });
     root.querySelector('#stop-training')?.addEventListener('click', () => {

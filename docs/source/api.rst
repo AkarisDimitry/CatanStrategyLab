@@ -54,7 +54,32 @@ AI and learning
 
 ``runTournament(options, models, onMatch?)``
    Schedule evaluation matches and aggregate measured wins, scores, intervals
-   and seat appearances.
+   and seat appearances, plus an Elo table and complete rating history.
+
+``rateMatches(policies, matches, options?)``
+   Reconstruct an Elo report from previously recorded outcomes. The optional
+   Elo options specify the K-factor and initial ratings.
+
+``continueElo(previous, next)``
+   Provide initial ratings for a compatible new tournament with a different seed.
+
+``runRandomBenchmark(options, models, onMatch?)``
+   Evaluate focal policies against random opponents using the same distinct
+   seed/seat schedule for each policy. Return win shares, paired control lift,
+   final-score averages, pairwise scores and random-reference performance Elo.
+
+.. code-block:: typescript
+
+   import { createModels, runRandomBenchmark, runTournament } from './src/ai/index.ts';
+
+   const models = createModels(42);
+   const scenario = { policies: ['random', 'balanced', 'neural'] as const,
+     players: 3, seed: 42, modules: [], targetScore: 15, maxRounds: 35 };
+   const league = runTournament({ ...scenario, policies: [...scenario.policies],
+     games: 60, elo: { kFactor: 32 } }, models);
+   const baseline = runRandomBenchmark({ ...scenario, policies: [...scenario.policies],
+     seed: 43, gamesPerSeat: 20 }, models);
+   console.log(league.elo.standings, baseline.standings);
 
 ``exportModels(models)`` and ``importModels(checkpoints)``
    Persist or reconstruct the validated neural and Monte Carlo models.
