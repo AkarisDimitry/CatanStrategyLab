@@ -1,0 +1,3206 @@
+{
+  "config": {
+    "games": 160,
+    "players": 3,
+    "seed": 3029,
+    "targetScore": 15,
+    "maxRounds": 35,
+    "modules": [],
+    "policies": [
+      "random",
+      "balanced",
+      "builder",
+      "merchant",
+      "search",
+      "mc",
+      "neural",
+      "hybrid"
+    ],
+    "rollout": {
+      "samples": 12,
+      "horizon": 10,
+      "candidateLimit": 5
+    }
+  },
+  "matches": [
+    {
+      "seed": 562089420,
+      "lineup": [
+        "neural",
+        "hybrid",
+        "builder"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        8,
+        16
+      ],
+      "rounds": 8,
+      "steps": 61,
+      "elapsedMs": 25.877499999999998
+    },
+    {
+      "seed": 1057856311,
+      "lineup": [
+        "merchant",
+        "mc",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        13,
+        5
+      ],
+      "rounds": 12,
+      "steps": 108,
+      "elapsedMs": 3.6795829999999796
+    },
+    {
+      "seed": 17096019,
+      "lineup": [
+        "search",
+        "balanced",
+        "merchant"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        9,
+        9
+      ],
+      "rounds": 7,
+      "steps": 57,
+      "elapsedMs": 51.202833999999996
+    },
+    {
+      "seed": 1333690549,
+      "lineup": [
+        "random",
+        "search",
+        "hybrid"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        5,
+        15,
+        12
+      ],
+      "rounds": 10,
+      "steps": 77,
+      "elapsedMs": 50.407667000000004
+    },
+    {
+      "seed": 1919934257,
+      "lineup": [
+        "balanced",
+        "neural",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        8,
+        15
+      ],
+      "rounds": 11,
+      "steps": 107,
+      "elapsedMs": 6.879292000000021
+    },
+    {
+      "seed": 951358805,
+      "lineup": [
+        "builder",
+        "random",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        3,
+        4
+      ],
+      "rounds": 6,
+      "steps": 39,
+      "elapsedMs": 19.337083000000007
+    },
+    {
+      "seed": 1775905562,
+      "lineup": [
+        "hybrid",
+        "merchant",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        12,
+        15
+      ],
+      "rounds": 16,
+      "steps": 159,
+      "elapsedMs": 124.52858299999997
+    },
+    {
+      "seed": 999740823,
+      "lineup": [
+        "builder",
+        "neural",
+        "balanced"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        11,
+        15,
+        13
+      ],
+      "rounds": 13,
+      "steps": 129,
+      "elapsedMs": 4.902749999999969
+    },
+    {
+      "seed": 1168283028,
+      "lineup": [
+        "mc",
+        "builder",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        8,
+        16,
+        9
+      ],
+      "rounds": 6,
+      "steps": 44,
+      "elapsedMs": 0.8940829999999664
+    },
+    {
+      "seed": 1964101004,
+      "lineup": [
+        "hybrid",
+        "balanced",
+        "search"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        13,
+        12
+      ],
+      "rounds": 10,
+      "steps": 72,
+      "elapsedMs": 28.212583999999993
+    },
+    {
+      "seed": 1487863884,
+      "lineup": [
+        "random",
+        "builder",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        3,
+        15,
+        11
+      ],
+      "rounds": 6,
+      "steps": 47,
+      "elapsedMs": 1.9791669999999613
+    },
+    {
+      "seed": 746000368,
+      "lineup": [
+        "balanced",
+        "mc",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        11,
+        1
+      ],
+      "rounds": 9,
+      "steps": 78,
+      "elapsedMs": 1.178083000000015
+    },
+    {
+      "seed": 2094136442,
+      "lineup": [
+        "merchant",
+        "search",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        11
+      ],
+      "rounds": 8,
+      "steps": 67,
+      "elapsedMs": 21.17008400000003
+    },
+    {
+      "seed": 680474470,
+      "lineup": [
+        "search",
+        "hybrid",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        10,
+        17,
+        12
+      ],
+      "rounds": 12,
+      "steps": 92,
+      "elapsedMs": 32.971958000000086
+    },
+    {
+      "seed": 35105492,
+      "lineup": [
+        "mc",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        6,
+        11
+      ],
+      "rounds": 10,
+      "steps": 88,
+      "elapsedMs": 1.3068329999999833
+    },
+    {
+      "seed": 518995747,
+      "lineup": [
+        "merchant",
+        "hybrid",
+        "builder"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        14,
+        15
+      ],
+      "rounds": 7,
+      "steps": 54,
+      "elapsedMs": 2.8348340000000007
+    },
+    {
+      "seed": 1482762055,
+      "lineup": [
+        "builder",
+        "balanced",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        9,
+        3
+      ],
+      "rounds": 5,
+      "steps": 36,
+      "elapsedMs": 0.3130420000001095
+    },
+    {
+      "seed": 1840699763,
+      "lineup": [
+        "neural",
+        "mc",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        6,
+        12
+      ],
+      "rounds": 8,
+      "steps": 57,
+      "elapsedMs": 6.008874999999989
+    },
+    {
+      "seed": 1703867855,
+      "lineup": [
+        "search",
+        "merchant",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        10
+      ],
+      "rounds": 7,
+      "steps": 51,
+      "elapsedMs": 15.762875000000008
+    },
+    {
+      "seed": 1574179540,
+      "lineup": [
+        "balanced",
+        "merchant",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        11,
+        13
+      ],
+      "rounds": 11,
+      "steps": 94,
+      "elapsedMs": 4.140833000000043
+    },
+    {
+      "seed": 777592691,
+      "lineup": [
+        "random",
+        "neural",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        4,
+        15,
+        14
+      ],
+      "rounds": 7,
+      "steps": 55,
+      "elapsedMs": 20.918083000000024
+    },
+    {
+      "seed": 995642553,
+      "lineup": [
+        "mc",
+        "builder",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        14
+      ],
+      "rounds": 11,
+      "steps": 89,
+      "elapsedMs": 4.326666999999929
+    },
+    {
+      "seed": 1797783103,
+      "lineup": [
+        "neural",
+        "balanced",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        15,
+        13
+      ],
+      "rounds": 10,
+      "steps": 89,
+      "elapsedMs": 3.9374579999999924
+    },
+    {
+      "seed": 149069231,
+      "lineup": [
+        "mc",
+        "search",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        16,
+        1
+      ],
+      "rounds": 11,
+      "steps": 100,
+      "elapsedMs": 37.82491700000003
+    },
+    {
+      "seed": 834490517,
+      "lineup": [
+        "random",
+        "search",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        2,
+        16,
+        9
+      ],
+      "rounds": 7,
+      "steps": 63,
+      "elapsedMs": 20.792083000000048
+    },
+    {
+      "seed": 1851155747,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        18,
+        9,
+        8
+      ],
+      "rounds": 9,
+      "steps": 69,
+      "elapsedMs": 4.0212080000000014
+    },
+    {
+      "seed": 2091949850,
+      "lineup": [
+        "neural",
+        "builder",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        13,
+        16
+      ],
+      "rounds": 9,
+      "steps": 75,
+      "elapsedMs": 25.939624999999978
+    },
+    {
+      "seed": 86965956,
+      "lineup": [
+        "merchant",
+        "hybrid",
+        "balanced"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        16,
+        8
+      ],
+      "rounds": 7,
+      "steps": 59,
+      "elapsedMs": 3.7476250000000846
+    },
+    {
+      "seed": 69391529,
+      "lineup": [
+        "builder",
+        "random",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        1,
+        9
+      ],
+      "rounds": 7,
+      "steps": 46,
+      "elapsedMs": 0.9301669999999831
+    },
+    {
+      "seed": 139105683,
+      "lineup": [
+        "neural",
+        "merchant",
+        "mc"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        3
+      ],
+      "rounds": 9,
+      "steps": 68,
+      "elapsedMs": 3.1701249999999845
+    },
+    {
+      "seed": 98813199,
+      "lineup": [
+        "hybrid",
+        "random",
+        "builder"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        3,
+        15
+      ],
+      "rounds": 10,
+      "steps": 87,
+      "elapsedMs": 5.197332999999958
+    },
+    {
+      "seed": 1426157166,
+      "lineup": [
+        "balanced",
+        "neural",
+        "search"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        11,
+        11
+      ],
+      "rounds": 17,
+      "steps": 142,
+      "elapsedMs": 54.363666999999964
+    },
+    {
+      "seed": 1633604360,
+      "lineup": [
+        "search",
+        "mc",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        4,
+        15
+      ],
+      "rounds": 10,
+      "steps": 76,
+      "elapsedMs": 24.95779099999993
+    },
+    {
+      "seed": 1556487271,
+      "lineup": [
+        "builder",
+        "merchant",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        1
+      ],
+      "rounds": 6,
+      "steps": 49,
+      "elapsedMs": 0.4116669999999658
+    },
+    {
+      "seed": 1981193106,
+      "lineup": [
+        "hybrid",
+        "balanced",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        7
+      ],
+      "rounds": 6,
+      "steps": 41,
+      "elapsedMs": 3.0133749999999964
+    },
+    {
+      "seed": 167771441,
+      "lineup": [
+        "balanced",
+        "search",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        15,
+        13
+      ],
+      "rounds": 14,
+      "steps": 121,
+      "elapsedMs": 30.28520800000001
+    },
+    {
+      "seed": 1029903772,
+      "lineup": [
+        "merchant",
+        "builder",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        2,
+        15
+      ],
+      "rounds": 9,
+      "steps": 80,
+      "elapsedMs": 1.5408339999999043
+    },
+    {
+      "seed": 633861364,
+      "lineup": [
+        "mc",
+        "hybrid",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        9,
+        16
+      ],
+      "rounds": 9,
+      "steps": 80,
+      "elapsedMs": 6.606416999999965
+    },
+    {
+      "seed": 812806729,
+      "lineup": [
+        "search",
+        "hybrid",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        8,
+        10
+      ],
+      "rounds": 12,
+      "steps": 98,
+      "elapsedMs": 54.812374999999975
+    },
+    {
+      "seed": 961607669,
+      "lineup": [
+        "random",
+        "merchant",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        2,
+        14,
+        15
+      ],
+      "rounds": 10,
+      "steps": 100,
+      "elapsedMs": 1.7406250000000227
+    },
+    {
+      "seed": 1382465634,
+      "lineup": [
+        "search",
+        "random",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        1,
+        8
+      ],
+      "rounds": 15,
+      "steps": 120,
+      "elapsedMs": 73.41904099999999
+    },
+    {
+      "seed": 1194995639,
+      "lineup": [
+        "mc",
+        "neural",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        11,
+        11
+      ],
+      "rounds": 9,
+      "steps": 62,
+      "elapsedMs": 4.527625000000057
+    },
+    {
+      "seed": 1532302577,
+      "lineup": [
+        "hybrid",
+        "neural",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        9,
+        15
+      ],
+      "rounds": 11,
+      "steps": 104,
+      "elapsedMs": 7.991999999999962
+    },
+    {
+      "seed": 1084885636,
+      "lineup": [
+        "balanced",
+        "search",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        11,
+        15,
+        11
+      ],
+      "rounds": 8,
+      "steps": 63,
+      "elapsedMs": 18.967457999999965
+    },
+    {
+      "seed": 1051317578,
+      "lineup": [
+        "random",
+        "builder",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        1,
+        12,
+        17
+      ],
+      "rounds": 10,
+      "steps": 86,
+      "elapsedMs": 4.513167000000067
+    },
+    {
+      "seed": 68947578,
+      "lineup": [
+        "neural",
+        "mc",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        9,
+        15,
+        7
+      ],
+      "rounds": 7,
+      "steps": 45,
+      "elapsedMs": 20.026499999999942
+    },
+    {
+      "seed": 1068805776,
+      "lineup": [
+        "builder",
+        "random",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        3,
+        15
+      ],
+      "rounds": 26,
+      "steps": 252,
+      "elapsedMs": 3.8105829999999514
+    },
+    {
+      "seed": 1722929091,
+      "lineup": [
+        "merchant",
+        "balanced",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        14,
+        16
+      ],
+      "rounds": 6,
+      "steps": 52,
+      "elapsedMs": 2.9957090000000335
+    },
+    {
+      "seed": 913935512,
+      "lineup": [
+        "balanced",
+        "mc",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        14,
+        15
+      ],
+      "rounds": 13,
+      "steps": 126,
+      "elapsedMs": 1.4729580000000624
+    },
+    {
+      "seed": 2055508770,
+      "lineup": [
+        "random",
+        "neural",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        1,
+        16,
+        9
+      ],
+      "rounds": 12,
+      "steps": 112,
+      "elapsedMs": 26.576458000000002
+    },
+    {
+      "seed": 1962675474,
+      "lineup": [
+        "builder",
+        "hybrid",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        9,
+        13,
+        15
+      ],
+      "rounds": 7,
+      "steps": 53,
+      "elapsedMs": 19.655917000000045
+    },
+    {
+      "seed": 1586528285,
+      "lineup": [
+        "mc",
+        "builder",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        2,
+        15
+      ],
+      "rounds": 9,
+      "steps": 80,
+      "elapsedMs": 3.3108750000001237
+    },
+    {
+      "seed": 485748165,
+      "lineup": [
+        "merchant",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        2,
+        15
+      ],
+      "rounds": 11,
+      "steps": 102,
+      "elapsedMs": 0.6300000000001091
+    },
+    {
+      "seed": 1210245441,
+      "lineup": [
+        "hybrid",
+        "balanced",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        17,
+        1
+      ],
+      "rounds": 7,
+      "steps": 52,
+      "elapsedMs": 3.030083999999988
+    },
+    {
+      "seed": 357802948,
+      "lineup": [
+        "search",
+        "mc",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        8,
+        11
+      ],
+      "rounds": 10,
+      "steps": 72,
+      "elapsedMs": 23.061249999999973
+    },
+    {
+      "seed": 1145665889,
+      "lineup": [
+        "neural",
+        "merchant",
+        "builder"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        12,
+        15,
+        11
+      ],
+      "rounds": 14,
+      "steps": 128,
+      "elapsedMs": 4.591791999999941
+    },
+    {
+      "seed": 130737843,
+      "lineup": [
+        "balanced",
+        "merchant",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        1
+      ],
+      "rounds": 5,
+      "steps": 36,
+      "elapsedMs": 0.26299999999991996
+    },
+    {
+      "seed": 948554909,
+      "lineup": [
+        "builder",
+        "search",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        13,
+        16
+      ],
+      "rounds": 11,
+      "steps": 89,
+      "elapsedMs": 28.254000000000133
+    },
+    {
+      "seed": 576187920,
+      "lineup": [
+        "hybrid",
+        "neural",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        10,
+        13
+      ],
+      "rounds": 7,
+      "steps": 45,
+      "elapsedMs": 4.5066249999999854
+    },
+    {
+      "seed": 757987979,
+      "lineup": [
+        "random",
+        "balanced",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        4,
+        12,
+        16
+      ],
+      "rounds": 7,
+      "steps": 63,
+      "elapsedMs": 0.39875000000006366
+    },
+    {
+      "seed": 1575540004,
+      "lineup": [
+        "search",
+        "hybrid",
+        "builder"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        16,
+        13
+      ],
+      "rounds": 9,
+      "steps": 65,
+      "elapsedMs": 29.47674999999981
+    },
+    {
+      "seed": 784381651,
+      "lineup": [
+        "mc",
+        "merchant",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        13,
+        17
+      ],
+      "rounds": 12,
+      "steps": 113,
+      "elapsedMs": 2.003791000000092
+    },
+    {
+      "seed": 994418992,
+      "lineup": [
+        "hybrid",
+        "random",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        1,
+        15
+      ],
+      "rounds": 7,
+      "steps": 65,
+      "elapsedMs": 28.357709000000114
+    },
+    {
+      "seed": 1667925359,
+      "lineup": [
+        "neural",
+        "builder",
+        "mc"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        15,
+        6
+      ],
+      "rounds": 10,
+      "steps": 74,
+      "elapsedMs": 4.561790999999857
+    },
+    {
+      "seed": 1261108492,
+      "lineup": [
+        "balanced",
+        "mc",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        10,
+        3
+      ],
+      "rounds": 8,
+      "steps": 60,
+      "elapsedMs": 1.398916999999983
+    },
+    {
+      "seed": 98934394,
+      "lineup": [
+        "merchant",
+        "search",
+        "hybrid"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        10,
+        16,
+        13
+      ],
+      "rounds": 11,
+      "steps": 97,
+      "elapsedMs": 37.38083400000005
+    },
+    {
+      "seed": 1937512700,
+      "lineup": [
+        "neural",
+        "builder",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        12,
+        15
+      ],
+      "rounds": 7,
+      "steps": 53,
+      "elapsedMs": 3.6103330000000824
+    },
+    {
+      "seed": 2081794413,
+      "lineup": [
+        "merchant",
+        "neural",
+        "balanced"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        12
+      ],
+      "rounds": 16,
+      "steps": 166,
+      "elapsedMs": 7.158582999999908
+    },
+    {
+      "seed": 1849529297,
+      "lineup": [
+        "random",
+        "search",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        1,
+        12,
+        17
+      ],
+      "rounds": 10,
+      "steps": 87,
+      "elapsedMs": 38.002084000000195
+    },
+    {
+      "seed": 1421091746,
+      "lineup": [
+        "builder",
+        "random",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        1,
+        14
+      ],
+      "rounds": 11,
+      "steps": 92,
+      "elapsedMs": 5.270083999999997
+    },
+    {
+      "seed": 1221272466,
+      "lineup": [
+        "mc",
+        "balanced",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        11,
+        9
+      ],
+      "rounds": 8,
+      "steps": 61,
+      "elapsedMs": 2.389458999999988
+    },
+    {
+      "seed": 999676942,
+      "lineup": [
+        "search",
+        "neural",
+        "merchant"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        12,
+        11
+      ],
+      "rounds": 11,
+      "steps": 90,
+      "elapsedMs": 39.42329199999995
+    },
+    {
+      "seed": 43490436,
+      "lineup": [
+        "merchant",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        1,
+        11
+      ],
+      "rounds": 7,
+      "steps": 63,
+      "elapsedMs": 0.4522079999999278
+    },
+    {
+      "seed": 1373873399,
+      "lineup": [
+        "neural",
+        "search",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        11,
+        14
+      ],
+      "rounds": 12,
+      "steps": 98,
+      "elapsedMs": 36.56416599999989
+    },
+    {
+      "seed": 181768041,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "search"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        11,
+        11
+      ],
+      "rounds": 9,
+      "steps": 73,
+      "elapsedMs": 24.278957999999875
+    },
+    {
+      "seed": 1546579029,
+      "lineup": [
+        "balanced",
+        "builder",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        18,
+        12
+      ],
+      "rounds": 6,
+      "steps": 46,
+      "elapsedMs": 0.41362500000013824
+    },
+    {
+      "seed": 892197991,
+      "lineup": [
+        "mc",
+        "hybrid",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        9,
+        3
+      ],
+      "rounds": 8,
+      "steps": 57,
+      "elapsedMs": 4.501125000000002
+    },
+    {
+      "seed": 1518755271,
+      "lineup": [
+        "random",
+        "neural",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        3,
+        13,
+        16
+      ],
+      "rounds": 7,
+      "steps": 60,
+      "elapsedMs": 3.1230000000000473
+    },
+    {
+      "seed": 921308745,
+      "lineup": [
+        "balanced",
+        "merchant",
+        "neural"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        12,
+        10
+      ],
+      "rounds": 10,
+      "steps": 77,
+      "elapsedMs": 3.3224579999998696
+    },
+    {
+      "seed": 323460857,
+      "lineup": [
+        "builder",
+        "hybrid",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        16,
+        13
+      ],
+      "rounds": 24,
+      "steps": 204,
+      "elapsedMs": 88.68187499999999
+    },
+    {
+      "seed": 1938380821,
+      "lineup": [
+        "random",
+        "hybrid",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        1,
+        9,
+        15
+      ],
+      "rounds": 7,
+      "steps": 53,
+      "elapsedMs": 3.8610839999998916
+    },
+    {
+      "seed": 1240555072,
+      "lineup": [
+        "search",
+        "builder",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        4,
+        15
+      ],
+      "rounds": 8,
+      "steps": 70,
+      "elapsedMs": 20.553333000000066
+    },
+    {
+      "seed": 622236892,
+      "lineup": [
+        "merchant",
+        "balanced",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        9,
+        15
+      ],
+      "rounds": 11,
+      "steps": 100,
+      "elapsedMs": 28.15904099999989
+    },
+    {
+      "seed": 103337035,
+      "lineup": [
+        "mc",
+        "balanced",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        5,
+        15
+      ],
+      "rounds": 9,
+      "steps": 79,
+      "elapsedMs": 5.485584000000017
+    },
+    {
+      "seed": 1804853466,
+      "lineup": [
+        "builder",
+        "merchant",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        13,
+        16
+      ],
+      "rounds": 10,
+      "steps": 92,
+      "elapsedMs": 4.452958000000081
+    },
+    {
+      "seed": 1721616606,
+      "lineup": [
+        "hybrid",
+        "random",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        7,
+        7,
+        15
+      ],
+      "rounds": 8,
+      "steps": 67,
+      "elapsedMs": 4.365875000000187
+    },
+    {
+      "seed": 792904893,
+      "lineup": [
+        "search",
+        "builder",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        14,
+        12,
+        10
+      ],
+      "rounds": 35,
+      "steps": 313,
+      "elapsedMs": 140.08124999999995
+    },
+    {
+      "seed": 226407848,
+      "lineup": [
+        "neural",
+        "merchant",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        16,
+        2
+      ],
+      "rounds": 9,
+      "steps": 75,
+      "elapsedMs": 3.0714580000001206
+    },
+    {
+      "seed": 579297299,
+      "lineup": [
+        "balanced",
+        "neural",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        16,
+        1
+      ],
+      "rounds": 11,
+      "steps": 103,
+      "elapsedMs": 3.316124999999829
+    },
+    {
+      "seed": 505937232,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        10,
+        16
+      ],
+      "rounds": 9,
+      "steps": 76,
+      "elapsedMs": 3.3111659999999574
+    },
+    {
+      "seed": 1345617734,
+      "lineup": [
+        "builder",
+        "search",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        13,
+        17
+      ],
+      "rounds": 9,
+      "steps": 76,
+      "elapsedMs": 31.25999999999999
+    },
+    {
+      "seed": 608998841,
+      "lineup": [
+        "merchant",
+        "search",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        12,
+        12
+      ],
+      "rounds": 15,
+      "steps": 121,
+      "elapsedMs": 29.79320800000005
+    },
+    {
+      "seed": 1770538597,
+      "lineup": [
+        "random",
+        "balanced",
+        "builder"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        1,
+        12,
+        16
+      ],
+      "rounds": 6,
+      "steps": 54,
+      "elapsedMs": 0.4352920000001177
+    },
+    {
+      "seed": 1239289383,
+      "lineup": [
+        "neural",
+        "hybrid",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        7,
+        7
+      ],
+      "rounds": 6,
+      "steps": 40,
+      "elapsedMs": 4.567583999999897
+    },
+    {
+      "seed": 189247338,
+      "lineup": [
+        "random",
+        "neural",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        1,
+        13,
+        16
+      ],
+      "rounds": 10,
+      "steps": 98,
+      "elapsedMs": 2.97458400000005
+    },
+    {
+      "seed": 737204191,
+      "lineup": [
+        "search",
+        "mc",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        13,
+        14
+      ],
+      "rounds": 9,
+      "steps": 62,
+      "elapsedMs": 22.39758299999994
+    },
+    {
+      "seed": 275694603,
+      "lineup": [
+        "builder",
+        "merchant",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        9,
+        7
+      ],
+      "rounds": 6,
+      "steps": 39,
+      "elapsedMs": 2.3257920000000922
+    },
+    {
+      "seed": 1427750877,
+      "lineup": [
+        "mc",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        6,
+        1,
+        16
+      ],
+      "rounds": 12,
+      "steps": 118,
+      "elapsedMs": 1.7347500000000764
+    },
+    {
+      "seed": 1051196204,
+      "lineup": [
+        "neural",
+        "search",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        16,
+        3
+      ],
+      "rounds": 12,
+      "steps": 105,
+      "elapsedMs": 69.04554200000007
+    },
+    {
+      "seed": 2039030381,
+      "lineup": [
+        "mc",
+        "merchant",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        12,
+        15
+      ],
+      "rounds": 10,
+      "steps": 91,
+      "elapsedMs": 3.9076249999998254
+    },
+    {
+      "seed": 1699822959,
+      "lineup": [
+        "balanced",
+        "builder",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        7,
+        18,
+        13
+      ],
+      "rounds": 10,
+      "steps": 78,
+      "elapsedMs": 24.244666999999936
+    },
+    {
+      "seed": 493059633,
+      "lineup": [
+        "hybrid",
+        "random",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        1,
+        2
+      ],
+      "rounds": 7,
+      "steps": 55,
+      "elapsedMs": 3.638166000000183
+    },
+    {
+      "seed": 638159636,
+      "lineup": [
+        "search",
+        "balanced",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        14
+      ],
+      "rounds": 10,
+      "steps": 76,
+      "elapsedMs": 18.75149999999985
+    },
+    {
+      "seed": 2048255078,
+      "lineup": [
+        "merchant",
+        "mc",
+        "hybrid"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        15,
+        9
+      ],
+      "rounds": 10,
+      "steps": 81,
+      "elapsedMs": 4.060750000000098
+    },
+    {
+      "seed": 364503675,
+      "lineup": [
+        "builder",
+        "mc",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        10,
+        15,
+        9
+      ],
+      "rounds": 6,
+      "steps": 49,
+      "elapsedMs": 0.8544160000001284
+    },
+    {
+      "seed": 388134578,
+      "lineup": [
+        "neural",
+        "hybrid",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        12,
+        17,
+        1
+      ],
+      "rounds": 12,
+      "steps": 110,
+      "elapsedMs": 7.12495899999999
+    },
+    {
+      "seed": 1735992123,
+      "lineup": [
+        "balanced",
+        "search",
+        "mc"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        16,
+        4
+      ],
+      "rounds": 13,
+      "steps": 125,
+      "elapsedMs": 44.24979099999996
+    },
+    {
+      "seed": 550511653,
+      "lineup": [
+        "hybrid",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        1,
+        13
+      ],
+      "rounds": 7,
+      "steps": 56,
+      "elapsedMs": 2.7522500000000036
+    },
+    {
+      "seed": 784361439,
+      "lineup": [
+        "search",
+        "builder",
+        "merchant"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        13,
+        13
+      ],
+      "rounds": 14,
+      "steps": 120,
+      "elapsedMs": 38.448207999999795
+    },
+    {
+      "seed": 1699708579,
+      "lineup": [
+        "merchant",
+        "neural",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        14,
+        9
+      ],
+      "rounds": 11,
+      "steps": 90,
+      "elapsedMs": 3.3801250000001346
+    },
+    {
+      "seed": 1509451326,
+      "lineup": [
+        "random",
+        "hybrid",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        3,
+        12,
+        15
+      ],
+      "rounds": 7,
+      "steps": 63,
+      "elapsedMs": 25.265000000000327
+    },
+    {
+      "seed": 1925974145,
+      "lineup": [
+        "builder",
+        "balanced",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        13,
+        15,
+        9
+      ],
+      "rounds": 7,
+      "steps": 57,
+      "elapsedMs": 1.8381249999997635
+    },
+    {
+      "seed": 140393615,
+      "lineup": [
+        "random",
+        "neural",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        3,
+        12,
+        15
+      ],
+      "rounds": 10,
+      "steps": 91,
+      "elapsedMs": 2.9138339999999516
+    },
+    {
+      "seed": 909153913,
+      "lineup": [
+        "mc",
+        "hybrid",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        11,
+        15
+      ],
+      "rounds": 8,
+      "steps": 66,
+      "elapsedMs": 3.396874999999909
+    },
+    {
+      "seed": 990713063,
+      "lineup": [
+        "search",
+        "balanced",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        6
+      ],
+      "rounds": 7,
+      "steps": 53,
+      "elapsedMs": 37.67716700000028
+    },
+    {
+      "seed": 732888544,
+      "lineup": [
+        "merchant",
+        "search",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        11,
+        15,
+        12
+      ],
+      "rounds": 15,
+      "steps": 125,
+      "elapsedMs": 66.69375000000036
+    },
+    {
+      "seed": 1991495029,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "builder"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        4,
+        15,
+        10
+      ],
+      "rounds": 5,
+      "steps": 40,
+      "elapsedMs": 3.0117090000003373
+    },
+    {
+      "seed": 1823487371,
+      "lineup": [
+        "balanced",
+        "random",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        3,
+        15
+      ],
+      "rounds": 8,
+      "steps": 70,
+      "elapsedMs": 4.57549999999992
+    },
+    {
+      "seed": 707748331,
+      "lineup": [
+        "search",
+        "merchant",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        9,
+        1
+      ],
+      "rounds": 7,
+      "steps": 56,
+      "elapsedMs": 35.948583999999755
+    },
+    {
+      "seed": 72777378,
+      "lineup": [
+        "mc",
+        "builder",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        14,
+        15
+      ],
+      "rounds": 13,
+      "steps": 113,
+      "elapsedMs": 5.123082999999951
+    },
+    {
+      "seed": 1002534659,
+      "lineup": [
+        "builder",
+        "merchant",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        10,
+        11
+      ],
+      "rounds": 8,
+      "steps": 63,
+      "elapsedMs": 2.960750000000189
+    },
+    {
+      "seed": 822259684,
+      "lineup": [
+        "neural",
+        "balanced",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        11,
+        11
+      ],
+      "rounds": 6,
+      "steps": 41,
+      "elapsedMs": 2.5083749999998872
+    },
+    {
+      "seed": 2065915404,
+      "lineup": [
+        "random",
+        "neural",
+        "search"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        1,
+        16,
+        9
+      ],
+      "rounds": 8,
+      "steps": 70,
+      "elapsedMs": 23.542583999999806
+    },
+    {
+      "seed": 213518798,
+      "lineup": [
+        "random",
+        "search",
+        "builder"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        1,
+        15,
+        11
+      ],
+      "rounds": 7,
+      "steps": 60,
+      "elapsedMs": 22.21920799999998
+    },
+    {
+      "seed": 2112913036,
+      "lineup": [
+        "mc",
+        "merchant",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        11,
+        15
+      ],
+      "rounds": 5,
+      "steps": 38,
+      "elapsedMs": 0.6144159999998919
+    },
+    {
+      "seed": 907621389,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        9,
+        9
+      ],
+      "rounds": 8,
+      "steps": 60,
+      "elapsedMs": 4.567708000000039
+    },
+    {
+      "seed": 59581521,
+      "lineup": [
+        "merchant",
+        "random",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        1,
+        15
+      ],
+      "rounds": 16,
+      "steps": 141,
+      "elapsedMs": 44.673915999999736
+    },
+    {
+      "seed": 1206115763,
+      "lineup": [
+        "neural",
+        "hybrid",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        16,
+        8,
+        14
+      ],
+      "rounds": 10,
+      "steps": 73,
+      "elapsedMs": 7.685707999999977
+    },
+    {
+      "seed": 920768682,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        9,
+        16,
+        1
+      ],
+      "rounds": 12,
+      "steps": 100,
+      "elapsedMs": 5.249416999999994
+    },
+    {
+      "seed": 308821156,
+      "lineup": [
+        "builder",
+        "search",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        9,
+        17,
+        9
+      ],
+      "rounds": 9,
+      "steps": 79,
+      "elapsedMs": 42.53379199999972
+    },
+    {
+      "seed": 712281582,
+      "lineup": [
+        "balanced",
+        "builder",
+        "neural"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        12,
+        14
+      ],
+      "rounds": 12,
+      "steps": 99,
+      "elapsedMs": 10.031124999999975
+    },
+    {
+      "seed": 1122836777,
+      "lineup": [
+        "balanced",
+        "random",
+        "mc"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        9,
+        7,
+        15
+      ],
+      "rounds": 8,
+      "steps": 73,
+      "elapsedMs": 0.9301250000003165
+    },
+    {
+      "seed": 1070496749,
+      "lineup": [
+        "search",
+        "hybrid",
+        "merchant"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        12,
+        9
+      ],
+      "rounds": 10,
+      "steps": 81,
+      "elapsedMs": 37.588209000000006
+    },
+    {
+      "seed": 1724880164,
+      "lineup": [
+        "neural",
+        "balanced",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        12,
+        7,
+        15
+      ],
+      "rounds": 9,
+      "steps": 82,
+      "elapsedMs": 8.383332999999766
+    },
+    {
+      "seed": 420146481,
+      "lineup": [
+        "mc",
+        "neural",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        13,
+        2
+      ],
+      "rounds": 11,
+      "steps": 85,
+      "elapsedMs": 5.162917000000107
+    },
+    {
+      "seed": 1362166663,
+      "lineup": [
+        "merchant",
+        "builder",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        13,
+        8,
+        15
+      ],
+      "rounds": 11,
+      "steps": 104,
+      "elapsedMs": 24.207499999999982
+    },
+    {
+      "seed": 1501216727,
+      "lineup": [
+        "builder",
+        "balanced",
+        "merchant"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        11,
+        14,
+        16
+      ],
+      "rounds": 9,
+      "steps": 82,
+      "elapsedMs": 0.6135839999997188
+    },
+    {
+      "seed": 1586059879,
+      "lineup": [
+        "hybrid",
+        "neural",
+        "search"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        11,
+        10
+      ],
+      "rounds": 7,
+      "steps": 45,
+      "elapsedMs": 41.08983400000034
+    },
+    {
+      "seed": 1299677221,
+      "lineup": [
+        "mc",
+        "random",
+        "balanced"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        3,
+        3,
+        16
+      ],
+      "rounds": 8,
+      "steps": 77,
+      "elapsedMs": 1.5640830000002097
+    },
+    {
+      "seed": 320138509,
+      "lineup": [
+        "search",
+        "merchant",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        8
+      ],
+      "rounds": 8,
+      "steps": 59,
+      "elapsedMs": 20.817250000000058
+    },
+    {
+      "seed": 1478111382,
+      "lineup": [
+        "neural",
+        "hybrid",
+        "random"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        10,
+        1
+      ],
+      "rounds": 7,
+      "steps": 52,
+      "elapsedMs": 4.719708000000082
+    },
+    {
+      "seed": 1595346386,
+      "lineup": [
+        "balanced",
+        "builder",
+        "merchant"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        8,
+        11
+      ],
+      "rounds": 5,
+      "steps": 35,
+      "elapsedMs": 0.3407500000002983
+    },
+    {
+      "seed": 1795621396,
+      "lineup": [
+        "hybrid",
+        "mc",
+        "builder"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        14,
+        16
+      ],
+      "rounds": 12,
+      "steps": 97,
+      "elapsedMs": 7.480624999999691
+    },
+    {
+      "seed": 1677156726,
+      "lineup": [
+        "random",
+        "search",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        3,
+        15,
+        14
+      ],
+      "rounds": 11,
+      "steps": 100,
+      "elapsedMs": 260.7801250000002
+    },
+    {
+      "seed": 1961719242,
+      "lineup": [
+        "merchant",
+        "balanced",
+        "builder"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        18,
+        11,
+        10
+      ],
+      "rounds": 20,
+      "steps": 211,
+      "elapsedMs": 3.136916999999812
+    },
+    {
+      "seed": 282399985,
+      "lineup": [
+        "random",
+        "neural",
+        "mc"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        3,
+        17,
+        14
+      ],
+      "rounds": 12,
+      "steps": 105,
+      "elapsedMs": 9.329666999999972
+    },
+    {
+      "seed": 2066261877,
+      "lineup": [
+        "search",
+        "hybrid",
+        "random"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        14,
+        16,
+        1
+      ],
+      "rounds": 8,
+      "steps": 66,
+      "elapsedMs": 63.059999999999945
+    },
+    {
+      "seed": 385884758,
+      "lineup": [
+        "balanced",
+        "mc",
+        "neural"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        10,
+        15,
+        6
+      ],
+      "rounds": 8,
+      "steps": 61,
+      "elapsedMs": 4.430833999999777
+    },
+    {
+      "seed": 2048365971,
+      "lineup": [
+        "builder",
+        "merchant",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        5,
+        7,
+        16
+      ],
+      "rounds": 7,
+      "steps": 56,
+      "elapsedMs": 3.1743329999999332
+    },
+    {
+      "seed": 471583218,
+      "lineup": [
+        "neural",
+        "search",
+        "mc"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        12,
+        3
+      ],
+      "rounds": 10,
+      "steps": 68,
+      "elapsedMs": 42.91795899999988
+    },
+    {
+      "seed": 1100785411,
+      "lineup": [
+        "hybrid",
+        "random",
+        "search"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        1,
+        15
+      ],
+      "rounds": 5,
+      "steps": 45,
+      "elapsedMs": 24.27283299999999
+    },
+    {
+      "seed": 2061589021,
+      "lineup": [
+        "merchant",
+        "builder",
+        "balanced"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        15,
+        14,
+        11
+      ],
+      "rounds": 7,
+      "steps": 50,
+      "elapsedMs": 0.6276669999997466
+    },
+    {
+      "seed": 1710787404,
+      "lineup": [
+        "mc",
+        "merchant",
+        "neural"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        13,
+        16
+      ],
+      "rounds": 10,
+      "steps": 80,
+      "elapsedMs": 7.339332999999897
+    },
+    {
+      "seed": 1723273620,
+      "lineup": [
+        "search",
+        "balanced",
+        "hybrid"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        7,
+        9
+      ],
+      "rounds": 9,
+      "steps": 67,
+      "elapsedMs": 40.49491699999999
+    },
+    {
+      "seed": 339081494,
+      "lineup": [
+        "random",
+        "builder",
+        "balanced"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        1,
+        15,
+        13
+      ],
+      "rounds": 9,
+      "steps": 85,
+      "elapsedMs": 0.6811249999996107
+    },
+    {
+      "seed": 1240645421,
+      "lineup": [
+        "builder",
+        "search",
+        "merchant"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        9,
+        16,
+        7
+      ],
+      "rounds": 9,
+      "steps": 72,
+      "elapsedMs": 27.311291999999867
+    },
+    {
+      "seed": 1559692518,
+      "lineup": [
+        "mc",
+        "neural",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        10,
+        8,
+        16
+      ],
+      "rounds": 11,
+      "steps": 92,
+      "elapsedMs": 9.582084000000123
+    },
+    {
+      "seed": 823165092,
+      "lineup": [
+        "merchant",
+        "random",
+        "hybrid"
+      ],
+      "winners": [
+        2
+      ],
+      "scores": [
+        14,
+        3,
+        16
+      ],
+      "rounds": 8,
+      "steps": 76,
+      "elapsedMs": 3.958708999999999
+    },
+    {
+      "seed": 26797074,
+      "lineup": [
+        "balanced",
+        "neural",
+        "builder"
+      ],
+      "winners": [
+        1
+      ],
+      "scores": [
+        12,
+        15,
+        11
+      ],
+      "rounds": 8,
+      "steps": 67,
+      "elapsedMs": 3.6362920000001395
+    },
+    {
+      "seed": 1044482317,
+      "lineup": [
+        "mc",
+        "random",
+        "search"
+      ],
+      "winners": [
+        0
+      ],
+      "scores": [
+        17,
+        1,
+        10
+      ],
+      "rounds": 8,
+      "steps": 63,
+      "elapsedMs": 21.90000000000009
+    }
+  ],
+  "standings": [
+    {
+      "policy": "search",
+      "name": "Monte Carlo search",
+      "games": 60,
+      "wins": 37,
+      "winRate": 0.6166666666666667,
+      "meanScore": 13.916666666666666,
+      "seatCounts": [
+        20,
+        20,
+        20
+      ],
+      "confidenceInterval": [
+        0.4901736454040315,
+        0.7291191041511176
+      ]
+    },
+    {
+      "policy": "neural",
+      "name": "Neural value",
+      "games": 60,
+      "wins": 24,
+      "winRate": 0.4,
+      "meanScore": 13.2,
+      "seatCounts": [
+        19,
+        21,
+        20
+      ],
+      "confidenceInterval": [
+        0.28569303003765506,
+        0.5263417560579315
+      ]
+    },
+    {
+      "policy": "hybrid",
+      "name": "Hybrid learned strategy",
+      "games": 60,
+      "wins": 24,
+      "winRate": 0.4,
+      "meanScore": 12.95,
+      "seatCounts": [
+        20,
+        19,
+        21
+      ],
+      "confidenceInterval": [
+        0.28569303003765506,
+        0.5263417560579315
+      ]
+    },
+    {
+      "policy": "mc",
+      "name": "Learned Monte Carlo",
+      "games": 60,
+      "wins": 22,
+      "winRate": 0.36666666666666664,
+      "meanScore": 11.583333333333334,
+      "seatCounts": [
+        21,
+        19,
+        20
+      ],
+      "confidenceInterval": [
+        0.2562073884620827,
+        0.4931723263320327
+      ]
+    },
+    {
+      "policy": "balanced",
+      "name": "Balanced heuristic",
+      "games": 60,
+      "wins": 19,
+      "winRate": 0.31666666666666665,
+      "meanScore": 12.25,
+      "seatCounts": [
+        20,
+        20,
+        20
+      ],
+      "confidenceInterval": [
+        0.21305705841174333,
+        0.4423400494301654
+      ]
+    },
+    {
+      "policy": "merchant",
+      "name": "Commerce heuristic",
+      "games": 60,
+      "wins": 17,
+      "winRate": 0.2833333333333333,
+      "meanScore": 12.5,
+      "seatCounts": [
+        20,
+        20,
+        20
+      ],
+      "confidenceInterval": [
+        0.1850667860430859,
+        0.40767525049735165
+      ]
+    },
+    {
+      "policy": "builder",
+      "name": "Expansion heuristic",
+      "games": 60,
+      "wins": 17,
+      "winRate": 0.2833333333333333,
+      "meanScore": 11.816666666666666,
+      "seatCounts": [
+        20,
+        20,
+        20
+      ],
+      "confidenceInterval": [
+        0.1850667860430859,
+        0.40767525049735165
+      ]
+    },
+    {
+      "policy": "random",
+      "name": "Random baseline",
+      "games": 60,
+      "wins": 0,
+      "winRate": 0,
+      "meanScore": 2.2333333333333334,
+      "seatCounts": [
+        20,
+        21,
+        19
+      ],
+      "confidenceInterval": [
+        0,
+        0.06017393047793289
+      ]
+    }
+  ],
+  "elapsedMs": 2922.4077079999997
+}

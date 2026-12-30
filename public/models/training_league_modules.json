@@ -1,0 +1,3454 @@
+{
+  "config": {
+    "episodes": 180,
+    "seed": 2027,
+    "players": 3,
+    "targetScore": 15,
+    "maxRounds": 32,
+    "modules": [
+      "tideways",
+      "workshops",
+      "surveys",
+      "council",
+      "climate"
+    ],
+    "varyModules": false,
+    "mode": "tournament",
+    "learner": "both",
+    "opponents": [
+      "balanced",
+      "builder",
+      "merchant",
+      "random"
+    ],
+    "epsilon": 0.16,
+    "gamma": 0.996,
+    "learningRate": 0.003,
+    "neuralEpochs": 5
+  },
+  "history": [
+    {
+      "episode": 1,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 14,
+      "replaySize": 56,
+      "tableSize": 7667,
+      "loss": null,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 2,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 78,
+      "tableSize": 7681,
+      "loss": null,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 3,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 5,
+      "meanReturn": 0.09333333333333334,
+      "rounds": 10,
+      "replaySize": 105,
+      "tableSize": 7689,
+      "loss": null,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 4,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 140,
+      "tableSize": 7699,
+      "loss": null,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 5,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 5,
+      "replaySize": 157,
+      "tableSize": 7708,
+      "loss": 0.013389726105128053,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 6,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 198,
+      "tableSize": 7723,
+      "loss": 0.013389726105128053,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 7,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 223,
+      "tableSize": 7736,
+      "loss": 0.013389726105128053,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 8,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 20,
+      "replaySize": 322,
+      "tableSize": 7759,
+      "loss": 0.013389726105128053,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 9,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 361,
+      "tableSize": 7767,
+      "loss": 0.013389726105128053,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 10,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 389,
+      "tableSize": 7774,
+      "loss": 0.007047571631741945,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 11,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 1,
+      "meanReturn": 0.018666666666666668,
+      "rounds": 9,
+      "replaySize": 420,
+      "tableSize": 7778,
+      "loss": 0.007047571631741945,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 12,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 18,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 462,
+      "tableSize": 7801,
+      "loss": 0.007047571631741945,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 13,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 11,
+      "replaySize": 491,
+      "tableSize": 7806,
+      "loss": 0.007047571631741945,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 14,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 14,
+      "replaySize": 540,
+      "tableSize": 7817,
+      "loss": 0.007047571631741945,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 15,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 11,
+      "replaySize": 570,
+      "tableSize": 7821,
+      "loss": 0.01171843728492187,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 16,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 4,
+      "meanReturn": 0.07466666666666667,
+      "rounds": 7,
+      "replaySize": 587,
+      "tableSize": 7830,
+      "loss": 0.01171843728492187,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 17,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 605,
+      "tableSize": 7840,
+      "loss": 0.01171843728492187,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 18,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 624,
+      "tableSize": 7848,
+      "loss": 0.01171843728492187,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 19,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 18,
+      "replaySize": 683,
+      "tableSize": 7855,
+      "loss": 0.01171843728492187,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 20,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 10,
+      "replaySize": 724,
+      "tableSize": 7857,
+      "loss": 0.025989434982335725,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 21,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 745,
+      "tableSize": 7860,
+      "loss": 0.025989434982335725,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 22,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 18,
+      "replaySize": 815,
+      "tableSize": 7869,
+      "loss": 0.025989434982335725,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 23,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 9,
+      "replaySize": 839,
+      "tableSize": 7872,
+      "loss": 0.025989434982335725,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 24,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 2,
+      "meanReturn": 0.037333333333333336,
+      "rounds": 8,
+      "replaySize": 860,
+      "tableSize": 7878,
+      "loss": 0.025989434982335725,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 25,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 894,
+      "tableSize": 7883,
+      "loss": 0.0404491721717981,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 26,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 8,
+      "replaySize": 919,
+      "tableSize": 7892,
+      "loss": 0.0404491721717981,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 27,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 11,
+      "replaySize": 954,
+      "tableSize": 7900,
+      "loss": 0.0404491721717981,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 28,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 7,
+      "replaySize": 977,
+      "tableSize": 7908,
+      "loss": 0.0404491721717981,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 29,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 1002,
+      "tableSize": 7915,
+      "loss": 0.0404491721717981,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 30,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 10,
+      "replaySize": 1041,
+      "tableSize": 7924,
+      "loss": 0.05812252437005333,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 31,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 1057,
+      "tableSize": 7929,
+      "loss": 0.05812252437005333,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 32,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 1091,
+      "tableSize": 7940,
+      "loss": 0.05812252437005333,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 33,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 1123,
+      "tableSize": 7943,
+      "loss": 0.05812252437005333,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 34,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 1160,
+      "tableSize": 7948,
+      "loss": 0.05812252437005333,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 35,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 17,
+      "replaySize": 1220,
+      "tableSize": 7957,
+      "loss": 0.044417384035460986,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 36,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 1247,
+      "tableSize": 7960,
+      "loss": 0.044417384035460986,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 37,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 1267,
+      "tableSize": 7963,
+      "loss": 0.044417384035460986,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 38,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 17,
+      "replaySize": 1335,
+      "tableSize": 7966,
+      "loss": 0.044417384035460986,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 39,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 19,
+      "replaySize": 1395,
+      "tableSize": 7975,
+      "loss": 0.044417384035460986,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 40,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 7,
+      "replaySize": 1417,
+      "tableSize": 7981,
+      "loss": 0.040877596136442186,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 41,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 8,
+      "replaySize": 1436,
+      "tableSize": 7984,
+      "loss": 0.040877596136442186,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 42,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 18,
+      "meanReturn": 1,
+      "rounds": 13,
+      "replaySize": 1481,
+      "tableSize": 7991,
+      "loss": 0.040877596136442186,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 43,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 20,
+      "replaySize": 1550,
+      "tableSize": 7998,
+      "loss": 0.040877596136442186,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 44,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 14,
+      "replaySize": 1612,
+      "tableSize": 8007,
+      "loss": 0.040877596136442186,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 45,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 1664,
+      "tableSize": 8018,
+      "loss": 0.04161443472702386,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 46,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 15,
+      "replaySize": 1706,
+      "tableSize": 8018,
+      "loss": 0.04161443472702386,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 47,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 9,
+      "replaySize": 1733,
+      "tableSize": 8020,
+      "loss": 0.04161443472702386,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 48,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 6,
+      "meanReturn": 0.11200000000000002,
+      "rounds": 13,
+      "replaySize": 1771,
+      "tableSize": 8023,
+      "loss": 0.04161443472702386,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 49,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 19,
+      "replaySize": 1831,
+      "tableSize": 8032,
+      "loss": 0.04161443472702386,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 50,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 5,
+      "meanReturn": 0.09333333333333334,
+      "rounds": 32,
+      "replaySize": 1937,
+      "tableSize": 8035,
+      "loss": 0.04380878608689972,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 51,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 8,
+      "replaySize": 1956,
+      "tableSize": 8036,
+      "loss": 0.04380878608689972,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 52,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 1989,
+      "tableSize": 8040,
+      "loss": 0.04380878608689972,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 53,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 2017,
+      "tableSize": 8044,
+      "loss": 0.04380878608689972,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 54,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 6,
+      "meanReturn": 0.11200000000000002,
+      "rounds": 13,
+      "replaySize": 2073,
+      "tableSize": 8051,
+      "loss": 0.04380878608689972,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 55,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 2092,
+      "tableSize": 8052,
+      "loss": 0.033967508652664236,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 56,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 10,
+      "replaySize": 2119,
+      "tableSize": 8053,
+      "loss": 0.033967508652664236,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 57,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 15,
+      "replaySize": 2168,
+      "tableSize": 8056,
+      "loss": 0.033967508652664236,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 58,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 18,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 2187,
+      "tableSize": 8062,
+      "loss": 0.033967508652664236,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 59,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 2212,
+      "tableSize": 8063,
+      "loss": 0.033967508652664236,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 60,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 5,
+      "replaySize": 2229,
+      "tableSize": 8065,
+      "loss": 0.03196638729658605,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 61,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 2252,
+      "tableSize": 8068,
+      "loss": 0.03196638729658605,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 62,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 13,
+      "replaySize": 2281,
+      "tableSize": 8070,
+      "loss": 0.03196638729658605,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 63,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 11,
+      "replaySize": 2318,
+      "tableSize": 8074,
+      "loss": 0.03196638729658605,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 64,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 2359,
+      "tableSize": 8084,
+      "loss": 0.03196638729658605,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 65,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 11,
+      "replaySize": 2403,
+      "tableSize": 8091,
+      "loss": 0.03740582933251428,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 66,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 12,
+      "replaySize": 2437,
+      "tableSize": 8095,
+      "loss": 0.03740582933251428,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 67,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 9,
+      "replaySize": 2463,
+      "tableSize": 8097,
+      "loss": 0.03740582933251428,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 68,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 5,
+      "meanReturn": 0.09333333333333334,
+      "rounds": 28,
+      "replaySize": 2564,
+      "tableSize": 8102,
+      "loss": 0.03740582933251428,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 69,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 15,
+      "replaySize": 2608,
+      "tableSize": 8107,
+      "loss": 0.03740582933251428,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 70,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 10,
+      "replaySize": 2641,
+      "tableSize": 8109,
+      "loss": 0.0400040767039747,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 71,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 8,
+      "replaySize": 2671,
+      "tableSize": 8110,
+      "loss": 0.0400040767039747,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 72,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 2691,
+      "tableSize": 8116,
+      "loss": 0.0400040767039747,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 73,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 2720,
+      "tableSize": 8118,
+      "loss": 0.0400040767039747,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 74,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 2734,
+      "tableSize": 8120,
+      "loss": 0.0400040767039747,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 75,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 10,
+      "replaySize": 2773,
+      "tableSize": 8122,
+      "loss": 0.035135551427660804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 76,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 2801,
+      "tableSize": 8136,
+      "loss": 0.035135551427660804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 77,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 15,
+      "replaySize": 2842,
+      "tableSize": 8140,
+      "loss": 0.035135551427660804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 78,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 10,
+      "replaySize": 2868,
+      "tableSize": 8140,
+      "loss": 0.035135551427660804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 79,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 2900,
+      "tableSize": 8150,
+      "loss": 0.035135551427660804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 80,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 17,
+      "replaySize": 2968,
+      "tableSize": 8159,
+      "loss": 0.03765767522846627,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 81,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 8,
+      "replaySize": 2993,
+      "tableSize": 8159,
+      "loss": 0.03765767522846627,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 82,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 3023,
+      "tableSize": 8162,
+      "loss": 0.03765767522846627,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 83,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 10,
+      "replaySize": 3049,
+      "tableSize": 8163,
+      "loss": 0.03765767522846627,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 84,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 3071,
+      "tableSize": 8163,
+      "loss": 0.03765767522846627,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 85,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 3094,
+      "tableSize": 8164,
+      "loss": 0.04104034709967824,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 86,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 9,
+      "replaySize": 3122,
+      "tableSize": 8166,
+      "loss": 0.04104034709967824,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 87,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 3148,
+      "tableSize": 8168,
+      "loss": 0.04104034709967824,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 88,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 8,
+      "replaySize": 3175,
+      "tableSize": 8170,
+      "loss": 0.04104034709967824,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 89,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 18,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 3209,
+      "tableSize": 8172,
+      "loss": 0.04104034709967824,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 90,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 10,
+      "replaySize": 3241,
+      "tableSize": 8177,
+      "loss": 0.04011676103790651,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 91,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 13,
+      "replaySize": 3279,
+      "tableSize": 8179,
+      "loss": 0.04011676103790651,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 92,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 3306,
+      "tableSize": 8181,
+      "loss": 0.04011676103790651,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 93,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 10,
+      "replaySize": 3334,
+      "tableSize": 8182,
+      "loss": 0.04011676103790651,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 94,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 3367,
+      "tableSize": 8184,
+      "loss": 0.04011676103790651,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 95,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 16,
+      "replaySize": 3426,
+      "tableSize": 8184,
+      "loss": 0.04281438776456548,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 96,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 8,
+      "replaySize": 3444,
+      "tableSize": 8184,
+      "loss": 0.04281438776456548,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 97,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 17,
+      "replaySize": 3496,
+      "tableSize": 8193,
+      "loss": 0.04281438776456548,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 98,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 24,
+      "replaySize": 3568,
+      "tableSize": 8196,
+      "loss": 0.04281438776456548,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 99,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 12,
+      "replaySize": 3600,
+      "tableSize": 8198,
+      "loss": 0.04281438776456548,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 100,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 7,
+      "replaySize": 3615,
+      "tableSize": 8198,
+      "loss": 0.04508902177027637,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 101,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 11,
+      "replaySize": 3647,
+      "tableSize": 8198,
+      "loss": 0.04508902177027637,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 102,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 4,
+      "meanReturn": 0.07466666666666667,
+      "rounds": 8,
+      "replaySize": 3670,
+      "tableSize": 8200,
+      "loss": 0.04508902177027637,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 103,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 14,
+      "replaySize": 3721,
+      "tableSize": 8204,
+      "loss": 0.04508902177027637,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 104,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 3749,
+      "tableSize": 8204,
+      "loss": 0.04508902177027637,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 105,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 8,
+      "replaySize": 3773,
+      "tableSize": 8205,
+      "loss": 0.041721389794041316,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 106,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 16,
+      "replaySize": 3831,
+      "tableSize": 8205,
+      "loss": 0.041721389794041316,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 107,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 3863,
+      "tableSize": 8207,
+      "loss": 0.041721389794041316,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 108,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 3,
+      "meanReturn": 0.05600000000000001,
+      "rounds": 6,
+      "replaySize": 3880,
+      "tableSize": 8209,
+      "loss": 0.041721389794041316,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 109,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 9,
+      "replaySize": 3909,
+      "tableSize": 8209,
+      "loss": 0.041721389794041316,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 110,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 3939,
+      "tableSize": 8214,
+      "loss": 0.04145860404895693,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 111,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 14,
+      "replaySize": 3987,
+      "tableSize": 8215,
+      "loss": 0.04145860404895693,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 112,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 4016,
+      "tableSize": 8215,
+      "loss": 0.04145860404895693,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 113,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 4036,
+      "tableSize": 8216,
+      "loss": 0.04145860404895693,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 114,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 6,
+      "replaySize": 4065,
+      "tableSize": 8217,
+      "loss": 0.04145860404895693,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 115,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 12,
+      "replaySize": 4106,
+      "tableSize": 8217,
+      "loss": 0.04347532852384404,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 116,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 15,
+      "replaySize": 4168,
+      "tableSize": 8224,
+      "loss": 0.04347532852384404,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 117,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 4197,
+      "tableSize": 8226,
+      "loss": 0.04347532852384404,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 118,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 18,
+      "replaySize": 4248,
+      "tableSize": 8228,
+      "loss": 0.04347532852384404,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 119,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 4268,
+      "tableSize": 8229,
+      "loss": 0.04347532852384404,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 120,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 9,
+      "replaySize": 4296,
+      "tableSize": 8232,
+      "loss": 0.04226688835855675,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 121,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 9,
+      "replaySize": 4318,
+      "tableSize": 8233,
+      "loss": 0.04226688835855675,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 122,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 17,
+      "replaySize": 4382,
+      "tableSize": 8235,
+      "loss": 0.04226688835855675,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 123,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 5,
+      "meanReturn": 0.09333333333333334,
+      "rounds": 9,
+      "replaySize": 4409,
+      "tableSize": 8237,
+      "loss": 0.04226688835855675,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 124,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 4447,
+      "tableSize": 8244,
+      "loss": 0.04226688835855675,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 125,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 15,
+      "replaySize": 4512,
+      "tableSize": 8246,
+      "loss": 0.04116289640545784,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 126,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 8,
+      "replaySize": 4538,
+      "tableSize": 8246,
+      "loss": 0.04116289640545784,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 127,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 7,
+      "replaySize": 4558,
+      "tableSize": 8248,
+      "loss": 0.04116289640545784,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 128,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 4605,
+      "tableSize": 8251,
+      "loss": 0.04116289640545784,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 129,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 11,
+      "replaySize": 4640,
+      "tableSize": 8252,
+      "loss": 0.04116289640545784,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 130,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 4663,
+      "tableSize": 8253,
+      "loss": 0.04696358936258431,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 131,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 7,
+      "replaySize": 4680,
+      "tableSize": 8253,
+      "loss": 0.04696358936258431,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 132,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 6,
+      "meanReturn": 0.11200000000000002,
+      "rounds": 5,
+      "replaySize": 4690,
+      "tableSize": 8256,
+      "loss": 0.04696358936258431,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 133,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 13,
+      "replaySize": 4730,
+      "tableSize": 8258,
+      "loss": 0.04696358936258431,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 134,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 11,
+      "replaySize": 4762,
+      "tableSize": 8258,
+      "loss": 0.04696358936258431,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 135,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 13,
+      "replaySize": 4802,
+      "tableSize": 8260,
+      "loss": 0.05021240450854088,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 136,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 17,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 4827,
+      "tableSize": 8263,
+      "loss": 0.05021240450854088,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 137,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 8,
+      "replaySize": 4845,
+      "tableSize": 8263,
+      "loss": 0.05021240450854088,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 138,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 6,
+      "replaySize": 4861,
+      "tableSize": 8263,
+      "loss": 0.05021240450854088,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 139,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 16,
+      "replaySize": 4926,
+      "tableSize": 8269,
+      "loss": 0.05021240450854088,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 140,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 11,
+      "replaySize": 4967,
+      "tableSize": 8270,
+      "loss": 0.05295741382696144,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 141,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 7,
+      "replaySize": 4989,
+      "tableSize": 8272,
+      "loss": 0.05295741382696144,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 142,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 5,
+      "replaySize": 5005,
+      "tableSize": 8272,
+      "loss": 0.05295741382696144,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 143,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 5030,
+      "tableSize": 8272,
+      "loss": 0.05295741382696144,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 144,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 5062,
+      "tableSize": 8272,
+      "loss": 0.05295741382696144,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 145,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 17,
+      "replaySize": 5113,
+      "tableSize": 8275,
+      "loss": 0.049808068588577295,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 146,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 6,
+      "meanReturn": 0.11200000000000002,
+      "rounds": 19,
+      "replaySize": 5177,
+      "tableSize": 8275,
+      "loss": 0.049808068588577295,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 147,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 5215,
+      "tableSize": 8275,
+      "loss": 0.049808068588577295,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 148,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 5237,
+      "tableSize": 8276,
+      "loss": 0.049808068588577295,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 149,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 18,
+      "replaySize": 5293,
+      "tableSize": 8276,
+      "loss": 0.049808068588577295,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 150,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 10,
+      "replaySize": 5321,
+      "tableSize": 8277,
+      "loss": 0.045576409832962114,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 151,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 6,
+      "replaySize": 5339,
+      "tableSize": 8277,
+      "loss": 0.045576409832962114,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 152,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 5379,
+      "tableSize": 8279,
+      "loss": 0.045576409832962114,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 153,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 5401,
+      "tableSize": 8282,
+      "loss": 0.045576409832962114,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 154,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 5423,
+      "tableSize": 8282,
+      "loss": 0.045576409832962114,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 155,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 13,
+      "meanReturn": 0.2426666666666667,
+      "rounds": 18,
+      "replaySize": 5494,
+      "tableSize": 8283,
+      "loss": 0.04672866932080708,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 156,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 9,
+      "replaySize": 5522,
+      "tableSize": 8284,
+      "loss": 0.04672866932080708,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 157,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 11,
+      "replaySize": 5554,
+      "tableSize": 8286,
+      "loss": 0.04672866932080708,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 158,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 9,
+      "meanReturn": 0.168,
+      "rounds": 10,
+      "replaySize": 5583,
+      "tableSize": 8289,
+      "loss": 0.04672866932080708,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 159,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 14,
+      "replaySize": 5622,
+      "tableSize": 8291,
+      "loss": 0.04672866932080708,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 160,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 27,
+      "replaySize": 5718,
+      "tableSize": 8299,
+      "loss": 0.04648196700219504,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 161,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 12,
+      "replaySize": 5761,
+      "tableSize": 8304,
+      "loss": 0.04648196700219504,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 162,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 8,
+      "replaySize": 5787,
+      "tableSize": 8305,
+      "loss": 0.04648196700219504,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 163,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 8,
+      "replaySize": 5807,
+      "tableSize": 8306,
+      "loss": 0.04648196700219504,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 164,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 26,
+      "replaySize": 5896,
+      "tableSize": 8310,
+      "loss": 0.04648196700219504,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 165,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 8,
+      "replaySize": 5912,
+      "tableSize": 8311,
+      "loss": 0.04791134381641391,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 166,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 17,
+      "replaySize": 5982,
+      "tableSize": 8311,
+      "loss": 0.04791134381641391,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 167,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 10,
+      "replaySize": 6019,
+      "tableSize": 8316,
+      "loss": 0.04791134381641391,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 168,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 5,
+      "replaySize": 6034,
+      "tableSize": 8318,
+      "loss": 0.04791134381641391,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 169,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 9,
+      "replaySize": 6063,
+      "tableSize": 8318,
+      "loss": 0.04791134381641391,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 170,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 7,
+      "meanReturn": 0.13066666666666668,
+      "rounds": 16,
+      "replaySize": 6127,
+      "tableSize": 8319,
+      "loss": 0.04853893257074076,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 171,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 1,
+      "meanLearnerScore": 15,
+      "meanReturn": 1,
+      "rounds": 10,
+      "replaySize": 6164,
+      "tableSize": 8321,
+      "loss": 0.04853893257074076,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 172,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 9,
+      "replaySize": 6194,
+      "tableSize": 8321,
+      "loss": 0.04853893257074076,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 173,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 1,
+      "meanLearnerScore": 16,
+      "meanReturn": 1,
+      "rounds": 5,
+      "replaySize": 6210,
+      "tableSize": 8322,
+      "loss": 0.04853893257074076,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 174,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 9,
+      "replaySize": 6235,
+      "tableSize": 8322,
+      "loss": 0.04853893257074076,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 175,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 12,
+      "meanReturn": 0.22400000000000003,
+      "rounds": 13,
+      "replaySize": 6277,
+      "tableSize": 8323,
+      "loss": 0.04803865720723804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 176,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 12,
+      "replaySize": 6314,
+      "tableSize": 8324,
+      "loss": 0.04803865720723804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 177,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 14,
+      "meanReturn": 0.26133333333333336,
+      "rounds": 14,
+      "replaySize": 6364,
+      "tableSize": 8329,
+      "loss": 0.04803865720723804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 178,
+      "total": 180,
+      "learnerSeat": 0,
+      "learnerWin": 0,
+      "meanLearnerScore": 11,
+      "meanReturn": 0.20533333333333334,
+      "rounds": 11,
+      "replaySize": 6410,
+      "tableSize": 8330,
+      "loss": 0.04803865720723804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 179,
+      "total": 180,
+      "learnerSeat": 1,
+      "learnerWin": 0,
+      "meanLearnerScore": 8,
+      "meanReturn": 0.14933333333333335,
+      "rounds": 15,
+      "replaySize": 6469,
+      "tableSize": 8330,
+      "loss": 0.04803865720723804,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    },
+    {
+      "episode": 180,
+      "total": 180,
+      "learnerSeat": 2,
+      "learnerWin": 0,
+      "meanLearnerScore": 10,
+      "meanReturn": 0.18666666666666668,
+      "rounds": 11,
+      "replaySize": 6501,
+      "tableSize": 8337,
+      "loss": 0.05270877377579412,
+      "modules": [
+        "tideways",
+        "workshops",
+        "surveys",
+        "council",
+        "climate"
+      ]
+    }
+  ],
+  "finalLoss": 0.041163651450231264,
+  "totalExperiences": 6501,
+  "elapsedMs": 1965.930084
+}

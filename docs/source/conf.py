@@ -1,0 +1,9 @@
+project = 'Catan Strategy Lab'
+author = 'Juan Manuel Lombardi'
+release = '0.1.0'
+extensions = ['sphinx.ext.mathjax']
+html_theme = 'sphinx_rtd_theme'
+html_theme_options = {'style_nav_header_background': '#2c3e50'}
+html_static_path = ['_static']
+html_css_files = ['custom.css']
+html_title = 'Catan Strategy Lab | Juan Manuel Lombardi'

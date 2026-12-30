@@ -1,0 +1,77 @@
+TypeScript API
+==============
+
+Game engine
+-----------
+
+The engine exports serializable types, deterministic pseudo-random generators,
+configuration validation and public immutable action transitions.
+
+.. code-block:: typescript
+
+   import { createGame, legalActions, applyAction,
+            serializeGame, deserializeGame } from './src/engine/index.ts';
+
+   const game = createGame({ players: ['A', 'B'], seed: 42,
+                            modules: ['surveys', 'council'] });
+   const next = applyAction(game, legalActions(game)[0]);
+   const restored = deserializeGame(serializeGame(next));
+
+``createGame(config?)``
+   Construct a seeded complete state with selected modules.
+
+``legalActions(state)``
+   Enumerate decisions for the active actor or pending trade responder.
+
+``applyAction(state, action)``
+   Validate a legal choice and return the next state without mutating the input.
+
+``reachableTiles(state, player)`` and ``score(state, player)``
+   Inspect graph connectivity and current prestige.
+
+``validateState(state)``, ``serializeGame(state)``, ``deserializeGame(json)``
+   Validate and persist the full state.
+
+AI and learning
+---------------
+
+.. code-block:: typescript
+
+   import { Rng, legalActions } from './src/engine/index.ts';
+   import { createModels, makePolicy } from './src/ai/index.ts';
+
+   const models = createModels(42);
+   const policy = makePolicy('search', models,
+     { samples: 36, horizon: 18, candidateLimit: 9 });
+   const advice = policy.choose(game, legalActions(game), new Rng(42));
+
+``playMatch(config, policies, options?)``
+   Execute a complete headless game, with optional observed-state callbacks.
+
+``trainModels(options, models?, onEpisode?)``
+   Run episodic self-play or rotating-seat tournament learning, returning a
+   model bundle and progress records.
+
+``runTournament(options, models, onMatch?)``
+   Schedule evaluation matches and aggregate measured wins, scores, intervals
+   and seat appearances.
+
+``exportModels(models)`` and ``importModels(checkpoints)``
+   Persist or reconstruct the validated neural and Monte Carlo models.
+
+Table advisor
+-------------
+
+.. code-block:: typescript
+
+   import { createTableModel, adviseTable } from './src/advisor/index.ts';
+
+   const model = createTableModel();
+   const results = adviseTable(model);
+   console.log(results.ranking[0]);
+
+``createTableModel()`` supplies an editable example. ``validateTableModel(model)``
+checks resource vectors, unique event identifiers, map coordinates and legal
+candidate inputs. ``adviseTable(model)`` returns the ranked outcome statistics
+and expected production. ``placementCandidate(model, id, cell, cost, value)``
+constructs an explicit productive-region candidate with a user-defined recipe.

@@ -1,0 +1,399 @@
+{
+  "model": {
+    "version": 1,
+    "resources": [
+      {
+        "name": "Fiber",
+        "color": "#adedd0"
+      },
+      {
+        "name": "Ore",
+        "color": "#a9d6f5"
+      },
+      {
+        "name": "Grain",
+        "color": "#f6bfce"
+      },
+      {
+        "name": "Energy",
+        "color": "#f5d7a1"
+      }
+    ],
+    "events": [
+      {
+        "id": "a",
+        "label": "A",
+        "weight": 1
+      },
+      {
+        "id": "b",
+        "label": "B",
+        "weight": 2
+      },
+      {
+        "id": "c",
+        "label": "C",
+        "weight": 2
+      },
+      {
+        "id": "d",
+        "label": "D",
+        "weight": 1
+      }
+    ],
+    "cells": [
+      {
+        "id": "cell-1",
+        "q": -2,
+        "r": 1,
+        "label": "Region 1",
+        "resource": 0,
+        "event": "a",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-2",
+        "q": -1,
+        "r": -1,
+        "label": "Region 2",
+        "resource": 1,
+        "event": "b",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-3",
+        "q": -1,
+        "r": 0,
+        "label": "Region 3",
+        "resource": 2,
+        "event": "c",
+        "units": 1,
+        "yield": 1,
+        "blocked": false,
+        "owner": "You"
+      },
+      {
+        "id": "cell-4",
+        "q": -1,
+        "r": 1,
+        "label": "Region 4",
+        "resource": 3,
+        "event": "d",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-5",
+        "q": -1,
+        "r": 2,
+        "label": "Region 5",
+        "resource": 0,
+        "event": "a",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-6",
+        "q": 0,
+        "r": -1,
+        "label": "Region 6",
+        "resource": 1,
+        "event": "b",
+        "units": 1,
+        "yield": 1,
+        "blocked": false,
+        "owner": "You"
+      },
+      {
+        "id": "cell-7",
+        "q": 0,
+        "r": 0,
+        "label": "Region 7",
+        "resource": 2,
+        "event": "c",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-8",
+        "q": 0,
+        "r": 1,
+        "label": "Region 8",
+        "resource": 3,
+        "event": "d",
+        "units": 1,
+        "yield": 1,
+        "blocked": false,
+        "owner": "You"
+      },
+      {
+        "id": "cell-9",
+        "q": 0,
+        "r": 2,
+        "label": "Region 9",
+        "resource": 0,
+        "event": "a",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-10",
+        "q": 1,
+        "r": -2,
+        "label": "Region 10",
+        "resource": 1,
+        "event": "b",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Rival"
+      },
+      {
+        "id": "cell-11",
+        "q": 1,
+        "r": -1,
+        "label": "Region 11",
+        "resource": 2,
+        "event": "c",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-12",
+        "q": 1,
+        "r": 0,
+        "label": "Region 12",
+        "resource": 3,
+        "event": "d",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-13",
+        "q": 2,
+        "r": -1,
+        "label": "Region 13",
+        "resource": 0,
+        "event": "a",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      },
+      {
+        "id": "cell-14",
+        "q": 2,
+        "r": 0,
+        "label": "Region 14",
+        "resource": 1,
+        "event": "b",
+        "units": 0,
+        "yield": 1,
+        "blocked": false,
+        "owner": "Unclaimed"
+      }
+    ],
+    "inventory": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "goals": [
+      {
+        "id": "goal-1",
+        "name": "Deliver a charter",
+        "cost": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "value": 4,
+        "maxCompletions": 1
+      },
+      {
+        "id": "goal-2",
+        "name": "Supply a workshop",
+        "cost": [
+          1,
+          2,
+          0,
+          2
+        ],
+        "value": 2,
+        "maxCompletions": 1
+      }
+    ],
+    "candidates": [
+      {
+        "id": "candidate-1",
+        "name": "Expand production",
+        "cost": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "gain": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "value": 1,
+        "changes": [
+          {
+            "cell": "cell-5",
+            "unitsDelta": 1,
+            "yieldDelta": 0
+          }
+        ]
+      },
+      {
+        "id": "candidate-2",
+        "name": "Exchange surplus fiber",
+        "cost": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "gain": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "value": 0,
+        "changes": []
+      }
+    ],
+    "horizon": 8,
+    "samples": 1500,
+    "riskAversion": 0.18,
+    "seed": 42
+  },
+  "result": {
+    "trials": 1500,
+    "horizon": 8,
+    "ranking": [
+      {
+        "id": "candidate-1",
+        "name": "Expand production",
+        "available": true,
+        "score": 3.7323811659076127,
+        "meanValue": 3.8466666666666667,
+        "deviation": 1.3368453745873363,
+        "standardError": 0.0345171991482078,
+        "attemptSuccessRate": 1,
+        "primaryProbability": 0.478,
+        "meanCompletionTurn": 4.860529986052999,
+        "lowerDecile": 3,
+        "upperDecile": 5,
+        "expectedProduction": [
+          0.16666666666666666,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.16666666666666666
+        ],
+        "remainingInventory": [
+          0.9526666666666667,
+          1.7986666666666666,
+          2.6313333333333335,
+          0.9346666666666666
+        ]
+      },
+      {
+        "id": "wait",
+        "name": "Keep resources / wait",
+        "available": true,
+        "score": 2.7850158510515155,
+        "meanValue": 2.8506666666666667,
+        "deviation": 1.1297637904545454,
+        "standardError": 0.029170375637190802,
+        "attemptSuccessRate": 1,
+        "primaryProbability": 0.46266666666666667,
+        "meanCompletionTurn": 4.093659942363113,
+        "lowerDecile": 2,
+        "upperDecile": 4,
+        "expectedProduction": [
+          0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.16666666666666666
+        ],
+        "remainingInventory": [
+          0.5746666666666667,
+          1.764,
+          2.662,
+          1.8846666666666667
+        ]
+      },
+      {
+        "id": "candidate-2",
+        "name": "Exchange surplus fiber",
+        "available": true,
+        "score": 0.23248000000000002,
+        "meanValue": 0,
+        "deviation": 0,
+        "standardError": 0,
+        "attemptSuccessRate": 1,
+        "primaryProbability": 0,
+        "meanCompletionTurn": null,
+        "lowerDecile": 0,
+        "upperDecile": 0,
+        "expectedProduction": [
+          0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.16666666666666666
+        ],
+        "remainingInventory": [
+          0,
+          4.689333333333333,
+          3.5873333333333335,
+          3.3473333333333333
+        ]
+      }
+    ],
+    "events": [
+      {
+        "label": "A",
+        "probability": 0.16666666666666666
+      },
+      {
+        "label": "B",
+        "probability": 0.3333333333333333
+      },
+      {
+        "label": "C",
+        "probability": 0.3333333333333333
+      },
+      {
+        "label": "D",
+        "probability": 0.16666666666666666
+      }
+    ],
+    "elapsedMs": 5.061125000000004,
+    "primaryGoal": "Deliver a charter"
+  }
+}
